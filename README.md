@@ -4,7 +4,7 @@ Tạp chí làm đẹp và thời trang mà mua hàng được. WordPress lo n�
 
 Dự án học tập và portfolio. Lụa Atelier là thương hiệu hư cấu, mọi sản phẩm và giá đều là dữ liệu mẫu.
 
-**Trạng thái:** giai đoạn 0 (lên kế hoạch). Chưa có mã chạy được.
+**Trạng thái:** đã xong giai đoạn 0 (kế hoạch), đang làm giai đoạn 1 (WordPress). Chưa có mã chạy được.
 
 | Tài liệu | Nội dung |
 |---|---|

@@ -1,6 +1,6 @@
 # Kế hoạch dự án Lụa Atelier
 
-Trạng thái: **giai đoạn 0, chờ duyệt**. Tài liệu Shopify và WordPress được tra ngày 26/12/2026.
+Trạng thái: **đã duyệt ngày 26/12/2026, bắt đầu giai đoạn 1**. Tài liệu Shopify và WordPress được tra ngày 26/12/2026.
 
 Tài liệu đi kèm:
 
@@ -9,7 +9,7 @@ Tài liệu đi kèm:
 - [LEARNING.md](LEARNING.md): ghi chép học tập và câu hỏi phỏng vấn.
 - [design/style-tile.html](design/style-tile.html): hướng thiết kế, có [ảnh chụp](design/style-tile.jpg).
 
-## 1. Sáu quyết định cần bạn duyệt
+## 1. Sáu quyết định đã duyệt
 
 | # | Đề xuất | Lý do | Cái giá phải trả |
 |---|---|---|---|
