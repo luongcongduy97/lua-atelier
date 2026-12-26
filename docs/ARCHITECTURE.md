@@ -1,0 +1,239 @@
+# Kiến trúc
+
+## 1. Tổng quan
+
+WordPress giữ nội dung. Shopify giữ sản phẩm, giá, tồn kho và thanh toán. Không bên nào chép dữ liệu gốc của bên kia: WordPress chỉ lưu bản cache có hạn.
+
+```mermaid
+flowchart LR
+    K([Khách])
+
+    subgraph WP["WordPress (wp-env)"]
+        T[Block theme<br/>wordpress/theme]
+        P[Plugin lua-atelier<br/>wordpress/plugin]
+        C[(Cache<br/>transient)]
+        M[Dữ liệu giả<br/>JSON]
+    end
+
+    subgraph SH["Shopify (dev store)"]
+        SF[Storefront API]
+        AD[Admin API]
+        TH[Theme Liquid<br/>shopify/theme]
+        EX[Theme app extension<br/>shopify/app]
+        CO[Checkout]
+    end
+
+    K -->|đọc bài| T
+    T --> P
+    P <--> C
+    P -->|có token| SF
+    P -.->|không có token| M
+    K -->|xem chi tiết| TH
+    EX --- TH
+    K -->|thanh toán| CO
+    SH -->|webhook + HMAC| P
+    P -->|bài viết liên quan| AD
+```
+
+## 2. Ba luồng chính
+
+### Hiện sản phẩm trong bài viết
+
+```mermaid
+sequenceDiagram
+    participant K as Khách
+    participant B as Block (render.php)
+    participant C as Cache
+    participant S as Storefront API
+    K->>B: Mở bài viết
+    B->>C: Lấy sản phẩm theo handle
+    alt Cache còn mới (dưới 10 phút)
+        C-->>B: Dữ liệu
+    else Cache cũ hoặc trống
+        B->>S: GraphQL, private token
+        alt Thành công
+            S-->>B: Dữ liệu mới
+            B->>C: Lưu lại
+        else Shopify lỗi hoặc quá 3 giây
+            C-->>B: Bản cũ (giữ tối đa 24 giờ)
+        end
+    end
+    B-->>K: HTML có sẵn sản phẩm
+```
+
+- HTML render ở server, nên máy tìm kiếm đọc được và trang không giật khi tải.
+- Một bài có nhiều sản phẩm thì gộp vào một truy vấn GraphQL.
+- Không có cả bản cũ thì block hiện tên và link đã lưu trong bài. Bài viết không bao giờ vỡ vì Shopify.
+
+### Giỏ hàng và thanh toán
+
+```mermaid
+sequenceDiagram
+    participant K as Trình duyệt
+    participant R as WordPress REST
+    participant S as Storefront API
+    participant O as Checkout Shopify
+    K->>R: Thêm vào giỏ (nonce)
+    R->>S: cartCreate hoặc cartLinesAdd
+    S-->>R: Giỏ hàng
+    R-->>K: Giỏ hàng (mã giỏ nằm trong cookie HttpOnly)
+    K->>R: Thanh toán
+    R->>S: Lấy checkoutUrl mới
+    R-->>K: checkoutUrl
+    K->>O: Chuyển sang Shopify
+```
+
+- Mã giỏ của Shopify có phần `key` bí mật. Tài liệu yêu cầu coi nó như mật khẩu, nên JavaScript không được đọc.
+- `checkoutUrl` chỉ lấy khi khách bấm thanh toán, đúng khuyến nghị của Shopify.
+- "Mua trọn bộ" là một lần `cartLinesAdd` với nhiều dòng. Món hết hàng được báo tên, các món còn lại vẫn vào giỏ.
+
+### Đồng bộ khi sản phẩm thay đổi
+
+```mermaid
+sequenceDiagram
+    participant A as Shopify
+    participant W as Plugin WordPress
+    participant C as Cache
+    A->>W: POST products/update
+    W->>W: Tính HMAC trên nội dung gốc, so sánh bằng hash_equals
+    alt Chữ ký sai
+        W-->>A: 401
+    else Đúng
+        W->>W: Bỏ qua nếu X-Shopify-Webhook-Id đã xử lý
+        W->>C: Xóa cache của sản phẩm đó
+        W-->>A: 200, trong 5 giây
+    end
+```
+
+Chiều ngược lại: khi đăng bài có gắn sản phẩm, plugin ghi danh sách bài liên quan vào metafield của sản phẩm qua Admin API. Theme app extension đọc metafield đó bằng Liquid. Trang sản phẩm không gọi sang WordPress, nên WordPress tắt thì cửa hàng vẫn chạy.
+
+## 3. Mô hình dữ liệu
+
+```mermaid
+erDiagram
+    POST }o--o{ PRODUCT : "block Sản phẩm, theo handle"
+    LOOK ||--|{ HOTSPOT : "có"
+    HOTSPOT }o--|| PRODUCT : "handle"
+    LUA_INGREDIENT ||--|| INGREDIENT_MO : "slug = handle"
+    PRODUCT }o--o{ INGREDIENT_MO : "custom.ingredients"
+    PRODUCT }o--o{ SKIN_TYPE_MO : "custom.skin_types"
+    PRODUCT }o--o| SIZE_CHART_MO : "custom.size_chart"
+    PRODUCT ||--|{ VARIANT : "có"
+```
+
+**Khóa nối hai hệ thống là handle** (ví dụ `tinh-chat-rau-ma-b5`), không phải ID. Handle đọc được, giống nhau giữa dữ liệu giả và dữ liệu thật, và dùng được trong CSV. Đổi handle sau khi đã gắn vào bài sẽ làm đứt liên kết, nên quy ước là không đổi.
+
+### WordPress
+
+| Loại | Tên kỹ thuật | Trường |
+|---|---|---|
+| Bài viết | `post` | Tiêu đề, nội dung, ảnh, chuyên mục, dạng bài |
+| Lookbook | `lua_look` | Ảnh chính, lời dẫn, `lua_hotspots`: danh sách `{x, y, handle, nhãn}`, x và y tính theo % |
+| Thành phần | `lua_ingredient` | Tên, `lua_inci` (tên INCI), nội dung, `lua_caution` (lưu ý), `lua_sources` (nguồn tham khảo) |
+| Chuyên mục | `category` | 2 mục cha, 8 mục con |
+| Dạng bài | `lua_format` | Cẩm nang, Câu chuyện, Phỏng vấn |
+| Loại da | `lua_skin_type` | Dầu, Khô, Hỗn hợp, Nhạy cảm; dùng cho từ điển và trắc nghiệm |
+
+### Shopify
+
+| Metafield | Kiểu | Dùng cho |
+|---|---|---|
+| `custom.ingredients` | `list.metaobject_reference` → `lua_ingredient` | Làm đẹp |
+| `custom.skin_types` | `list.metaobject_reference` → `lua_skin_type` | Chăm sóc da |
+| `custom.routine_step` | `single_line_text_field`: `lam-sach`, `dac-tri`, `duong-am`, `chong-nang` | Trắc nghiệm da |
+| `custom.material` | `single_line_text_field` | Thời trang |
+| `custom.care` | `multi_line_text_field` | Thời trang |
+| `custom.size_chart` | `list.metaobject_reference` → `lua_size_chart`, tối đa 1 | Quần áo, giày |
+| `$app:related_articles` | `json` | Bài viết liên quan, plugin ghi |
+
+`size_chart` khai báo dạng danh sách vì tài liệu CSV chỉ liệt kê kiểu danh sách cho metaobject. Các metafield `custom` phải bật quyền đọc cho Storefront API thì WordPress mới thấy.
+
+Metaobject:
+
+- `lua_ingredient`: tên, tên INCI, mô tả ngắn, link sang từ điển.
+- `lua_skin_type`: tên, mô tả.
+- `lua_size_chart`: tên, bảng số đo (JSON), cách đo.
+
+### 24 sản phẩm mẫu
+
+Tên, giá và mô tả là hư cấu.
+
+| Nhóm | Sản phẩm | Giá (₫) | Biến thể |
+|---|---|---|---|
+| Chăm sóc da | Sữa rửa mặt gạo nếp | 320.000 | |
+| | Gel rửa mặt trà xanh | 320.000 | |
+| | Tinh chất rau má B5 | 690.000 | |
+| | Tinh chất niacinamide lá sen | 690.000 | |
+| | Kem dưỡng ceramide tơ tằm | 780.000 | |
+| | Gel dưỡng bí đao | 560.000 | |
+| Trang điểm | Kem chống nắng nâng tông | 520.000 | 2 tông |
+| | Son lì cánh sen | 450.000 | 4 màu |
+| Tóc và cơ thể | Dầu gội bồ kết | 380.000 | 2 dung tích |
+| | Dầu dưỡng thể hạt sen | 490.000 | |
+| Nước hoa | Sớm Tây Hồ | 1.850.000 | 2 dung tích |
+| | Gác Trà | 1.850.000 | 2 dung tích |
+| Quần áo | Áo lụa cổ đổ | 2.450.000 | 4 size × 2 màu |
+| | Quần lụa ống suông | 2.650.000 | 4 size × 2 màu |
+| | Váy lụa hai dây | 3.200.000 | 4 size × 2 màu |
+| | Áo khoác linen dáng dài | 3.850.000 | 4 size |
+| Túi | Túi da nếp gấp | 4.200.000 | 2 màu |
+| | Túi cói đan tay | 1.450.000 | |
+| Giày | Sandal quai mảnh | 1.950.000 | 6 size |
+| | Giày bệt mũi vuông | 2.150.000 | 6 size |
+| | Guốc gỗ quai lụa | 1.750.000 | 6 size |
+| Phụ kiện | Khăn lụa vuông | 890.000 | 3 màu |
+| | Khuyên tai ngọc trai | 1.250.000 | |
+| | Thắt lưng da bản nhỏ | 980.000 | 3 size |
+
+Chăm sóc da có 6 món để trắc nghiệm cho ra bốn chu trình khác nhau. Cả bốn đều kết thúc bằng kem chống nắng.
+
+| Loại da | Làm sạch | Đặc trị | Dưỡng ẩm |
+|---|---|---|---|
+| Dầu | Gel trà xanh | Niacinamide | Gel bí đao |
+| Hỗn hợp | Sữa gạo nếp | Niacinamide | Gel bí đao |
+| Khô | Sữa gạo nếp | Rau má B5 | Ceramide |
+| Nhạy cảm | Sữa gạo nếp | Rau má B5 | Gel bí đao |
+
+## 4. Dữ liệu giả và dữ liệu thật
+
+Plugin có một interface `Product_Source` với hai lớp:
+
+- `Mock_Source`: đọc file JSON trong plugin.
+- `Storefront_Source`: gọi Shopify.
+
+Phần còn lại của plugin không biết đang dùng lớp nào. `LUA_SHOPIFY_MODE=auto` tự chọn theo việc có token hay không. File JSON và `products.csv` được sinh từ **cùng một nguồn**, nên không lệch nhau.
+
+Ở chế độ giả, nút thanh toán mở một trang ghi rõ "Bản demo, chưa nối Shopify".
+
+## 5. Bảo mật
+
+| Chỗ | Cách làm |
+|---|---|
+| Bí mật | Nằm trong `.env`. Một script chép sang `.wp-env.override.json`, cũng không commit. Không gửi token nào xuống trình duyệt. |
+| Storefront API | Dùng private token ở server, kèm header `Shopify-Storefront-Buyer-IP` để Shopify phân biệt từng khách. |
+| Admin API | Token lấy bằng client credentials, hết hạn sau 24 giờ. Plugin tự lấy lại. App chỉ xin `read_products` và `write_products`. |
+| Webhook | HMAC-SHA256 trên nội dung gốc, so sánh bằng `hash_equals`. Thiếu secret thì trả 500, không bỏ qua bước kiểm tra. Chống xử lý trùng bằng `X-Shopify-Webhook-Id`. |
+| REST trong trang quản trị | Nonce và `current_user_can( 'edit_posts' )`. |
+| REST giỏ hàng | Nonce, kiểm tra `Origin`, cookie `HttpOnly; Secure; SameSite=Lax`. Khách chưa đăng nhập dùng chung một nonce, nên nonce một mình là chưa đủ. |
+| Dữ liệu vào và ra | `sanitize_*` khi nhận, `esc_html`, `esc_url`, `esc_attr`, `wp_kses_post` khi in. |
+
+## 6. Phiên bản
+
+| Công cụ | Phiên bản | Ghi chú |
+|---|---|---|
+| WordPress | 7.2 | `theme.json` version 3 |
+| PHP | 8.3 | |
+| Node | ≥ 22.22.2 hoặc ≥ 24.15 | `@wordpress/scripts` 38 yêu cầu |
+| `@wordpress/env` | 12.4 | |
+| `@wordpress/create-block` | 5.4 | |
+| Shopify CLI | 5.2 | |
+| Storefront API, Admin API, webhook | 2026-10 | Dùng được tới 16/10/2027 |
+
+## 7. Nguồn đã tra
+
+- [Phiên bản API](https://shopify.dev/docs/api/usage/versioning), [Storefront API](https://shopify.dev/docs/api/storefront/latest), [giỏ hàng](https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/cart/manage), [cart permalink](https://shopify.dev/docs/apps/build/checkout/create-cart-permalinks)
+- [Dev store](https://shopify.dev/docs/apps/build/stores/development-stores), [tạo app](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard), [client credentials](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant)
+- [Webhook](https://shopify.dev/docs/apps/build/webhooks/subscribe), [xác thực webhook](https://shopify.dev/docs/apps/build/webhooks/verify-deliveries)
+- [App block](https://shopify.dev/docs/storefronts/themes/architecture/blocks/app-blocks), [theme app extension](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration), [thẻ `block`](https://shopify.dev/docs/api/liquid/tags/block), [Skeleton](https://github.com/Shopify/skeleton-theme)
+- [CSV sản phẩm](https://help.shopify.com/en/manual/products/import-export/using-csv)
+- [wp-env](https://github.com/WordPress/gutenberg/blob/trunk/packages/env/README.md), [create-block](https://github.com/WordPress/gutenberg/blob/trunk/packages/create-block/README.md), [theme.json](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/)

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lụa Atelier: hướng thiết kế</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --kem:#F7F1E6; --kem-dam:#ECE3D3; --nau-den:#2A1D17; --nau-khoi:#6B584C;
+  --canh-sen:#9A2C4F; --vien:#D8CAB5; --vien-dam:#8C7767;
+  --serif:'Noto Serif Display',Georgia,serif; --sans:'Be Vietnam Pro',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kem);color:var(--nau-den);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.18;text-wrap:balance}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--canh-sen);outline-offset:3px}
+.trang{max-width:1280px;margin:auto;padding:56px 24px 80px;display:grid;gap:64px}
+@media(min-width:1000px){.trang{grid-template-columns:390px 1fr;gap:88px;padding:64px 56px}}
+
+/* Khung điện thoại */
+.dien-thoai{border:1px solid var(--vien);background:var(--kem);align-self:start;overflow:hidden}
+.dau-trang{display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:60px}
+.ten{font:300 27px/1 var(--serif)}
+.dau-trang button{font:500 14px var(--sans);color:inherit;background:none;border:0;min-height:44px;padding:0;cursor:pointer}
+.anh{position:relative;display:block;width:100%;background:var(--kem-dam);overflow:hidden}
+.anh svg{display:block;width:100%;height:100%}
+.bia{aspect-ratio:4/5}
+.bai{padding:24px 20px 44px;display:grid;gap:12px}
+.bai h1{font-size:40px}
+.phu{color:var(--nau-khoi)}
+.nho{font-size:14px;line-height:1.5}
+
+/* Shop the look: đường chỉ */
+.look{aspect-ratio:1/1}
+.chi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.diem{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;cursor:pointer;padding:0}
+.diem::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--canh-sen);border:3px solid var(--kem)}
+.nhan{position:absolute;background:var(--kem);padding:9px 13px;font-size:14px;line-height:1.4}
+.nhan b{display:block;font-weight:500}
+
+/* Cột phải */
+.cot{display:grid;gap:60px;align-content:start}
+.cot>section{display:grid;gap:22px}
+.cot h2{font-size:30px}
+.cot .mo-dau{font-size:clamp(38px,4.6vw,62px)}
+.mau{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:18px 14px}
+.o{height:92px;border:1px solid var(--vien)}
+.mau p{margin-top:9px}
+.the-hang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(min-width:640px){.the-hang{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.the .anh{aspect-ratio:4/5;margin-bottom:12px}
+.the b{font-weight:500;display:block;line-height:1.4}
+.hang{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.nut{font:500 16px var(--sans);min-height:50px;padding:0 26px;border:1px solid var(--canh-sen);background:var(--canh-sen);color:var(--kem);cursor:pointer}
+.nut.vien{background:none;color:var(--nau-den);border-color:var(--nau-den)}
+.size{display:flex;gap:8px;border:0;padding:0;margin:0}
+.size label{position:relative}
+.size input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.size span{display:grid;place-items:center;min-width:50px;height:50px;border:1px solid var(--vien-dam)}
+.size input:checked+span{background:var(--nau-den);color:var(--kem);border-color:var(--nau-den)}
+.size input:focus-visible+span{outline:2px solid var(--canh-sen);outline-offset:3px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="mem" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9DAC3"/><stop offset=".55" stop-color="#CDB596"/><stop offset="1" stop-color="#9C7F63"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C27A8D"/><stop offset=".6" stop-color="#9A4A63"/><stop offset="1" stop-color="#5E2438"/></linearGradient>
+  <linearGradient id="g3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6F5B"/><stop offset="1" stop-color="#3A2A21"/></linearGradient>
+  <g id="nep" fill="none" stroke-linecap="round" filter="url(#mem)">
+    <path d="M-40 60C90 10 150 210 260 170S420 40 480 120" stroke="#fff" stroke-opacity=".42" stroke-width="26"/>
+    <path d="M-40 130C80 90 160 300 280 250S420 130 480 200" stroke="#2A1D17" stroke-opacity=".28" stroke-width="30"/>
+    <path d="M-40 230C70 180 150 390 270 345S430 220 480 300" stroke="#fff" stroke-opacity=".38" stroke-width="22"/>
+    <path d="M-40 310C90 270 170 470 290 430S430 320 480 390" stroke="#2A1D17" stroke-opacity=".26" stroke-width="34"/>
+    <path d="M-40 420C70 370 170 560 300 520S430 420 480 480" stroke="#fff" stroke-opacity=".3" stroke-width="24"/>
+  </g>
+</defs></svg>
+
+<main class="trang">
+  <div class="dien-thoai">
+    <div class="dau-trang"><button>Menu</button><span class="ten">Lụa</span><button>Giỏ (2)</button></div>
+    <div class="anh bia" role="img" aria-label="Ảnh giữ chỗ: nếp lụa màu cánh sen"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#g2)"/><use href="#nep"/></svg></div>
+    <div class="bai">
+      <h1>Mặc lụa giữa mùa nồm</h1>
+      <p>Lụa hút ẩm nhanh nhưng sợ mồ hôi. Đây là cách chọn, giặt và cất để áo còn đẹp sau mười mùa.</p>
+      <p class="phu nho">Thời trang, đọc 6 phút</p>
+    </div>
+    <div class="anh look">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ảnh giữ chỗ cho lookbook"><rect width="400" height="400" fill="url(#g1)"/><use href="#nep"/></svg>
+      <svg class="chi" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 36C50 30 44 62 30 71" fill="none" stroke="#9A2C4F" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+      <button class="diem" style="left:66%;top:36%" aria-label="Xem Áo lụa cổ đổ"></button>
+      <div class="nhan" style="left:20px;top:70%"><b>Áo lụa cổ đổ</b>2.450.000 ₫</div>
+    </div>
+    <div class="bai"><h2 style="font-size:30px">Một ngày ở Hồ Tây</h2><p class="phu">Bấm vào từng món trên ảnh, hoặc mua trọn bộ.</p></div>
+  </div>
+
+  <div class="cot">
+    <section>
+      <h2 class="mo-dau">Tạp chí trước, cửa hàng sau</h2>
+      <p style="max-width:58ch">Ảnh lớn, chữ ít, lề rộng. Sản phẩm đi cùng câu chuyện như một chú thích ảnh. Một sợi chỉ mảnh nối món đồ trên ảnh với tên của nó, và chỉ xuất hiện trong Shop the look.</p>
+    </section>
+
+    <section>
+      <h2>Màu</h2>
+      <div class="mau nho">
+        <div><div class="o" style="background:#F7F1E6"></div><p>Kem lụa<br><span class="phu">#F7F1E6</span></p></div>
+        <div><div class="o" style="background:#ECE3D3"></div><p>Kem đậm<br><span class="phu">#ECE3D3</span></p></div>
+        <div><div class="o" style="background:#2A1D17"></div><p>Nâu đen<br><span class="phu">#2A1D17</span></p></div>
+        <div><div class="o" style="background:#6B584C"></div><p>Nâu khói<br><span class="phu">#6B584C</span></p></div>
+        <div><div class="o" style="background:#9A2C4F"></div><p>Cánh sen<br><span class="phu">#9A2C4F</span></p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chữ</h2>
+      <p style="font:300 44px/1.2 var(--serif)">Dưỡng ẩm cho da khô, từ rễ đến ngọn</p>
+      <p style="max-width:62ch">Be Vietnam Pro cho nội dung, giá và nút bấm. Rau má làm dịu, ceramide giữ nước, còn bí đao hợp với da dầu. <a href="#thanh-phan" style="color:var(--canh-sen)">Xem từ điển thành phần</a></p>
+    </section>
+
+    <section>
+      <h2>Thẻ sản phẩm</h2>
+      <div class="the-hang">
+        <div class="the"><div class="anh" role="img" aria-label="Ảnh giữ chỗ"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#g1)"/><use href="#nep"/></svg></div><b>Váy lụa hai dây</b><span>3.200.000 ₫</span></div>
+        <div class="the"><div class="anh" role="img" aria-label="Ảnh giữ chỗ"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#g3)"/><use href="#nep"/></svg></div><b>Túi da nếp gấp</b><span>4.200.000 ₫</span></div>
+        <div class="the"><div class="anh" role="img" aria-label="Ảnh giữ chỗ"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#g2)"/><use href="#nep"/></svg></div><b>Son lì cánh sen</b><span>450.000 ₫</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Nút và lựa chọn</h2>
+      <div class="hang"><button class="nut">Thêm vào giỏ</button><button class="nut vien">Tìm size của tôi</button></div>
+      <fieldset class="size"><legend class="nho" style="padding:0 0 8px">Size</legend>
+        <label><input type="radio" name="s" aria-label="Size S"><span>S</span></label>
+        <label><input type="radio" name="s" aria-label="Size M" checked><span>M</span></label>
+        <label><input type="radio" name="s" aria-label="Size L"><span>L</span></label>
+        <label><input type="radio" name="s" aria-label="Size XL"><span>XL</span></label>
+      </fieldset>
+    </section>
+  </div>
+</main>
+</body>
+</html>
