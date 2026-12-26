@@ -133,6 +133,25 @@ erDiagram
 | Chuyên mục | `category` | 2 mục cha, 8 mục con |
 | Dạng bài | `lua_format` | Cẩm nang, Câu chuyện, Phỏng vấn |
 | Loại da | `lua_skin_type` | Dầu, Khô, Hỗn hợp, Nhạy cảm; dùng cho từ điển và trắc nghiệm |
+| Ảnh | `attachment` | Alt có sẵn của WordPress, `lua_credit` (nguồn), `lua_license` (giấy phép), `lua_source_url` |
+
+Chi tiết khi hiện thực ở giai đoạn 1:
+
+- `lua_hotspots` dùng khóa `label` cho nhãn. `lua_sources` là danh sách `{title, url}`.
+- `_lua_sort_key` là trường ẩn, plugin tự tính từ tên thành phần để xếp và lọc theo bảng chữ cái tiếng Việt.
+- `_lua_seed_key` là trường ẩn, lệnh nạp nội dung mẫu dùng để nhận ra mục đã tạo.
+- Loại da không có trang riêng. Link của nó là từ điển đã lọc: `/thanh-phan/?loai-da=kho`. Lọc theo chữ: `?chu=đ`.
+- Cẩm nang nằm ở `/cam-nang/`, các dạng bài khác ở `/dang-bai/{slug}/`.
+
+Plugin có tám khối (block) chỉ viết bằng PHP, không cần bước build:
+
+| Khối `lua-atelier/…` | Hiện gì |
+|---|---|
+| `dictionary-filter` | Lọc theo chữ cái và loại da |
+| `skin-types`, `ingredient-caution`, `ingredient-sources` | Các trường của một thành phần |
+| `look-items` | Tên món đồ trong bộ ảnh, lấy từ `lua_hotspots` |
+| `section-nav` | Chuyên mục con |
+| `image-credit`, `image-credits-list` | Nguồn của một ảnh, và danh sách ở trang Nguồn ảnh |
 
 ### Shopify
 

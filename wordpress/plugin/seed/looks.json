@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "mot-ngay-o-ho-tay",
+    "title": "Một ngày ở Hồ Tây",
+    "excerpt": "Màu kem của sáng sớm, trước khi thành phố thức dậy.",
+    "image": "look-ho-tay.webp",
+    "date": "2026-12-21 08:00:00",
+    "content": [
+      "Sáu giờ sáng, mặt hồ và bầu trời cùng một màu. Bộ đồ này cũng vậy: áo lụa cổ đổ, quần ống suông, không món nào sáng hơn món nào.",
+      "Khăn vuông buộc trên quai túi cói là điểm duy nhất có hoa văn. Đến trưa trời nóng, tháo khăn xuống buộc tóc."
+    ],
+    "hotspots": [
+      {
+        "x": 66,
+        "y": 30,
+        "handle": "ao-lua-co-do",
+        "label": "Áo lụa cổ đổ"
+      },
+      {
+        "x": 48,
+        "y": 62,
+        "handle": "quan-lua-ong-suong",
+        "label": "Quần lụa ống suông"
+      },
+      {
+        "x": 24,
+        "y": 55,
+        "handle": "tui-coi-dan-tay",
+        "label": "Túi cói đan tay"
+      },
+      {
+        "x": 30,
+        "y": 48,
+        "handle": "khan-lua-vuong",
+        "label": "Khăn lụa vuông"
+      }
+    ]
+  },
+  {
+    "slug": "gac-tra",
+    "title": "Gác trà",
+    "excerpt": "Xanh của lá trà ủ lâu, trong căn gác không bật đèn.",
+    "image": "look-gac-tra.webp",
+    "date": "2026-12-14 08:00:00",
+    "content": [
+      "Váy lụa hai dây mặc dưới áo khoác linen dáng dài. Hai chất liệu cùng nhăn, nhưng nhăn theo hai cách khác nhau.",
+      "Guốc gỗ để ngoài cửa. Đi lên cầu thang gỗ bằng chân trần thì không ai nghe thấy."
+    ],
+    "hotspots": [
+      {
+        "x": 52,
+        "y": 34,
+        "handle": "vay-lua-hai-day",
+        "label": "Váy lụa hai dây"
+      },
+      {
+        "x": 70,
+        "y": 40,
+        "handle": "ao-khoac-linen-dang-dai",
+        "label": "Áo khoác linen dáng dài"
+      },
+      {
+        "x": 46,
+        "y": 90,
+        "handle": "guoc-go-quai-lua",
+        "label": "Guốc gỗ quai lụa"
+      }
+    ]
+  },
+  {
+    "slug": "pho-co-sau-mua",
+    "title": "Phố cổ sau mưa",
+    "excerpt": "Nâu của gỗ ướt, mái ngói và cà phê đầu ngõ.",
+    "image": "look-pho-co.webp",
+    "date": "2026-12-07 08:00:00",
+    "content": [
+      "Mưa vừa tạnh thì đi giày bệt, đừng đi sandal. Quần lụa xắn lên một nấc, thắt lưng da bản nhỏ giữ cạp ở đúng chỗ.",
+      "Túi da nếp gấp đeo sát người, vì vỉa hè phố cổ chỉ vừa một người rưỡi."
+    ],
+    "hotspots": [
+      {
+        "x": 50,
+        "y": 28,
+        "handle": "ao-lua-co-do",
+        "label": "Áo lụa cổ đổ"
+      },
+      {
+        "x": 52,
+        "y": 46,
+        "handle": "that-lung-da-ban-nho",
+        "label": "Thắt lưng da bản nhỏ"
+      },
+      {
+        "x": 28,
+        "y": 52,
+        "handle": "tui-da-nep-gap",
+        "label": "Túi da nếp gấp"
+      },
+      {
+        "x": 44,
+        "y": 92,
+        "handle": "giay-bet-mui-vuong",
+        "label": "Giày bệt mũi vuông"
+      }
+    ]
+  },
+  {
+    "slug": "chieu-muon-tren-de",
+    "title": "Chiều muộn trên đê",
+    "excerpt": "Màu đất nung lúc nắng đã thấp và gió bắt đầu lên.",
+    "image": "look-chieu-muon.webp",
+    "date": "2026-11-29 08:00:00",
+    "content": [
+      "Váy lụa bay về một phía, nên mọi thứ còn lại phải đứng yên: khuyên tai ngọc trai nhỏ, sandal quai mảnh, tay không cầm gì.",
+      "Lụa màu đất nung ăn nắng chiều hơn mọi màu khác. Chụp trong hai mươi phút, trước khi mặt trời chạm bãi ngô."
+    ],
+    "hotspots": [
+      {
+        "x": 50,
+        "y": 40,
+        "handle": "vay-lua-hai-day",
+        "label": "Váy lụa hai dây"
+      },
+      {
+        "x": 58,
+        "y": 14,
+        "handle": "khuyen-tai-ngoc-trai",
+        "label": "Khuyên tai ngọc trai"
+      },
+      {
+        "x": 48,
+        "y": 93,
+        "handle": "sandal-quai-manh",
+        "label": "Sandal quai mảnh"
+      }
+    ]
+  }
+]

@@ -15,6 +15,59 @@ Tôi không tạo tài khoản, đăng nhập hay lấy token thay bạn đượ
 
 Chưa cần gì từ Shopify.
 
+### Chạy phần WordPress trên Mac
+
+Mở Docker Desktop và đợi biểu tượng cá voi đứng yên. Mở Terminal, làm lần lượt. Chưa có mã trên máy thì tải về trước:
+
+```bash
+git clone https://github.com/luongcongduy97/lua-atelier.git
+```
+
+```bash
+cd lua-atelier
+```
+
+Cài công cụ `wp-env` vào đúng thư mục dự án (không cài vào cả máy):
+
+```bash
+npm install
+```
+
+Khởi động WordPress. Lần đầu mất vài phút vì Docker phải tải ảnh nền:
+
+```bash
+npm start
+```
+
+Nạp nội dung mẫu. Chạy lại bao nhiêu lần cũng không tạo trùng:
+
+```bash
+npm run seed
+```
+
+Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost:8888/wp-admin>, tài khoản `admin`, mật khẩu `password`. Đây là tài khoản mặc định của `wp-env`, chỉ dùng trên máy bạn.
+
+| Lệnh | Việc |
+|---|---|
+| `npm start` | Bật WordPress, tự bật plugin và theme |
+| `npm stop` | Tắt, dữ liệu vẫn còn |
+| `npm run seed` | Nạp nội dung mẫu, giữ nguyên thứ đã có |
+| `npm run seed:force` | Đưa các mục mẫu về nội dung gốc, **mất sửa đổi của bạn trên các mục đó** |
+| `npm test` | Chạy test PHP |
+| `npm run wp -- <lệnh>` | Chạy WP-CLI, ví dụ `npm run wp -- post list` |
+
+### Khi gặp lỗi
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| `Cannot connect to the Docker daemon` hoặc `failed to connect to the docker API` | Docker Desktop chưa mở |
+| Cổng 8888 đang bận | `WP_ENV_PORT=8890 npm start` rồi mở `localhost:8890` |
+| `/lookbook/` báo 404 | `npm run wp -- rewrite flush` |
+| Trang tiếng Anh | Chạy lại `npm run seed` khi có mạng để tải gói tiếng Việt |
+| Muốn làm lại từ đầu | `npx wp-env destroy` (xóa hết dữ liệu WordPress của dự án), rồi `npm start` và `npm run seed` |
+
+Đừng chạy bằng `sudo`: Apache trong Docker từ chối chạy với user root.
+
 ## Trước giai đoạn 2: dev store
 
 - [ ] Đăng ký tài khoản Shopify Partner (miễn phí), rồi vào [Dev Dashboard](https://dev.shopify.com/dashboard/).

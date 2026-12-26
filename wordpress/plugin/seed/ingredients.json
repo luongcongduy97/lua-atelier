@@ -1,0 +1,560 @@
+[
+  {
+    "slug": "allantoin",
+    "title": "Allantoin",
+    "inci": "Allantoin",
+    "skin_types": [
+      "kho",
+      "nhay-cam",
+      "hon-hop"
+    ],
+    "excerpt": "Chất làm dịu nhẹ, hay đi kèm trong kem cho da nhạy cảm.",
+    "content": [
+      "Allantoin có tự nhiên trong một số loài cây như liên mộc, nhưng loại dùng trong mỹ phẩm thường được tổng hợp. Nó giúp lớp ngoài của da mềm hơn và dễ chịu hơn.",
+      "Bạn thường gặp nó ở nồng độ dưới 2%, trong kem dưỡng, sữa rửa mặt và cả sản phẩm cho trẻ nhỏ."
+    ],
+    "caution": "Hiếm khi gây kích ứng. Nếu da đỏ sau khi dùng, thủ phạm thường là thành phần khác trong cùng sản phẩm.",
+    "sources": [
+      {
+        "title": "Safety assessment of allantoin and its related complexes, International Journal of Toxicology, 2010",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20448269/"
+      }
+    ]
+  },
+  {
+    "slug": "bi-dao",
+    "title": "Bí đao",
+    "inci": "Benincasa Hispida Fruit Extract",
+    "skin_types": [
+      "dau",
+      "hon-hop",
+      "nhay-cam"
+    ],
+    "excerpt": "Chiết xuất quả bí đao, cho cảm giác mát và nhẹ mặt.",
+    "content": [
+      "Bí đao gần chín hết là nước, nên chiết xuất của nó thường dùng làm nền cho các loại gel mỏng. Người Việt quen rửa mặt bằng nước bí đao vào mùa hè, và cảm giác mát ấy là có thật.",
+      "Nghiên cứu về bí đao trên da người còn rất ít, chủ yếu làm trong phòng thí nghiệm. Hãy coi đây là một thành phần dễ chịu, đừng chờ nó thay cho đặc trị."
+    ],
+    "caution": "Trên bao bì có thể ghi tên cũ là Benincasa Cerifera. Nước bí đao tự nấu dễ hỏng, chỉ nên dùng trong ngày.",
+    "sources": [
+      {
+        "title": "Formulation and in vitro evaluation of the topical antiageing preparation of the fruit of Benincasa hispida, Journal of Ayurveda and Integrative Medicine, 2011",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22022154/"
+      }
+    ]
+  },
+  {
+    "slug": "bo-ket",
+    "title": "Bồ kết",
+    "inci": "Gleditsia Sinensis Fruit Extract",
+    "skin_types": [
+      "dau",
+      "hon-hop"
+    ],
+    "excerpt": "Quả khô giàu saponin, tạo bọt nhẹ, làm sạch da đầu theo cách của bà.",
+    "content": [
+      "Saponin trong quả bồ kết làm nước nổi bọt và cuốn dầu đi. Bọt thưa hơn dầu gội thường, tóc gội xong hơi rít tay.",
+      "Trong dầu gội đóng chai, chiết xuất bồ kết thường đi cùng chất làm sạch hiện đại. Phần nó góp nhiều nhất là mùi hương và cảm giác quen thuộc."
+    ],
+    "caution": "Rất cay mắt. Không dùng trên da đầu đang trầy xước.",
+    "sources": [
+      {
+        "title": "Gleditsia species: an ethnomedical, phytochemical and pharmacological review, Journal of Ethnopharmacology, 2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26643065/"
+      }
+    ]
+  },
+  {
+    "slug": "bo-hat-mo",
+    "title": "Bơ hạt mỡ",
+    "inci": "Butyrospermum Parkii Butter",
+    "skin_types": [
+      "kho",
+      "nhay-cam"
+    ],
+    "excerpt": "Chất béo đặc từ hạt cây shea, khóa ẩm cho chỗ khô nhất.",
+    "content": [
+      "Bơ hạt mỡ đặc ở nhiệt độ phòng và chảy ra khi gặp hơi ấm của tay. Nó phủ một lớp mỏng trên da, làm chậm quá trình mất nước.",
+      "Hợp với khuỷu tay, gót chân, môi và những ngày hanh. Trên mặt, chỉ nên chấm ở vùng khô."
+    ],
+    "caution": "Có thể gây bí với da dễ nổi mụn. Người dị ứng hạt nên thử trước ở cổ tay.",
+    "sources": [
+      {
+        "title": "Anti-inflammatory and skin barrier repair effects of topical application of some plant oils, International Journal of Molecular Sciences, 2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29280987/"
+      }
+    ]
+  },
+  {
+    "slug": "ceramide",
+    "title": "Ceramide",
+    "inci": "Ceramide NP, Ceramide AP, Ceramide EOP",
+    "skin_types": [
+      "kho",
+      "nhay-cam",
+      "hon-hop",
+      "dau"
+    ],
+    "excerpt": "Chất béo có sẵn trong da, là phần vữa giữ các tế bào lại với nhau.",
+    "content": [
+      "Khoảng một nửa lượng chất béo ở lớp ngoài cùng của da là ceramide. Khi thiếu nó, da mất nước nhanh và dễ bị kích ứng.",
+      "Ceramide trong mỹ phẩm hoạt động tốt hơn khi đi cùng cholesterol và axit béo. Tìm cả ba cái tên này trên nhãn."
+    ],
+    "caution": "Lành với hầu hết mọi loại da. Tên trên nhãn có thể là Ceramide NP, AP, EOP hoặc các số 1, 3, 6.",
+    "sources": [
+      {
+        "title": "Ceramides and skin function, American Journal of Clinical Dermatology, 2003",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12553851/"
+      }
+    ]
+  },
+  {
+    "slug": "dau-dua",
+    "title": "Dầu dừa",
+    "inci": "Cocos Nucifera Oil",
+    "skin_types": [
+      "kho"
+    ],
+    "excerpt": "Dầu quen thuộc cho tóc và cơ thể, không phải cho mọi gương mặt.",
+    "content": [
+      "Dầu dừa giữ ẩm tốt cho da khô ở tay chân. Một thử nghiệm so sánh cho thấy dầu dừa nguyên chất và dầu khoáng cải thiện da khô ở mức tương đương.",
+      "Với tóc, thoa một ít trước khi gội giúp sợi tóc đỡ hút nước và đỡ xơ."
+    ],
+    "caution": "Dễ gây bí lỗ chân lông. Không nên thoa lên mặt nếu da bạn dầu hoặc hay nổi mụn.",
+    "sources": [
+      {
+        "title": "Trial comparing extra virgin coconut oil with mineral oil as a moisturizer for mild to moderate xerosis, Dermatitis, 2004",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15724344/"
+      }
+    ]
+  },
+  {
+    "slug": "dat-set-trang",
+    "title": "Đất sét trắng",
+    "inci": "Kaolin",
+    "skin_types": [
+      "dau",
+      "hon-hop"
+    ],
+    "excerpt": "Bột khoáng mịn, hút dầu và tạo độ lì.",
+    "content": [
+      "Kaolin là loại đất sét hút dầu nhẹ nhất trong các loại thường gặp. Nó có trong mặt nạ, phấn phủ và sữa rửa mặt cho da dầu.",
+      "Đắp mặt nạ đất sét khi còn ẩm và rửa đi trước khi nó khô cứng. Để khô hẳn chỉ làm da căng thêm."
+    ],
+    "caution": "Da khô hoặc đang bong tróc nên bỏ qua. Một tuần một lần là đủ với da dầu.",
+    "sources": [
+      {
+        "title": "Safety assessment of aluminum silicate, kaolin and related clays, International Journal of Toxicology, 2003",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12851164/"
+      }
+    ]
+  },
+  {
+    "slug": "gao-nep",
+    "title": "Gạo nếp",
+    "inci": "Oryza Sativa Extract",
+    "skin_types": [
+      "kho",
+      "nhay-cam",
+      "hon-hop",
+      "dau"
+    ],
+    "excerpt": "Chiết xuất và dầu cám gạo, làm mềm da và làm dịu cảm giác căng.",
+    "content": [
+      "Từ nước vo gạo đến sữa rửa mặt, gạo có mặt trong thói quen làm đẹp của nhiều nước châu Á. Chiết xuất gạo chứa tinh bột, đạm và một ít chất chống oxy hóa.",
+      "Trong sữa rửa mặt, phần gạo giúp bọt mịn và rửa xong đỡ khô. Tác dụng làm sáng da thì chưa có bằng chứng chắc chắn."
+    ],
+    "caution": "Nước vo gạo để lâu sẽ lên men và có vi khuẩn. Sản phẩm đóng chai ổn định hơn.",
+    "sources": [
+      {
+        "title": "Safety assessment of Oryza sativa (rice) bran oil and related ingredients, International Journal of Toxicology, 2006",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17090480/"
+      }
+    ]
+  },
+  {
+    "slug": "glycerin",
+    "title": "Glycerin",
+    "inci": "Glycerin",
+    "skin_types": [
+      "dau",
+      "kho",
+      "hon-hop",
+      "nhay-cam"
+    ],
+    "excerpt": "Chất hút nước rẻ, lành và có mặt gần như ở mọi hũ kem.",
+    "content": [
+      "Glycerin kéo nước vào lớp ngoài của da và giữ lại ở đó. Da vốn cũng tự tạo ra glycerin.",
+      "Nó thường đứng ngay sau nước trên bảng thành phần. Một loại kem rẻ có nhiều glycerin vẫn có thể dưỡng ẩm rất tốt."
+    ],
+    "caution": "Nồng độ cao có thể gây dính. Không có tác dụng phụ đáng ngại ở mức dùng thông thường.",
+    "sources": [
+      {
+        "title": "Glycerol and the skin: holistic approach to its origin and functions, British Journal of Dermatology, 2008",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+      }
+    ]
+  },
+  {
+    "slug": "hat-sen",
+    "title": "Hạt sen",
+    "inci": "Nelumbo Nucifera Seed Extract",
+    "skin_types": [
+      "kho",
+      "hon-hop",
+      "nhay-cam"
+    ],
+    "excerpt": "Chiết xuất từ hạt sen, thường đi trong dầu và kem dưỡng thể.",
+    "content": [
+      "Hạt sen chứa đạm, tinh bột và một số hợp chất chống oxy hóa. Trong mỹ phẩm nó giữ vai trò phụ, bổ sung cho dầu nền.",
+      "Nghiên cứu trên da người còn ít. Lý do thuyết phục nhất để chọn nó là chất kem dễ chịu và mùi nhẹ."
+    ],
+    "caution": "Nếu bạn từng dị ứng khi ăn hạt sen, hãy thử ở cổ tay trước.",
+    "sources": [
+      {
+        "title": "Anti-aging potential of phytoextract loaded pharmaceutical creams, Oxidative Medicine and Cellular Longevity, 2015",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26448818/"
+      }
+    ]
+  },
+  {
+    "slug": "hyaluronic-acid",
+    "title": "Hyaluronic acid",
+    "inci": "Sodium Hyaluronate",
+    "skin_types": [
+      "dau",
+      "kho",
+      "hon-hop",
+      "nhay-cam"
+    ],
+    "excerpt": "Phân tử giữ nước có sẵn trong da, làm da căng mọng tạm thời.",
+    "content": [
+      "Hyaluronic acid giữ được lượng nước gấp nhiều lần trọng lượng của nó. Loại phân tử lớn nằm trên bề mặt, loại nhỏ đi xuống sâu hơn một chút.",
+      "Thoa khi da còn ẩm rồi phủ kem lên trên. Trong phòng máy lạnh khô, thoa một mình nó lên da khô có thể làm bạn thấy căng hơn."
+    ],
+    "caution": "Lành với hầu hết mọi loại da. Cần một lớp kem khóa lại.",
+    "sources": [
+      {
+        "title": "Hyaluronic acid: a key molecule in skin aging, Dermato-Endocrinology, 2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23467280/"
+      }
+    ]
+  },
+  {
+    "slug": "kem-oxit",
+    "title": "Kẽm oxit",
+    "inci": "Zinc Oxide",
+    "skin_types": [
+      "nhay-cam",
+      "dau",
+      "hon-hop",
+      "kho"
+    ],
+    "excerpt": "Màng lọc nắng dạng khoáng, chặn cả UVA và UVB.",
+    "content": [
+      "Kẽm oxit nằm trên bề mặt da, hấp thụ và tán xạ tia cực tím. Nó ít gây cay mắt nên hay có trong kem chống nắng cho da nhạy cảm và trẻ nhỏ.",
+      "Nhược điểm là vệt trắng. Các loại nâng tông thêm sắc tố để biến vệt trắng ấy thành lớp nền."
+    ],
+    "caution": "Thoa đủ lượng, khoảng hai đốt ngón tay cho mặt và cổ. Thoa lại sau hai giờ khi ở ngoài trời.",
+    "sources": [
+      {
+        "title": "Titanium dioxide and zinc oxide nanoparticles in sunscreens, Nanotechnology, Science and Applications, 2011",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24198489/"
+      }
+    ]
+  },
+  {
+    "slug": "la-sen",
+    "title": "Lá sen",
+    "inci": "Nelumbo Nucifera Leaf Extract",
+    "skin_types": [
+      "dau",
+      "hon-hop"
+    ],
+    "excerpt": "Chiết xuất lá sen, giàu polyphenol, hay có trong sản phẩm cho da dầu.",
+    "content": [
+      "Mặt lá sen không dính nước, và hình ảnh ấy khiến nhiều người tin nó làm da sạch hơn. Thật ra thứ được dùng là polyphenol, nhóm chất chống oxy hóa trong lá.",
+      "Bằng chứng trên da người còn mỏng. Trong tinh chất cho da dầu, phần làm việc chính thường là niacinamide đi cùng."
+    ],
+    "caution": "Chưa ghi nhận vấn đề đáng kể. Thử trước ở cổ tay như mọi chiết xuất cây.",
+    "sources": [
+      {
+        "title": "Anti-aging potential of phytoextract loaded pharmaceutical creams, Oxidative Medicine and Cellular Longevity, 2015",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26448818/"
+      }
+    ]
+  },
+  {
+    "slug": "lo-hoi",
+    "title": "Lô hội",
+    "inci": "Aloe Barbadensis Leaf Juice",
+    "skin_types": [
+      "dau",
+      "kho",
+      "hon-hop",
+      "nhay-cam"
+    ],
+    "excerpt": "Gel trong từ lá nha đam, làm mát và làm dịu.",
+    "content": [
+      "Gel lô hội hầu hết là nước cùng một ít polysaccharide, chất tạo cảm giác trơn mát. Nhiều người dùng nó sau khi đi nắng.",
+      "Nên chọn sản phẩm mà lô hội đứng gần đầu danh sách. Loại màu xanh đậm và thơm nồng thường có nhiều phẩm màu hơn lô hội."
+    ],
+    "caution": "Nhựa vàng sát vỏ lá có thể gây kích ứng. Tự cắt lá tươi thì phải rửa sạch phần này.",
+    "sources": [
+      {
+        "title": "Aloe vera: a short review, Indian Journal of Dermatology, 2008",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19882025/"
+      }
+    ]
+  },
+  {
+    "slug": "nghe",
+    "title": "Nghệ",
+    "inci": "Curcuma Longa Root Extract",
+    "skin_types": [
+      "hon-hop",
+      "dau"
+    ],
+    "excerpt": "Củ vàng của gian bếp, có curcumin chống oxy hóa.",
+    "content": [
+      "Curcumin là phần được nghiên cứu nhiều nhất trong nghệ. Một bài tổng quan năm 2016 thấy có tín hiệu tốt cho da, nhưng các nghiên cứu còn nhỏ và khác nhau nhiều.",
+      "Trong mỹ phẩm, nghệ thường được tách bớt màu để không làm vàng da."
+    ],
+    "caution": "Nghệ tươi làm vàng da và quần áo, có thể gây kích ứng. Không đắp lên vết thương hở.",
+    "sources": [
+      {
+        "title": "Effects of turmeric (Curcuma longa) on skin health: a systematic review of the clinical evidence, Phytotherapy Research, 2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27213821/"
+      }
+    ]
+  },
+  {
+    "slug": "niacinamide",
+    "title": "Niacinamide",
+    "inci": "Niacinamide",
+    "skin_types": [
+      "dau",
+      "hon-hop",
+      "kho",
+      "nhay-cam"
+    ],
+    "excerpt": "Một dạng vitamin B3, đa năng và dễ hợp.",
+    "content": [
+      "Niacinamide là một trong những thành phần được thử nghiệm nhiều nhất trên da người. Ở mức 2% nó từng giúp giảm bã nhờn, ở mức 5% cải thiện nếp nhăn nhỏ và đốm nâu sau vài tuần.",
+      "Nó đi cùng được với gần như mọi thứ khác. Không cần nồng độ 10% mới có tác dụng."
+    ],
+    "caution": "Nồng độ cao có thể gây đỏ hoặc ngứa nhẹ. Bắt đầu với 2 đến 5%.",
+    "sources": [
+      {
+        "title": "The effect of 2% niacinamide on facial sebum production, Journal of Cosmetic and Laser Therapy, 2006",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16766489/"
+      },
+      {
+        "title": "Niacinamide: a B vitamin that improves aging facial skin appearance, Dermatologic Surgery, 2005",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16029679/"
+      }
+    ]
+  },
+  {
+    "slug": "panthenol",
+    "title": "Panthenol",
+    "inci": "Panthenol",
+    "skin_types": [
+      "kho",
+      "nhay-cam",
+      "hon-hop",
+      "dau"
+    ],
+    "excerpt": "Tiền vitamin B5, dưỡng ẩm và làm dịu da đang khó chịu.",
+    "content": [
+      "Vào da, panthenol chuyển thành vitamin B5. Nó giúp lớp ngoài của da giữ nước và đỡ rát.",
+      "Mức 1% đã cho thấy hiệu quả dưỡng ẩm trong nghiên cứu. Các loại kem phục hồi thường dùng 5%."
+    ],
+    "caution": "Rất ít khi gây dị ứng. Kem 5% hơi đặc, da dầu nên dùng lớp mỏng.",
+    "sources": [
+      {
+        "title": "Skin moisturizing effects of panthenol-based formulations, Journal of Cosmetic Science, 2011",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21982351/"
+      },
+      {
+        "title": "Topical use of dexpanthenol in skin disorders, American Journal of Clinical Dermatology, 2002",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12113650/"
+      }
+    ]
+  },
+  {
+    "slug": "rau-ma",
+    "title": "Rau má",
+    "inci": "Centella Asiatica Extract",
+    "skin_types": [
+      "nhay-cam",
+      "kho",
+      "hon-hop",
+      "dau"
+    ],
+    "excerpt": "Loài rau quen thuộc, có các hoạt chất làm dịu và hỗ trợ da phục hồi.",
+    "content": [
+      "Rau má chứa bốn hoạt chất hay được nhắc tới: asiaticoside, madecassoside, asiatic acid và madecassic acid. Chúng được nghiên cứu về khả năng làm dịu và hỗ trợ tạo collagen.",
+      "Trên nhãn, bạn có thể thấy tên cả cây hoặc tên từng hoạt chất. Ghi rõ hoạt chất thì dễ biết mình đang mua gì hơn."
+    ],
+    "caution": "Một số ít người bị dị ứng tiếp xúc. Thử ở cổ tay hai ngày trước khi thoa mặt.",
+    "sources": [
+      {
+        "title": "Centella asiatica in cosmetology, Advances in Dermatology and Allergology, 2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24278045/"
+      }
+    ]
+  },
+  {
+    "slug": "retinol",
+    "title": "Retinol",
+    "inci": "Retinol",
+    "skin_types": [
+      "dau",
+      "hon-hop",
+      "kho"
+    ],
+    "excerpt": "Một dạng vitamin A, làm mờ nếp nhăn nhỏ khi dùng đều và đủ lâu.",
+    "content": [
+      "Retinol thúc da thay tế bào nhanh hơn và hỗ trợ tạo collagen. Kết quả thường thấy sau khoảng ba đến sáu tháng.",
+      "Bắt đầu với hai tối mỗi tuần, một lượng bằng hạt đậu cho cả mặt, thoa trên da đã khô. Tuần đầu bong nhẹ là chuyện thường gặp."
+    ],
+    "caution": "Không dùng khi mang thai hoặc đang chuẩn bị mang thai. Chỉ dùng buổi tối và chống nắng kỹ vào ban ngày.",
+    "sources": [
+      {
+        "title": "Improvement of naturally aged skin with vitamin A (retinol), Archives of Dermatology, 2007",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17515510/"
+      }
+    ]
+  },
+  {
+    "slug": "salicylic-acid",
+    "title": "Salicylic acid",
+    "inci": "Salicylic Acid",
+    "skin_types": [
+      "dau",
+      "hon-hop"
+    ],
+    "excerpt": "BHA tan trong dầu, làm thông lỗ chân lông.",
+    "content": [
+      "Vì tan trong dầu, salicylic acid vào được bên trong lỗ chân lông và làm lỏng phần bít tắc. Nó hợp với da có mụn đầu đen và mụn ẩn.",
+      "Nồng độ mỹ phẩm thường từ 0,5 đến 2%. Dùng hai đến ba lần mỗi tuần trước, da quen rồi mới tăng."
+    ],
+    "caution": "Tránh dùng nếu bạn dị ứng aspirin. Hỏi bác sĩ khi mang thai. Dễ gây khô nếu dùng cùng retinol.",
+    "sources": [
+      {
+        "title": "Salicylic acid as a peeling agent: a comprehensive review, Clinical, Cosmetic and Investigational Dermatology, 2015",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26347269/"
+      }
+    ]
+  },
+  {
+    "slug": "squalane",
+    "title": "Squalane",
+    "inci": "Squalane",
+    "skin_types": [
+      "kho",
+      "hon-hop",
+      "nhay-cam",
+      "dau"
+    ],
+    "excerpt": "Dầu nhẹ, thấm nhanh, gần giống chất béo có sẵn trên da.",
+    "content": [
+      "Da tự tạo ra squalene, và squalane là dạng bền hơn của nó. Loại dùng trong mỹ phẩm hiện nay thường làm từ ô liu hoặc mía.",
+      "Hai ba giọt ép lên da sau bước kem là đủ. Nó không để lại cảm giác dính như nhiều loại dầu khác."
+    ],
+    "caution": "Hiếm khi gây kích ứng. Da rất dầu nên thử ở một vùng nhỏ trước.",
+    "sources": [
+      {
+        "title": "Biological and pharmacological activities of squalene and related compounds, Molecules, 2009",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19169201/"
+      }
+    ]
+  },
+  {
+    "slug": "to-tam",
+    "title": "Tơ tằm",
+    "inci": "Hydrolyzed Silk",
+    "skin_types": [
+      "kho",
+      "nhay-cam",
+      "hon-hop"
+    ],
+    "excerpt": "Đạm tơ cắt nhỏ, tạo lớp màng mịn trên da và tóc.",
+    "content": [
+      "Sợi tơ gồm hai loại đạm là fibroin và sericin. Khi được cắt nhỏ, chúng tan trong nước và bám thành lớp màng rất mỏng, làm da và tóc mượt tay hơn.",
+      "Đây là thành phần của cảm giác hơn là của đặc trị. Trong kem dưỡng, phần phục hồi da thường do ceramide đảm nhận."
+    ],
+    "caution": "Người dị ứng với tơ tằm nên tránh.",
+    "sources": [
+      {
+        "title": "Safety assessment of silk protein ingredients as used in cosmetics, International Journal of Toxicology, 2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33203267/"
+      }
+    ]
+  },
+  {
+    "slug": "tra-xanh",
+    "title": "Trà xanh",
+    "inci": "Camellia Sinensis Leaf Extract",
+    "skin_types": [
+      "dau",
+      "hon-hop",
+      "nhay-cam"
+    ],
+    "excerpt": "Lá trà giàu polyphenol, chống oxy hóa và làm dịu.",
+    "content": [
+      "Nhóm polyphenol trong trà xanh, nhất là EGCG, giúp da chống lại một phần tác hại của nắng và ô nhiễm. Nó hỗ trợ kem chống nắng chứ không thay thế được.",
+      "Hoạt chất này dễ hỏng khi gặp sáng và không khí. Chai sẫm màu, nắp kín đáng tin hơn hũ trong suốt."
+    ],
+    "caution": "Chiết xuất đậm đặc có thể gây khô. Nước trà tự pha không nên để qua ngày.",
+    "sources": [
+      {
+        "title": "Protective mechanisms of green tea polyphenols in skin, Oxidative Medicine and Cellular Longevity, 2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22792414/"
+      }
+    ]
+  },
+  {
+    "slug": "urea",
+    "title": "Urea",
+    "inci": "Urea",
+    "skin_types": [
+      "kho"
+    ],
+    "excerpt": "Vừa hút nước vừa làm mềm lớp sừng, rất hợp với gót chân và khuỷu tay.",
+    "content": [
+      "Urea có sẵn trong da và giảm đi ở người da khô. Dưới 10% nó chủ yếu dưỡng ẩm, trên 10% nó bắt đầu làm bong lớp sừng dày.",
+      "Kem urea 10% cho chân, thoa sau khi tắm, là một trong những cách rẻ và hiệu quả nhất cho gót nứt."
+    ],
+    "caution": "Gây xót trên da trầy xước hoặc vừa cạo. Không thoa nồng độ cao lên mặt.",
+    "sources": [
+      {
+        "title": "Urea in dermatology: a review, Dermatology and Therapy, 2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34596890/"
+      }
+    ]
+  },
+  {
+    "slug": "vitamin-c",
+    "title": "Vitamin C",
+    "inci": "Ascorbic Acid",
+    "skin_types": [
+      "kho",
+      "hon-hop",
+      "dau"
+    ],
+    "excerpt": "Chất chống oxy hóa giúp da sáng và đều màu hơn.",
+    "content": [
+      "Da cần vitamin C để tạo collagen. Khi thoa ngoài, nó còn hỗ trợ kem chống nắng trước các gốc tự do.",
+      "Dạng ascorbic acid tinh khiết mạnh nhất nhưng dễ hỏng. Tinh chất ngả màu cam đậm hoặc nâu thì nên bỏ."
+    ],
+    "caution": "Có thể gây châm chích. Da nhạy cảm nên bắt đầu dưới 10% hoặc chọn dẫn xuất dịu hơn.",
+    "sources": [
+      {
+        "title": "The roles of vitamin C in skin health, Nutrients, 2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28805671/"
+      }
+    ]
+  }
+]

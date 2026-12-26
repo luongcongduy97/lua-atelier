@@ -1,0 +1,45 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"lua-main","layout":{"type":"constrained","contentSize":"1280px"}} -->
+<main class="wp-block-group lua-main">
+<!-- wp:pattern {"slug":"lua-atelier/dictionary-head"} /-->
+
+<!-- wp:lua-atelier/dictionary-filter /-->
+
+<!-- wp:query {"queryId":1,"query":{"inherit":true},"className":"lua-rows lua-dictionary"} -->
+<div class="wp-block-query lua-rows lua-dictionary"><!-- wp:post-template -->
+<!-- wp:group {"tagName":"article","className":"lua-row","layout":{"type":"default"}} -->
+<article class="wp-block-group lua-row">
+<!-- wp:group {"className":"lua-row-name","layout":{"type":"default"}} -->
+<div class="wp-block-group lua-row-name">
+<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"tieu-de-nho"} /-->
+
+<!-- wp:paragraph {"className":"lua-inci","metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"lua_inci"}}}}} -->
+<p class="lua-inci"></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:post-excerpt {"excerptLength":40} /-->
+
+<!-- wp:lua-atelier/skin-types /-->
+</article>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"none","layout":{"type":"flex","justifyContent":"space-between"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:pattern {"slug":"lua-atelier/dictionary-empty"} /-->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

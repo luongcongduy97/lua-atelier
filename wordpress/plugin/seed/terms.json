@@ -1,0 +1,108 @@
+[
+  {
+    "taxonomy": "category",
+    "slug": "lam-dep",
+    "name": "Làm đẹp",
+    "description": "Chăm da, trang điểm, tóc và mùi hương. Viết chậm, thử thật, nói rõ điều gì có bằng chứng và điều gì chỉ là thói quen."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "cham-soc-da",
+    "name": "Chăm sóc da",
+    "parent": "lam-dep",
+    "description": "Làm sạch, dưỡng ẩm, chống nắng. Bắt đầu từ làn da bạn đang có."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "trang-diem",
+    "name": "Trang điểm",
+    "parent": "lam-dep",
+    "description": "Ít lớp hơn, đặt đúng chỗ hơn."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "toc-va-co-the",
+    "name": "Tóc và cơ thể",
+    "parent": "lam-dep",
+    "description": "Từ nồi bồ kết của bà đến chai dầu dưỡng trên kệ."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "nuoc-hoa",
+    "name": "Nước hoa",
+    "parent": "lam-dep",
+    "description": "Mùi hương trong khí hậu nóng ẩm."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "thoi-trang",
+    "name": "Thời trang",
+    "description": "Lụa, da, cói và cách mặc chúng nhiều hơn một mùa."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "quan-ao",
+    "name": "Quần áo",
+    "parent": "thoi-trang",
+    "description": "Chọn chất liệu trước, chọn kiểu sau."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "tui",
+    "name": "Túi",
+    "parent": "thoi-trang",
+    "description": "Túi da, túi cói và những thứ bạn thật sự mang theo."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "giay",
+    "name": "Giày",
+    "parent": "thoi-trang",
+    "description": "Đẹp là một chuyện, đi được cả ngày là chuyện khác."
+  },
+  {
+    "taxonomy": "category",
+    "slug": "phu-kien",
+    "name": "Phụ kiện",
+    "parent": "thoi-trang",
+    "description": "Khăn, khuyên tai, thắt lưng: phần nhỏ nhất của bộ đồ."
+  },
+  {
+    "taxonomy": "lua_format",
+    "slug": "cam-nang",
+    "name": "Cẩm nang",
+    "description": "Hướng dẫn từng bước, đọc xong làm được ngay."
+  },
+  {
+    "taxonomy": "lua_format",
+    "slug": "cau-chuyen",
+    "name": "Câu chuyện",
+    "description": "Chuyện về chất liệu, đồ vật và người làm ra chúng."
+  },
+  {
+    "taxonomy": "lua_format",
+    "slug": "phong-van",
+    "name": "Phỏng vấn",
+    "description": "Hỏi chuyện những người làm nghề."
+  },
+  {
+    "taxonomy": "lua_skin_type",
+    "slug": "dau",
+    "name": "Dầu"
+  },
+  {
+    "taxonomy": "lua_skin_type",
+    "slug": "kho",
+    "name": "Khô"
+  },
+  {
+    "taxonomy": "lua_skin_type",
+    "slug": "hon-hop",
+    "name": "Hỗn hợp"
+  },
+  {
+    "taxonomy": "lua_skin_type",
+    "slug": "nhay-cam",
+    "name": "Nhạy cảm"
+  }
+]

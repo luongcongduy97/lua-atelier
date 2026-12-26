@@ -1,0 +1,41 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"lua-main","layout":{"type":"constrained","contentSize":"1280px"}} -->
+<main class="wp-block-group lua-main">
+<!-- wp:group {"className":"lua-page-head lua-ingredient-head","layout":{"type":"default"}} -->
+<div class="wp-block-group lua-page-head lua-ingredient-head">
+<!-- wp:pattern {"slug":"lua-atelier/dictionary-back"} /-->
+
+<!-- wp:post-title {"level":1,"fontSize":"bia"} /-->
+
+<!-- wp:paragraph {"className":"lua-inci","metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"lua_inci"}}}}} -->
+<p class="lua-inci"></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"lua-ingredient","layout":{"type":"default"}} -->
+<div class="wp-block-group lua-ingredient">
+<!-- wp:group {"className":"lua-ingredient-body","layout":{"type":"default"}} -->
+<div class="wp-block-group lua-ingredient-body">
+<!-- wp:post-excerpt {"excerptLength":60,"fontSize":"dan"} /-->
+
+<!-- wp:post-content {"layout":{"type":"default"}} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"lua-ingredient-facts","layout":{"type":"default"}} -->
+<div class="wp-block-group lua-ingredient-facts">
+<!-- wp:pattern {"slug":"lua-atelier/ingredient-skin"} /-->
+
+<!-- wp:lua-atelier/ingredient-caution {"className":"lua-fact"} /-->
+
+<!-- wp:lua-atelier/ingredient-sources {"className":"lua-fact"} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

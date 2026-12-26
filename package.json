@@ -1,0 +1,22 @@
+{
+  "name": "lua-atelier",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lụa Atelier: tạp chí WordPress nối với cửa hàng Shopify. Dự án học tập.",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "scripts": {
+    "start": "wp-env start",
+    "stop": "wp-env stop",
+    "seed": "wp-env run cli -- wp lua seed",
+    "seed:force": "wp-env run cli -- wp lua seed --force",
+    "wp": "wp-env run cli -- wp",
+    "test": "wp-env run cli --env-cwd=wp-content/plugins/lua-atelier -- phpunit",
+    "activate": "wp-env run cli -- wp plugin activate lua-atelier && wp-env run cli -- wp theme activate lua-atelier"
+  },
+  "devDependencies": {
+    "@wordpress/env": "12.4.1"
+  }
+}

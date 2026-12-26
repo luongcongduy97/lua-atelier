@@ -38,3 +38,9 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - `@wordpress/scripts` 38 cần Node ≥ 22.22.2 hoặc ≥ 24.15.
 - Skeleton v2 không có `sections/` và không dùng template JSON. Giữ nguyên `LICENSE.md` của nó trong `shopify/theme`.
 - Noto Serif Display chỉ dùng từ 24px. Giá tiền dùng Be Vietnam Pro.
+- Slug cỡ chữ trong `theme.json` không đặt có số (`h2`): WordPress đổi tên biến CSS thành `h-2`.
+- Cỡ chữ ghi thẳng trong `styles` của `theme.json` cũng bị co giãn theo màn hình. Muốn giữ cố định thì tạo preset có `"fluid": false`.
+- Khối `core/post-terms` không in taxonomy có `publicly_queryable => false`.
+- Khai báo `@font-face`: file `latin-ext` đứng trước `vietnamese`, nếu không trang tiếng Việt sẽ tải thêm 174KB.
+- Khối chỉ đọc dữ liệu thì viết bằng PHP với `autoRegister`, không cần build.
+- Lệnh thường dùng: `npm start`, `npm run seed`, `npm test`, `npm run wp -- <lệnh>`.

@@ -1,0 +1,31 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"lua-main","layout":{"type":"constrained","contentSize":"1280px"}} -->
+<main class="wp-block-group lua-main">
+<!-- wp:pattern {"slug":"lua-atelier/lookbook-head"} /-->
+
+<!-- wp:query {"queryId":1,"query":{"inherit":true},"className":"lua-looks"} -->
+<div class="wp-block-query lua-looks"><!-- wp:post-template -->
+<!-- wp:group {"tagName":"article","className":"lua-card","layout":{"type":"default"}} -->
+<article class="wp-block-group lua-card">
+<!-- wp:post-featured-image {"aspectRatio":"4/5","sizeSlug":"full","className":"is-half"} /-->
+
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"excerptLength":40} /-->
+</article>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"none","layout":{"type":"flex","justifyContent":"space-between"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination --></div>
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

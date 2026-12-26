@@ -1,0 +1,1087 @@
+/*
+ * Phần CSS mà theme.json không diễn đạt được: lưới, đầu trang, trạng thái bàn phím.
+ * Màu, cỡ chữ và khoảng cách luôn lấy từ biến của theme.json.
+ */
+
+:root {
+	/* Lề ngoài. Màn hình rộng thì lề tự nới để thẳng hàng với khung nội dung 1280px. */
+	--lua-gutter: max(clamp(20px, 4.4vw, 56px), (100vw - 1280px) / 2);
+	--lua-line: 1px solid var(--wp--preset--color--vien);
+	--lua-quiet: var(--wp--preset--color--nau-khoi);
+}
+
+/* Phông dự phòng có số đo gần với phông thật, để trang không nhảy khi phông thật tải xong. */
+@font-face {
+	font-family: "Lua Serif Fallback";
+	src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
+	ascent-override: 104.7%;
+	descent-override: 28.7%;
+	line-gap-override: 0%;
+	size-adjust: 102.1%;
+}
+
+@font-face {
+	font-family: "Lua Sans Fallback";
+	src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+	ascent-override: 90.7%;
+	descent-override: 24%;
+	line-gap-override: 0%;
+	size-adjust: 110.3%;
+}
+
+/* ---------- Nền tảng ---------- */
+
+body {
+	-webkit-font-smoothing: antialiased;
+	overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+:where(a, button, input, [tabindex]):focus-visible {
+	outline: 2px solid var(--wp--preset--color--canh-sen);
+	outline-offset: 3px;
+}
+
+/* Trên nền tối, viền cánh sen không đủ tương phản nên đổi sang màu kem. */
+.has-nau-den-background-color :focus-visible,
+.has-canh-sen-background-color :focus-visible {
+	outline-color: var(--wp--preset--color--kem);
+}
+
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+.lua-main {
+	padding-bottom: var(--wp--preset--spacing--60);
+}
+
+.lua-plain-list,
+.lua-main :where(.wp-block-post-template) {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lua-main .wp-block-post-featured-image {
+	background: var(--wp--preset--color--kem-dam);
+	margin: 0;
+}
+
+.lua-main .wp-block-post-featured-image img {
+	display: block;
+	width: 100%;
+}
+
+.wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+/* ---------- Đầu trang ---------- */
+
+.lua-header {
+	align-items: center;
+	border-bottom: var(--lua-line);
+	display: grid;
+	gap: 16px;
+	grid-template-columns: 1fr auto 1fr;
+	min-height: 64px;
+	padding-inline: var(--lua-gutter);
+}
+
+.lua-header > * {
+	margin: 0;
+}
+
+.lua-header .wp-block-site-title {
+	font-size: 26px;
+	grid-column: 2;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.lua-header .wp-block-site-title a {
+	display: block;
+	padding-block: 8px;
+}
+
+.lua-nav {
+	--wp--style--block-gap: 26px;
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.lua-nav .wp-block-navigation-item__content {
+	padding-block: 12px;
+}
+
+.lua-nav .wp-block-navigation-item__content:hover,
+.lua-nav .current-menu-item > .wp-block-navigation-item__content,
+.lua-header-search a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.4em;
+}
+
+.lua-header-search {
+	font-size: 16px;
+	font-weight: 500;
+	justify-self: end;
+}
+
+.lua-header-search a {
+	color: inherit;
+	display: block;
+	padding-block: 10px;
+	text-decoration: none;
+}
+
+.wp-block-navigation__responsive-container-open,
+.lua-overlay .wp-block-navigation-overlay-close {
+	align-items: center;
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	font: 500 16px/1.4 var(--wp--preset--font-family--sans);
+	min-height: 44px;
+	min-width: 44px;
+	padding: 0;
+}
+
+/* WordPress mở menu ngang từ 600px, nhưng bốn mục tiếng Việt cần khoảng 900px. */
+@media (max-width: 899px) {
+	.lua-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.lua-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+/* Menu phủ màn hình trên điện thoại. */
+.lua-nav .wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--wp--preset--color--kem);
+	inset: 0;
+	overflow-y: auto;
+	position: fixed;
+	z-index: 100;
+}
+
+.lua-nav .wp-block-navigation__responsive-container.is-menu-open :where(.wp-block-navigation__responsive-close, .wp-block-navigation__responsive-dialog, .wp-block-navigation__responsive-container-content, .wp-block-navigation__overlay-container) {
+	display: block;
+	max-width: none;
+	width: 100%;
+}
+
+.lua-overlay {
+	padding: 10px var(--lua-gutter) 40px;
+}
+
+.lua-overlay .wp-block-navigation-overlay-close {
+	display: inline-flex;
+}
+
+.lua-overlay .wp-block-navigation__container {
+	align-items: flex-start;
+	flex-direction: column;
+	gap: 4px;
+}
+
+/* WordPress gắn class của menu lên cả <nav> lẫn <ul>, nên chữ đặt cho cả hai, lề và đường kẻ chỉ đặt cho <nav>. */
+.lua-overlay .lua-overlay-main {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 44px;
+	font-weight: 300;
+	line-height: 1.2;
+}
+
+nav.lua-overlay-main {
+	margin-top: 28px;
+}
+
+.lua-overlay-main .wp-block-navigation-item__content {
+	padding-block: 6px;
+}
+
+nav.lua-overlay-more {
+	border-top: var(--lua-line);
+	margin-top: 32px;
+	padding-top: 20px;
+}
+
+.lua-overlay-more .wp-block-navigation-item__content {
+	padding-block: 10px;
+}
+
+.lua-overlay .current-menu-item > a {
+	color: var(--wp--preset--color--canh-sen);
+}
+
+/* ---------- Dòng phụ: chuyên mục, thời gian đọc ---------- */
+
+.lua-meta {
+	color: var(--lua-quiet);
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 0.3em;
+	font-size: var(--wp--preset--font-size--nho);
+	line-height: 1.5;
+}
+
+.lua-meta > * {
+	margin: 0;
+}
+
+.lua-meta a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lua-meta a:hover {
+	text-decoration: underline;
+}
+
+.lua-meta .wp-block-post-time-to-read::before {
+	content: "đọc\00a0";
+}
+
+/* ---------- Thẻ bài viết ---------- */
+
+.lua-card {
+	position: relative;
+}
+
+.lua-card > * {
+	margin-block: 0;
+}
+
+.lua-card-text {
+	display: grid;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.lua-card > .wp-block-post-title {
+	margin-top: 14px;
+}
+
+.lua-card-text > * {
+	margin: 0;
+}
+
+.lua-card .wp-block-post-excerpt,
+.lua-row .wp-block-post-excerpt {
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+/* Cả thẻ bấm được, nhưng trình đọc màn hình và phím Tab chỉ gặp một link: tên bài. */
+.lua-card .wp-block-post-title a::after {
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.lua-card .lua-meta a {
+	position: relative;
+	z-index: 1;
+}
+
+.lua-card:hover .wp-block-post-title a,
+.lua-row .wp-block-post-title a:hover,
+.lua-cover-story .wp-block-post-title a:hover,
+.lua-section > h2 a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.16em;
+}
+
+.lua-card .wp-block-post-title a:focus-visible {
+	outline: 0;
+}
+
+.lua-card .wp-block-post-title a:focus-visible::after {
+	outline: 2px solid var(--wp--preset--color--canh-sen);
+	outline-offset: 6px;
+}
+
+/* ---------- Trang chủ ---------- */
+
+.lua-home > * {
+	margin-block-start: 0;
+}
+
+.lua-cover-story {
+	display: grid;
+	gap: 24px;
+}
+
+.lua-cover-text {
+	display: grid;
+	gap: 16px;
+	padding-inline: var(--lua-gutter);
+}
+
+.lua-cover-story > *,
+.lua-cover-text > * {
+	margin: 0;
+}
+
+.lua-cover-text .wp-block-post-title {
+	line-height: 1.08;
+}
+
+.lua-section {
+	padding-top: var(--wp--preset--spacing--60);
+}
+
+.lua-section > h2 {
+	margin-bottom: var(--wp--preset--spacing--50);
+}
+
+.lua-section > h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lua-trio > .wp-block-post-template {
+	display: grid;
+	gap: 40px 16px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lua-trio > .wp-block-post-template > li {
+	margin: 0;
+}
+
+.lua-trio.is-lead-first li:first-child,
+.lua-trio.is-lead-last li:last-child {
+	grid-column: 1 / -1;
+}
+
+/* Class cỡ chữ của WordPress dùng !important nên ở đây cũng phải dùng. */
+.lua-trio .wp-block-post-title {
+	font-size: 24px !important;
+}
+
+.lua-trio.is-lead-first li:first-child .wp-block-post-title,
+.lua-trio.is-lead-last li:last-child .wp-block-post-title {
+	font-size: var(--wp--preset--font-size--tieu-de-vua) !important;
+}
+
+.lua-strip {
+	margin-top: 0;
+}
+
+.lua-strip > .wp-block-post-template {
+	display: grid;
+	gap: 32px 0;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lua-strip li {
+	margin: 0;
+}
+
+.lua-strip .wp-block-post-title {
+	padding-inline: 16px;
+}
+
+.lua-strip .wp-block-post-title a:focus-visible::after {
+	outline-color: var(--wp--preset--color--kem);
+	outline-offset: -8px;
+	box-shadow: inset 0 0 0 6px var(--wp--preset--color--canh-sen);
+}
+
+.lua-names-section {
+	margin-top: var(--wp--preset--spacing--60) !important;
+	padding-bottom: var(--wp--preset--spacing--60);
+}
+
+.lua-names-section > h2 {
+	margin-bottom: 20px;
+}
+
+.lua-names > .wp-block-post-template {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 0.32em;
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: clamp(30px, 4.6vw, 64px);
+	font-weight: 300;
+	line-height: 1.28;
+}
+
+.lua-names li,
+.lua-names li > * {
+	font: inherit;
+	margin: 0;
+}
+
+.lua-names li:not(:last-child) .wp-block-post-title::after {
+	content: ",";
+}
+
+.lua-names a:hover {
+	color: var(--wp--preset--color--canh-sen);
+}
+
+/* ---------- Danh sách dạng dòng ---------- */
+
+.lua-rows > .wp-block-post-template {
+	border-top: var(--lua-line);
+}
+
+.lua-rows > .wp-block-post-template > li {
+	border-bottom: var(--lua-line);
+	margin: 0;
+}
+
+.lua-row {
+	display: grid;
+	gap: 6px 40px;
+	padding-block: 20px;
+}
+
+.lua-row > * {
+	margin: 0;
+}
+
+.lua-inci {
+	color: var(--lua-quiet);
+	font-size: var(--wp--preset--font-size--nho);
+	margin: 4px 0 0;
+}
+
+.lua-dictionary .wp-block-lua-atelier-skin-types {
+	color: var(--lua-quiet);
+	font-size: var(--wp--preset--font-size--nho);
+}
+
+.wp-block-lua-atelier-skin-types a {
+	color: inherit;
+}
+
+.lua-dictionary .wp-block-lua-atelier-skin-types a:not(:hover) {
+	text-decoration: none;
+}
+
+.lua-results .wp-block-query-total,
+.lua-filter-summary {
+	color: var(--lua-quiet);
+	font-size: var(--wp--preset--font-size--nho);
+	margin-bottom: 16px;
+}
+
+/* ---------- Đầu các trang danh sách ---------- */
+
+.lua-page-head {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(0, 1fr); /* Cho phép cột hẹp hơn nội dung, tránh tràn ngang ở 320px. */
+	padding-block: var(--wp--preset--spacing--50);
+}
+
+.lua-page-head > * {
+	margin: 0;
+	max-width: 760px;
+}
+
+.lua-page-head .wp-block-term-description p {
+	margin: 0;
+}
+
+.wp-block-lua-atelier-section-nav {
+	margin-top: 8px !important;
+	max-width: none;
+}
+
+.wp-block-lua-atelier-section-nav ul,
+.lua-skin-types,
+.lua-letters {
+	display: flex;
+	flex-wrap: wrap;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wp-block-lua-atelier-section-nav ul,
+.lua-skin-types {
+	gap: 0 24px;
+}
+
+.wp-block-lua-atelier-section-nav a,
+.lua-skin-types a {
+	color: inherit;
+	display: block;
+	padding-block: 9px;
+	text-decoration: none;
+}
+
+.wp-block-lua-atelier-section-nav a:hover,
+.wp-block-lua-atelier-section-nav a[aria-current],
+.lua-skin-types a:hover,
+.lua-skin-types a[aria-current] {
+	text-decoration: underline;
+	text-underline-offset: 0.4em;
+}
+
+.wp-block-lua-atelier-section-nav a[aria-current],
+.lua-skin-types a[aria-current] {
+	font-weight: 500;
+}
+
+.lua-grid > .wp-block-post-template {
+	display: grid;
+	gap: 48px 24px;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+}
+
+.lua-grid > .wp-block-post-template > li {
+	margin: 0;
+}
+
+.wp-block-query-pagination {
+	border-top: var(--lua-line);
+	margin-top: var(--wp--preset--spacing--50);
+	padding-top: 20px;
+}
+
+.wp-block-query-pagination a,
+.wp-block-query-pagination .page-numbers {
+	display: inline-block;
+	min-width: 32px;
+	padding: 6px 4px;
+	text-align: center;
+}
+
+/* ---------- Bộ lọc từ điển ---------- */
+
+.wp-block-lua-atelier-dictionary-filter {
+	display: grid;
+	gap: 12px;
+	margin-top: 0;
+	scroll-margin-top: 16px;
+}
+
+.lua-letters {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 26px;
+	font-weight: 300;
+	gap: 2px;
+	line-height: 1;
+}
+
+.lua-letters a,
+.lua-letters span {
+	display: grid;
+	min-height: 44px;
+	min-width: 40px;
+	padding-inline: 8px;
+	place-items: center;
+}
+
+.lua-letters a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lua-letters a:hover {
+	color: var(--wp--preset--color--canh-sen);
+}
+
+.lua-letters a[aria-current] {
+	background: var(--wp--preset--color--nau-den);
+	color: var(--wp--preset--color--kem);
+}
+
+.lua-letters span {
+	color: var(--wp--preset--color--vien-dam);
+}
+
+.lua-letters li:first-child a {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: 16px;
+	font-weight: 400;
+}
+
+.lua-filter-summary {
+	margin: 8px 0 0;
+}
+
+.lua-filter-summary a {
+	margin-left: 12px;
+}
+
+.lua-dictionary {
+	margin-top: 14px;
+}
+
+/* ---------- Bài viết ---------- */
+
+.lua-article-head,
+.lua-look {
+	display: grid;
+	gap: 24px;
+}
+
+.lua-article-head > *,
+.lua-look > * {
+	margin: 0;
+}
+
+.lua-article-title,
+.lua-look-text {
+	display: grid;
+	gap: 16px;
+	padding-inline: var(--lua-gutter);
+}
+
+.lua-article-title > *,
+.lua-look-text > * {
+	margin: 0;
+}
+
+.wp-block-lua-atelier-image-credit {
+	color: var(--lua-quiet);
+	font-size: var(--wp--preset--font-size--nho);
+	line-height: 1.5;
+	margin: 10px 0 0;
+}
+
+.lua-article-figure .wp-block-lua-atelier-image-credit {
+	padding-inline: var(--lua-gutter);
+}
+
+.wp-block-lua-atelier-image-credit a {
+	color: inherit;
+}
+
+.lua-prose {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.lua-prose > h2 {
+	font-size: clamp(28px, 3vw, 36px);
+	margin-top: 1.4em;
+}
+
+.lua-prose > h2 + * {
+	margin-top: 14px;
+}
+
+.lua-prose li + li {
+	margin-top: 8px;
+}
+
+.lua-prose > .wp-block-list {
+	padding-left: 1.2em;
+}
+
+.wp-block-pullquote blockquote {
+	margin: 0;
+}
+
+.wp-block-pullquote p {
+	font-size: inherit;
+	line-height: inherit;
+	margin: 0;
+	text-wrap: balance;
+}
+
+.lua-related {
+	border-top: var(--lua-line);
+	margin-top: var(--wp--preset--spacing--60) !important;
+	padding-top: var(--wp--preset--spacing--50);
+}
+
+.lua-related > h2 {
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+/* ---------- Câu chuyện ---------- */
+
+.lua-story-head {
+	padding-block: clamp(96px, 16vw, 220px) var(--wp--preset--spacing--50);
+}
+
+.lua-story-head > * {
+	margin-block: 0;
+}
+
+.lua-story-head > .wp-block-post-excerpt {
+	margin-top: 24px;
+}
+
+.lua-story-head .wp-block-post-excerpt__excerpt {
+	max-width: 640px;
+}
+
+/* ---------- Lookbook ---------- */
+
+.lua-looks > .wp-block-post-template {
+	display: grid;
+	gap: 56px clamp(24px, 6vw, 96px);
+}
+
+.lua-looks li {
+	margin: 0;
+}
+
+.lua-looks .wp-block-post-excerpt {
+	margin-top: 6px;
+}
+
+.lua-look-text h2,
+.lua-fact h2 {
+	font-size: 24px;
+	margin: 0 0 8px;
+}
+
+.wp-block-lua-atelier-look-items {
+	margin-top: 16px !important;
+}
+
+.wp-block-lua-atelier-look-items ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wp-block-lua-atelier-look-items li {
+	border-top: var(--lua-line);
+	padding-block: 10px;
+}
+
+.lua-pager {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+/* ---------- Thành phần ---------- */
+
+.lua-ingredient-head .lua-inci {
+	font-size: var(--wp--preset--font-size--vua);
+}
+
+.lua-ingredient-head > .wp-block-post-title {
+	max-width: none;
+}
+
+.lua-back a {
+	color: inherit;
+}
+
+.lua-ingredient {
+	border-top: var(--lua-line);
+	display: grid;
+	gap: 40px;
+	margin-top: 0;
+	padding-top: var(--wp--preset--spacing--50);
+}
+
+.lua-ingredient-facts {
+	display: grid;
+	gap: 32px;
+}
+
+.lua-ingredient > *,
+.lua-ingredient-facts > * {
+	margin: 0;
+}
+
+.lua-fact p {
+	margin: 0;
+}
+
+.lua-fact ul {
+	font-size: 16px;
+	margin: 0;
+	padding-left: 1.1em;
+}
+
+.lua-fact li + li {
+	margin-top: 8px;
+}
+
+/* ---------- Nguồn ảnh ---------- */
+
+.wp-block-lua-atelier-image-credits-list {
+	list-style: none;
+	padding: 0;
+}
+
+.wp-block-lua-atelier-image-credits-list li {
+	align-items: start;
+	border-top: var(--lua-line);
+	display: grid;
+	gap: 20px;
+	grid-template-columns: 96px minmax(0, 1fr);
+	margin: 0;
+	padding-block: 20px;
+}
+
+.wp-block-lua-atelier-image-credits-list img {
+	aspect-ratio: 4 / 5;
+	display: block;
+	height: auto;
+	object-fit: cover;
+	width: 96px;
+}
+
+.wp-block-lua-atelier-image-credits-list strong {
+	font-weight: 500;
+}
+
+.wp-block-lua-atelier-image-credits-list p {
+	font-size: 15px;
+	line-height: 1.55;
+	margin: 4px 0 0;
+}
+
+/* ---------- Tìm kiếm ---------- */
+
+.lua-search .wp-block-search__label {
+	font-weight: 500;
+}
+
+.lua-search .wp-block-search__inside-wrapper {
+	gap: 0;
+	margin-top: 8px;
+	max-width: 560px;
+}
+
+.lua-search .wp-block-search__input {
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--vien-dam);
+	border-radius: 0;
+	color: inherit;
+	font: inherit;
+	min-height: 50px;
+	min-width: 0;
+	padding: 0 16px;
+}
+
+.lua-search .wp-block-search__button {
+	margin: 0;
+	min-height: 50px;
+}
+
+/* ---------- Chân trang ---------- */
+
+.lua-footer {
+	padding-block: var(--wp--preset--spacing--60) 40px;
+}
+
+.lua-footer a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lua-footer a:hover {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.lua-footer-grid {
+	display: grid;
+	gap: 32px 24px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lua-footer-grid > * {
+	margin: 0;
+}
+
+.lua-footer-brand {
+	font-size: clamp(32px, 4vw, 48px);
+	font-weight: 300;
+	grid-column: 1 / -1;
+	line-height: 1.15;
+}
+
+.lua-footer-heading {
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.4;
+	margin: 0 0 6px;
+}
+
+.lua-footer-column .lua-plain-list {
+	font-size: 16px;
+	margin: 0;
+}
+
+.lua-footer-column a {
+	display: inline-block;
+	padding-block: 6px;
+}
+
+.lua-footer .lua-footer-note {
+	margin: var(--wp--preset--spacing--50) 0 0 max(0px, (100% - 1280px) / 2) !important;
+	max-width: 640px;
+	opacity: 0.8;
+}
+
+/* ---------- Từ 600px ---------- */
+
+@media (min-width: 600px) {
+	.lua-looks > .wp-block-post-template {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ---------- Từ 900px ---------- */
+
+@media (min-width: 900px) {
+	.lua-header {
+		min-height: 80px;
+	}
+
+	.lua-header .wp-block-site-title {
+		font-size: 32px;
+	}
+
+	.lua-cover-story,
+	.lua-article-head,
+	.lua-look {
+		align-items: end;
+		gap: clamp(40px, 5vw, 80px);
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+	}
+
+	.lua-cover-text,
+	.lua-article-title,
+	.lua-look-text {
+		padding-inline: 0 var(--lua-gutter);
+	}
+
+	.lua-cover-text,
+	.lua-article-title {
+		padding-bottom: 40px;
+	}
+
+	/* Ảnh bìa không cao quá màn hình, để tên bài luôn nằm trong khung nhìn đầu tiên. */
+	.lua-cover-story .wp-block-post-featured-image img {
+		aspect-ratio: auto !important;
+		height: min(calc(100vh - 81px), 900px) !important;
+		min-height: 560px;
+	}
+
+	.lua-article-head .wp-block-post-featured-image img {
+		aspect-ratio: auto !important;
+		height: min(calc(100vh - 120px), 820px) !important;
+		min-height: 520px;
+	}
+
+	.lua-look {
+		align-items: start;
+	}
+
+	.lua-look-text {
+		padding-top: var(--wp--preset--spacing--50);
+		position: sticky;
+		top: 0;
+	}
+
+	/* Hai hàng chung cho ba thẻ (subgrid): chân ảnh thẳng hàng, chữ bắt đầu cùng một dòng. */
+	.lua-trio > .wp-block-post-template {
+		gap: 0 24px;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-rows: auto auto;
+	}
+
+	.lua-trio li,
+	.lua-trio .lua-card {
+		display: grid;
+		grid-row: span 2;
+		grid-template-rows: subgrid;
+	}
+
+	.lua-trio .wp-block-post-featured-image {
+		align-self: end;
+	}
+
+	.lua-trio .lua-card-text {
+		align-content: start;
+	}
+
+	.lua-trio.is-lead-first li:first-child,
+	.lua-trio.is-lead-last li:last-child {
+		grid-column: span 2;
+	}
+
+	.lua-strip > .wp-block-post-template {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.lua-guides .lua-row {
+		align-items: baseline;
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.lua-dictionary .lua-row {
+		align-items: baseline;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3fr);
+	}
+
+	.lua-results .lua-row {
+		align-items: baseline;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.lua-looks li:nth-child(even) {
+		margin-top: 120px;
+	}
+
+	.lua-ingredient {
+		gap: 96px;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	}
+
+	.lua-footer-grid {
+		gap: 48px;
+		grid-template-columns: 2fr 1fr 1fr 1fr;
+	}
+
+	.lua-footer-brand {
+		grid-column: auto;
+	}
+}
+
+/* ---------- Chuyển động ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	::view-transition-group(root) {
+		animation-duration: 180ms;
+	}
+
+	.lua-card .wp-block-post-featured-image img {
+		transition: opacity 200ms ease;
+	}
+
+	.lua-card:hover .wp-block-post-featured-image img {
+		opacity: 0.9;
+	}
+}

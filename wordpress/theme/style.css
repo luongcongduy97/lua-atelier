@@ -1,0 +1,17 @@
+/*
+Theme Name: Lụa Atelier
+Description: Block theme cho tạp chí Lụa Atelier. Nền kem lụa, tiêu đề Noto Serif Display, nội dung Be Vietnam Pro.
+Author: Lụa Atelier
+Version: 0.1.0
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lua-atelier
+
+Phông chữ Be Vietnam Pro và Noto Serif Display theo giấy phép SIL OFL 1.1,
+xem assets/fonts/OFL-bevietnampro.txt và assets/fonts/OFL-notoserifdisplay.txt.
+
+CSS của theme nằm ở theme.json và assets/css/theme.css.
+*/
