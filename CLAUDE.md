@@ -48,3 +48,4 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - Admin API 2026-10: bộ sưu tập dùng `sources`, không dùng `ruleSet`. Lược đồ để kiểm tra truy vấn: `https://shopify.dev/admin-graphql-direct-proxy/2026-10`, không cần đăng nhập.
 - Sửa sản phẩm trong `shopify/data/catalog.json` rồi chạy `npm run shopify:csv`. Không sửa tay `products.csv`.
 - `{% doc %}` không dùng được trong section, chỉ trong block và snippet. Sửa theme xong chạy `npm run shopify:check`.
+- Metafield trỏ tới metaobject phải khai `metaobject_definition_id`. Tài liệu có ghi `metaobject_definition_type`, nhưng dev store thật từ chối với lỗi "Validations require that you select a metaobject" (28/12/2026).

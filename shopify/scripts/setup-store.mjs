@@ -51,11 +51,10 @@ const METAOBJECT_DEFINITIONS = [
 	},
 ];
 
-const references = ( type ) => [ { name: 'metaobject_definition_type', value: type } ];
-
+/** `metaobject` là kiểu mà metafield được phép trỏ tới. Lúc gửi đi, tên kiểu được đổi thành ID. */
 const METAFIELD_DEFINITIONS = [
-	{ key: 'ingredients', name: 'Thành phần', type: 'list.metaobject_reference', validations: references( 'lua_ingredient' ) },
-	{ key: 'skin_types', name: 'Loại da', type: 'list.metaobject_reference', validations: references( 'lua_skin_type' ) },
+	{ key: 'ingredients', name: 'Thành phần', type: 'list.metaobject_reference', metaobject: 'lua_ingredient' },
+	{ key: 'skin_types', name: 'Loại da', type: 'list.metaobject_reference', metaobject: 'lua_skin_type' },
 	{
 		key: 'routine_step',
 		name: 'Bước chăm da',
@@ -68,7 +67,8 @@ const METAFIELD_DEFINITIONS = [
 		key: 'size_chart',
 		name: 'Bảng size',
 		type: 'list.metaobject_reference',
-		validations: [ ...references( 'lua_size_chart' ), { name: 'list.max', value: '1' } ],
+		metaobject: 'lua_size_chart',
+		validations: [ { name: 'list.max', value: '1' } ],
 	},
 ];
 
@@ -151,14 +151,18 @@ function checkStore() {
 	}
 }
 
+/** @return {Map<string, string>} Kiểu => ID của định nghĩa. */
 function createMetaobjectDefinitions() {
+	const ids = new Map();
+
 	for ( const definition of METAOBJECT_DEFINITIONS ) {
 		const found = graphql( `Tìm ${ definition.type }`, `query ($type: String!) { metaobjectDefinitionByType(type: $type) { id } }`, { type: definition.type } );
 		if ( found?.metaobjectDefinitionByType ) {
+			ids.set( definition.type, found.metaobjectDefinitionByType.id );
 			say( `  Giữ nguyên kiểu ${ definition.name }` );
 			continue;
 		}
-		graphql(
+		const created = graphql(
 			`Tạo ${ definition.type }`,
 			`mutation ($definition: MetaobjectDefinitionCreateInput!) {
 				metaobjectDefinitionCreate(definition: $definition) { metaobjectDefinition { id } userErrors { field message } }
@@ -166,8 +170,11 @@ function createMetaobjectDefinitions() {
 			// PUBLIC_READ để theme Liquid và WordPress (qua Storefront API) đọc được.
 			{ definition: { ...definition, displayNameKey: 'name', access: { storefront: 'PUBLIC_READ' } } }
 		);
+		ids.set( definition.type, created?.metaobjectDefinitionCreate.metaobjectDefinition.id ?? `gid://shopify/MetaobjectDefinition/${ definition.type }` );
 		say( `  Tạo kiểu ${ definition.name }` );
 	}
+
+	return ids;
 }
 
 function upsertMetaobjects( catalog ) {
@@ -194,14 +201,15 @@ function upsertMetaobjects( catalog ) {
 	}
 }
 
-function createMetafieldDefinitions() {
+/** @param {Map<string, string>} definitionIds Kết quả của createMetaobjectDefinitions(). */
+function createMetafieldDefinitions( definitionIds ) {
 	const data = graphql(
 		'Đọc metafield đã có',
 		`query { metafieldDefinitions(ownerType: PRODUCT, namespace: "custom", first: 100) { nodes { key type { name } } } }`
 	);
 	const existing = new Map( data?.metafieldDefinitions.nodes.map( ( node ) => [ node.key, node.type.name ] ) );
 
-	for ( const definition of METAFIELD_DEFINITIONS ) {
+	for ( const { metaobject, validations = [], ...definition } of METAFIELD_DEFINITIONS ) {
 		const currentType = existing.get( definition.key );
 		if ( currentType && currentType !== definition.type ) {
 			stop( `custom.${ definition.key } đang là kiểu ${ currentType }, cần ${ definition.type }. Xóa định nghĩa cũ ở Settings → Custom data → Products rồi chạy lại.` );
@@ -210,12 +218,14 @@ function createMetafieldDefinitions() {
 			say( `  Giữ nguyên custom.${ definition.key }` );
 			continue;
 		}
+		// Tài liệu cho phép ghi tên kiểu (metaobject_definition_type), nhưng cửa hàng thật từ chối. ID thì được.
+		const reference = metaobject ? [ { name: 'metaobject_definition_id', value: definitionIds.get( metaobject ) } ] : [];
 		graphql(
 			`Tạo custom.${ definition.key }`,
 			`mutation ($definition: MetafieldDefinitionInput!) {
 				metafieldDefinitionCreate(definition: $definition) { createdDefinition { id } userErrors { field message } }
 			}`,
-			{ definition: { ...definition, namespace: 'custom', ownerType: 'PRODUCT', pin: true, access: { storefront: 'PUBLIC_READ' } } }
+			{ definition: { ...definition, validations: [ ...reference, ...validations ], namespace: 'custom', ownerType: 'PRODUCT', pin: true, access: { storefront: 'PUBLIC_READ' } } }
 		);
 		say( `  Tạo custom.${ definition.key }` );
 	}
@@ -354,11 +364,11 @@ const catalog = loadCatalog();
 
 checkStore();
 say( '\n1/6 Kiểu metaobject' );
-createMetaobjectDefinitions();
+const definitionIds = createMetaobjectDefinitions();
 say( '\n2/6 Thành phần, loại da, bảng size' );
 upsertMetaobjects( catalog );
 say( '\n3/6 Metafield của sản phẩm' );
-createMetafieldDefinitions();
+createMetafieldDefinitions( definitionIds );
 say( '\n4/6 Bộ sưu tập' );
 const collectionIds = createCollections( catalog );
 say( '\n5/6 Menu' );

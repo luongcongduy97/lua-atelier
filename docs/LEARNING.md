@@ -220,6 +220,7 @@ Không lớp nào thay được việc chạy trên cửa hàng thật.
 | `theme check` báo lỗi thẻ `doc` | `{% doc %}` chỉ dùng trong block và snippet, không dùng trong section | Đọc thông báo lỗi trước khi tìm trên mạng |
 | Link Tìm kiếm chen vỡ đầu trang điện thoại | Hai luật CSS cùng nhắm một phần tử, luật cụ thể hơn thắng | Hiểu độ ưu tiên (specificity) trước khi thêm `!important` |
 | Ô tìm kiếm tràn ngang ở màn hình 320px | Cột của grid không tự hẹp hơn nội dung | Dùng `minmax(0, 1fr)` thay cho cột mặc định |
+| Script dừng ở `custom.ingredients` khi chạy trên cửa hàng thật | Tài liệu cho phép chỉ định metaobject bằng tên kiểu, cửa hàng thật chỉ nhận ID | Đúng lược đồ chưa chắc chạy được. Script chạy lại được nên chỉ cần sửa rồi chạy tiếp |
 | Hướng dẫn trên mạng dùng `ruleSet` cho bộ sưu tập | API đã đổi sang `sources` | API có phiên bản thì tài liệu cũng phải đúng phiên bản |
 
 ### Câu hỏi phỏng vấn
