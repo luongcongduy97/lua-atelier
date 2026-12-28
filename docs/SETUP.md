@@ -80,7 +80,9 @@ Theme, dữ liệu và script đã viết xong. Phần này chỉ bạn làm đ�
   Phải tạo store từ Dev Dashboard. Store tạo ở nơi khác có thể không thuộc tổ chức của bạn, và app ở giai đoạn 5 sẽ báo lỗi `shop_not_permitted`.
 - [ ] Vào **Settings → General**: đổi tên cửa hàng thành `Lụa Atelier`, tiền tệ là **VND**. Script sẽ dừng nếu tiền tệ chưa phải VND.
 - [ ] Vào **Settings → Languages**: đặt **Tiếng Việt** làm ngôn ngữ chính.
-- [ ] Vào **Settings → Payments**: bật cổng thanh toán thử nghiệm để đặt đơn thử.
+- [ ] Vào **Settings → Payments** (Cài đặt → Thanh toán): ở mục **Payment providers** (Nhà cung cấp dịch vụ thanh toán) bấm **Choose a provider** (Chọn nhà cung cấp), gõ `Bogus` vào ô tìm kiếm, chọn **Test payment gateway** rồi bấm **Activate**. Không gõ thì không thấy, vì Shopify ẩn cổng này khỏi danh sách.
+
+  Khi đặt đơn thử, nhập số thẻ `1` (thành công), `2` (bị từ chối) hoặc `3` (cổng thanh toán lỗi), tên trên thẻ `Test payment gateway`, CVV `111` và ngày hết hạn bất kỳ trong tương lai. Đừng nhập thẻ thật.
 
 ### 2. Nối dự án với cửa hàng
 
