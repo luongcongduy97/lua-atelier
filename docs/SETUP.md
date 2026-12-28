@@ -122,7 +122,9 @@ npm run shopify:setup
 npm run shopify:dev
 ```
 
-Lệnh in ra một địa chỉ `http://127.0.0.1:9292`. Sửa file trong `shopify/theme` là trang tự cập nhật. Nếu CLI hỏi mật khẩu cửa hàng, lấy ở **Online Store → Preferences**.
+Lệnh in ra một địa chỉ `http://127.0.0.1:9292`. Sửa file trong `shopify/theme` là trang tự cập nhật.
+
+Lệnh sẽ hỏi mật khẩu xem cửa hàng, lấy ở **Online Store → Preferences** (Cửa hàng trực tuyến → Tùy chọn). Ô nhập trong Terminal che ký tự nên rất dễ gõ nhầm. Chép mật khẩu vào dòng `SHOPIFY_FLAG_STORE_PASSWORD=` trong `.env` thì lệnh không hỏi nữa.
 
 Ưng rồi thì đẩy lên. Chọn tạo theme mới, sau đó vào **Online Store → Themes** bấm **Publish**:
 
