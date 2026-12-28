@@ -1,0 +1,944 @@
+{
+  "vendor": "Lụa Atelier",
+  "products": [
+    {
+      "handle": "sua-rua-mat-gao-nep",
+      "title": "Sữa rửa mặt gạo nếp",
+      "type": "Chăm sóc da",
+      "price": 320000,
+      "description": [
+        "Bọt mịn, rửa xong da mềm chứ không kin kít. Chiết xuất gạo nếp đi cùng glycerin và panthenol để giữ lại độ ẩm.",
+        "Dung tích 120 ml. Dùng sáng và tối, một lượng bằng hạt đậu."
+      ],
+      "ingredients": [
+        "gao-nep",
+        "glycerin",
+        "panthenol",
+        "allantoin"
+      ],
+      "skin_types": [
+        "kho",
+        "hon-hop",
+        "nhay-cam"
+      ],
+      "routine_step": "lam-sach",
+      "weight": 160,
+      "stock": 40,
+      "options": []
+    },
+    {
+      "handle": "gel-rua-mat-tra-xanh",
+      "title": "Gel rửa mặt trà xanh",
+      "type": "Chăm sóc da",
+      "price": 320000,
+      "description": [
+        "Gel trong, ít bọt, làm sạch dầu mà không làm da căng. Hợp với ngày nồm và những hôm đổ mồ hôi nhiều.",
+        "Dung tích 120 ml. Dùng tối đa hai lần mỗi ngày."
+      ],
+      "ingredients": [
+        "tra-xanh",
+        "glycerin",
+        "allantoin"
+      ],
+      "skin_types": [
+        "dau"
+      ],
+      "routine_step": "lam-sach",
+      "weight": 160,
+      "stock": 40,
+      "options": []
+    },
+    {
+      "handle": "tinh-chat-rau-ma-b5",
+      "title": "Tinh chất rau má B5",
+      "type": "Chăm sóc da",
+      "price": 690000,
+      "description": [
+        "Rau má và panthenol cho da đang rát, đỏ hoặc vừa đi nắng về. Kết cấu lỏng, thấm trong một phút.",
+        "Dung tích 30 ml. Dùng sau bước làm sạch, trước kem dưỡng."
+      ],
+      "ingredients": [
+        "rau-ma",
+        "panthenol",
+        "hyaluronic-acid",
+        "glycerin"
+      ],
+      "skin_types": [
+        "kho",
+        "nhay-cam"
+      ],
+      "routine_step": "dac-tri",
+      "weight": 90,
+      "stock": 30,
+      "options": []
+    },
+    {
+      "handle": "tinh-chat-niacinamide-la-sen",
+      "title": "Tinh chất niacinamide lá sen",
+      "type": "Chăm sóc da",
+      "price": 690000,
+      "description": [
+        "Niacinamide 4% cùng chiết xuất lá sen, dành cho da dầu và da không đều màu. Nồng độ vừa đủ để dùng hằng ngày.",
+        "Dung tích 30 ml. Bắt đầu cách ngày trong tuần đầu tiên."
+      ],
+      "ingredients": [
+        "niacinamide",
+        "la-sen",
+        "glycerin"
+      ],
+      "skin_types": [
+        "dau",
+        "hon-hop"
+      ],
+      "routine_step": "dac-tri",
+      "weight": 90,
+      "stock": 30,
+      "options": []
+    },
+    {
+      "handle": "kem-duong-ceramide-to-tam",
+      "title": "Kem dưỡng ceramide tơ tằm",
+      "type": "Chăm sóc da",
+      "price": 780000,
+      "description": [
+        "Ceramide vá lại lớp màng giữ nước, đạm tơ để lại cảm giác mượt tay. Đặc hơn gel, nhẹ hơn bơ.",
+        "Dung tích 50 ml. Thoa khi da còn ẩm."
+      ],
+      "ingredients": [
+        "ceramide",
+        "to-tam",
+        "squalane",
+        "glycerin"
+      ],
+      "skin_types": [
+        "kho"
+      ],
+      "routine_step": "duong-am",
+      "weight": 140,
+      "stock": 30,
+      "options": []
+    },
+    {
+      "handle": "gel-duong-bi-dao",
+      "title": "Gel dưỡng bí đao",
+      "type": "Chăm sóc da",
+      "price": 560000,
+      "description": [
+        "Gel mỏng và mát cho da không thích kem. Bí đao và lô hội lo phần dễ chịu, hyaluronic acid lo phần giữ nước.",
+        "Dung tích 50 ml. Để trong ngăn mát tủ lạnh thì càng thích."
+      ],
+      "ingredients": [
+        "bi-dao",
+        "lo-hoi",
+        "hyaluronic-acid"
+      ],
+      "skin_types": [
+        "dau",
+        "hon-hop",
+        "nhay-cam"
+      ],
+      "routine_step": "duong-am",
+      "weight": 140,
+      "stock": 35,
+      "options": []
+    },
+    {
+      "handle": "kem-chong-nang-nang-tong",
+      "title": "Kem chống nắng nâng tông",
+      "type": "Trang điểm",
+      "price": 520000,
+      "description": [
+        "Màng lọc kẽm oxit có thêm sắc tố, che bớt vệt trắng và làm đều màu da. Nhiều hôm không cần thêm kem nền.",
+        "Dung tích 40 ml. Thoa đủ hai đốt ngón tay cho mặt và cổ, thoa lại sau hai giờ ngoài trời."
+      ],
+      "options": [
+        {
+          "name": "Tông",
+          "values": [
+            "Sáng",
+            "Tự nhiên"
+          ]
+        }
+      ],
+      "ingredients": [
+        "kem-oxit",
+        "niacinamide",
+        "glycerin"
+      ],
+      "skin_types": [
+        "dau",
+        "kho",
+        "hon-hop",
+        "nhay-cam"
+      ],
+      "routine_step": "chong-nang",
+      "weight": 70,
+      "stock": 30,
+      "imageOption": "Tông"
+    },
+    {
+      "handle": "son-li-canh-sen",
+      "title": "Son lì cánh sen",
+      "type": "Trang điểm",
+      "price": 450000,
+      "description": [
+        "Lì mà không rít, nhờ bơ hạt mỡ và squalane trong lõi son. Bốn màu lấy từ bốn thời điểm của một bông sen.",
+        "Trọng lượng 3,5 g. Tô mỏng hai lớp, mím khăn giấy ở giữa."
+      ],
+      "options": [
+        {
+          "name": "Màu",
+          "values": [
+            "Cánh sen",
+            "Đỏ gạch",
+            "Mận chín",
+            "Hồng đất"
+          ]
+        }
+      ],
+      "ingredients": [
+        "bo-hat-mo",
+        "squalane"
+      ],
+      "weight": 30,
+      "stock": 25,
+      "imageOption": "Màu",
+      "soldOut": [
+        "Mận chín"
+      ]
+    },
+    {
+      "handle": "dau-goi-bo-ket",
+      "title": "Dầu gội bồ kết",
+      "type": "Tóc và cơ thể",
+      "price": 380000,
+      "description": [
+        "Mùi bồ kết nướng, vỏ bưởi và lá sả. Làm sạch nhẹ, tóc gội xong hơi rít tay rồi mềm dần khi khô.",
+        "Dùng cho mọi loại tóc. Tránh để dính vào mắt vì bồ kết khá cay."
+      ],
+      "options": [
+        {
+          "name": "Dung tích",
+          "values": [
+            "250 ml",
+            "500 ml"
+          ]
+        }
+      ],
+      "optionPrices": {
+        "500 ml": 620000
+      },
+      "ingredients": [
+        "bo-ket",
+        "glycerin",
+        "panthenol"
+      ],
+      "weight": 320,
+      "stock": 40
+    },
+    {
+      "handle": "dau-duong-the-hat-sen",
+      "title": "Dầu dưỡng thể hạt sen",
+      "type": "Tóc và cơ thể",
+      "price": 490000,
+      "description": [
+        "Dầu nhẹ, mùi hạt sen rang. Ba giọt trên da ẩm là đủ cho một cánh tay.",
+        "Dung tích 100 ml. Đợi hai phút rồi mới mặc quần áo, nhất là đồ lụa."
+      ],
+      "ingredients": [
+        "hat-sen",
+        "squalane"
+      ],
+      "weight": 180,
+      "stock": 30,
+      "options": []
+    },
+    {
+      "handle": "som-tay-ho",
+      "title": "Sớm Tây Hồ",
+      "type": "Nước hoa",
+      "price": 1850000,
+      "description": [
+        "Nước hồ lúc sáu giờ sáng: lá sen ướt, trà xanh, một chút xạ hương trắng. Nhẹ, sát da, hợp trời nóng.",
+        "Eau de Toilette. Lưu hương khoảng bốn giờ."
+      ],
+      "options": [
+        {
+          "name": "Dung tích",
+          "values": [
+            "50 ml",
+            "100 ml"
+          ]
+        }
+      ],
+      "optionPrices": {
+        "100 ml": 2950000
+      },
+      "weight": 280,
+      "stock": 15
+    },
+    {
+      "handle": "gac-tra",
+      "title": "Gác Trà",
+      "type": "Nước hoa",
+      "price": 1850000,
+      "description": [
+        "Trà ủ lâu, gỗ tuyết tùng và khói mỏng. Đậm hơn Sớm Tây Hồ, dành cho phòng máy lạnh và buổi tối.",
+        "Eau de Parfum. Lưu hương khoảng bảy giờ."
+      ],
+      "options": [
+        {
+          "name": "Dung tích",
+          "values": [
+            "50 ml",
+            "100 ml"
+          ]
+        }
+      ],
+      "optionPrices": {
+        "100 ml": 2950000
+      },
+      "weight": 280,
+      "stock": 15
+    },
+    {
+      "handle": "ao-lua-co-do",
+      "title": "Áo lụa cổ đổ",
+      "type": "Quần áo",
+      "price": 2450000,
+      "description": [
+        "Lụa tơ tằm 19 momme, cổ đổ mềm, vai hơi rộng. Mặc sơ vin một nửa hoặc thả ngoài đều được.",
+        "Dáng suông. Người cao 1m62, nặng 50 kg mặc size S."
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        },
+        {
+          "name": "Màu",
+          "values": [
+            "Kem",
+            "Nâu gỗ"
+          ]
+        }
+      ],
+      "material": "100% lụa tơ tằm, 19 momme",
+      "care": "Giặt tay bằng nước mát với nước giặt trung tính.\nKhông vắt, không ngâm. Cuộn trong khăn bông để hút nước.\nPhơi chỗ thoáng, tránh nắng thẳng.\nỦi mặt trái ở nhiệt độ thấp.",
+      "size_chart": "ao",
+      "weight": 180,
+      "stock": 8,
+      "imageOption": "Màu",
+      "soldOut": [
+        "XL / Nâu gỗ"
+      ]
+    },
+    {
+      "handle": "quan-lua-ong-suong",
+      "title": "Quần lụa ống suông",
+      "type": "Quần áo",
+      "price": 2650000,
+      "description": [
+        "Cạp cao, ống rộng, rủ thẳng từ hông. Lụa 22 momme đủ dày để không cần lót.",
+        "Dài tới mắt cá với người cao 1m60. Gấu còn 4 cm để nới."
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        },
+        {
+          "name": "Màu",
+          "values": [
+            "Kem",
+            "Nâu gỗ"
+          ]
+        }
+      ],
+      "material": "100% lụa tơ tằm, 22 momme",
+      "care": "Giặt tay bằng nước mát với nước giặt trung tính.\nKhông vắt, không ngâm. Cuộn trong khăn bông để hút nước.\nPhơi chỗ thoáng, tránh nắng thẳng.\nỦi mặt trái ở nhiệt độ thấp.",
+      "size_chart": "quan",
+      "weight": 260,
+      "stock": 8,
+      "imageOption": "Màu"
+    },
+    {
+      "handle": "vay-lua-hai-day",
+      "title": "Váy lụa hai dây",
+      "type": "Quần áo",
+      "price": 3200000,
+      "description": [
+        "Cắt xéo vải nên váy ôm theo người mà không bó. Dây chỉnh được độ dài, lưng khoét vừa phải.",
+        "Dài 118 cm ở size S. Mặc riêng, hoặc khoác thêm áo linen."
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        },
+        {
+          "name": "Màu",
+          "values": [
+            "Trà xanh",
+            "Đất nung"
+          ]
+        }
+      ],
+      "material": "100% lụa tơ tằm, 19 momme, cắt xéo",
+      "care": "Giặt tay bằng nước mát với nước giặt trung tính.\nKhông vắt, không ngâm. Cuộn trong khăn bông để hút nước.\nPhơi chỗ thoáng, tránh nắng thẳng.\nỦi mặt trái ở nhiệt độ thấp.",
+      "size_chart": "vay",
+      "weight": 240,
+      "stock": 6,
+      "imageOption": "Màu",
+      "soldOut": [
+        "XL / Đất nung"
+      ]
+    },
+    {
+      "handle": "ao-khoac-linen-dang-dai",
+      "title": "Áo khoác linen dáng dài",
+      "type": "Quần áo",
+      "price": 3850000,
+      "description": [
+        "Linen dệt dày, để nguyên nếp nhăn. Hai túi sâu, không cúc, thắt đai hoặc buông.",
+        "Dài qua gối với người cao 1m60."
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        }
+      ],
+      "material": "100% linen, 240 gsm",
+      "care": "Giặt máy ở 30 độ, chế độ nhẹ.\nPhơi ngay khi giặt xong để đỡ nhăn sâu.\nỦi khi áo còn hơi ẩm, hoặc để nguyên nếp.",
+      "size_chart": "ao-khoac",
+      "weight": 620,
+      "stock": 6
+    },
+    {
+      "handle": "tui-da-nep-gap",
+      "title": "Túi da nếp gấp",
+      "type": "Túi",
+      "price": 4200000,
+      "description": [
+        "Một tấm da gấp lại thành túi, chỉ có hai đường may. Vừa một cuốn sổ A5, ví và chai nước nhỏ.",
+        "26 × 18 × 9 cm. Quai tháo được, dài 55 cm hoặc 115 cm."
+      ],
+      "options": [
+        {
+          "name": "Màu",
+          "values": [
+            "Nâu gỗ",
+            "Đỏ mận"
+          ]
+        }
+      ],
+      "material": "Da bò thuộc thảo mộc, lót vải bông",
+      "care": "Lau bằng khăn mềm hơi ẩm, để khô tự nhiên.\nGặp mưa thì thấm khô ngay, không dùng máy sấy.\nDưỡng da bằng sáp không màu ba tháng một lần.",
+      "weight": 680,
+      "stock": 6,
+      "imageOption": "Màu"
+    },
+    {
+      "handle": "tui-coi-dan-tay",
+      "title": "Túi cói đan tay",
+      "type": "Túi",
+      "price": 1450000,
+      "description": [
+        "Cói chẻ đôi, đan vòng từ đáy lên. Mỗi chiếc hơi khác nhau ở mắt đan, đáy thì luôn phẳng.",
+        "34 × 28 × 14 cm. Quai da bò, chịu được khoảng 5 kg."
+      ],
+      "material": "Cói tự nhiên, quai da bò",
+      "care": "Tránh để túi ướt. Lỡ ướt thì nhồi giấy, phơi chỗ râm.\nPhủi bụi bằng bàn chải mềm.\nMùa nồm cất chỗ thoáng, không để trong tủ kín.",
+      "weight": 450,
+      "stock": 10,
+      "options": []
+    },
+    {
+      "handle": "sandal-quai-manh",
+      "title": "Sandal quai mảnh",
+      "type": "Giày",
+      "price": 1950000,
+      "description": [
+        "Hai quai mảnh, một khóa cài, đế cao 1,5 cm. Lót đế có đệm ở gót và phần trước bàn chân.",
+        "Form chuẩn. Chân bè nên chọn lớn hơn một size."
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ]
+        }
+      ],
+      "material": "Da bò, đế da phủ cao su",
+      "care": "Lau bằng khăn mềm hơi ẩm, để khô tự nhiên.\nGặp mưa thì thấm khô ngay, không dùng máy sấy.\nDưỡng da bằng sáp không màu ba tháng một lần.",
+      "size_chart": "giay",
+      "weight": 420,
+      "stock": 5,
+      "soldOut": [
+        "40"
+      ]
+    },
+    {
+      "handle": "giay-bet-mui-vuong",
+      "title": "Giày bệt mũi vuông",
+      "type": "Giày",
+      "price": 2150000,
+      "description": [
+        "Mũi vuông cho ngón chân có chỗ duỗi. Đế gập đúng ở phần ngón, đi cả ngày không mỏi lòng bàn chân.",
+        "Đế cao 1 cm. Da mềm, không cần đi vài hôm cho giãn."
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ]
+        }
+      ],
+      "material": "Da dê, đế cao su",
+      "care": "Lau bằng khăn mềm hơi ẩm, để khô tự nhiên.\nGặp mưa thì thấm khô ngay, không dùng máy sấy.\nDưỡng da bằng sáp không màu ba tháng một lần.",
+      "size_chart": "giay",
+      "weight": 440,
+      "stock": 5
+    },
+    {
+      "handle": "guoc-go-quai-lua",
+      "title": "Guốc gỗ quai lụa",
+      "type": "Giày",
+      "price": 1750000,
+      "description": [
+        "Thân gỗ xoan tiện liền khối, quai lụa đệm bông. Tiếng guốc gõ vừa phải nhờ miếng cao su dưới đế.",
+        "Gót cao 4 cm, đế trước 1,5 cm."
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ]
+        }
+      ],
+      "material": "Gỗ xoan, quai lụa tơ tằm, đế cao su",
+      "care": "Lau gỗ bằng khăn khô, không ngâm nước.\nQuai bẩn thì chấm bằng khăn ẩm và nước giặt trung tính.\nThoa dầu gỗ mỗi mùa một lần.",
+      "size_chart": "giay",
+      "weight": 560,
+      "stock": 5,
+      "soldOut": [
+        "35"
+      ]
+    },
+    {
+      "handle": "khan-lua-vuong",
+      "title": "Khăn lụa vuông",
+      "type": "Phụ kiện",
+      "price": 890000,
+      "description": [
+        "Vuông 90 cm, mép cuốn tay. Đủ lớn để quấn cổ, đủ mỏng để buộc quai túi.",
+        "Mỗi màu in một nếp lụa khác nhau."
+      ],
+      "options": [
+        {
+          "name": "Màu",
+          "values": [
+            "Cánh sen",
+            "Kem",
+            "Trà xanh"
+          ]
+        }
+      ],
+      "material": "100% lụa tơ tằm, 14 momme",
+      "care": "Giặt tay bằng nước mát với nước giặt trung tính.\nKhông vắt, không ngâm. Cuộn trong khăn bông để hút nước.\nPhơi chỗ thoáng, tránh nắng thẳng.\nỦi mặt trái ở nhiệt độ thấp.",
+      "weight": 60,
+      "stock": 15,
+      "imageOption": "Màu"
+    },
+    {
+      "handle": "khuyen-tai-ngoc-trai",
+      "title": "Khuyên tai ngọc trai",
+      "type": "Phụ kiện",
+      "price": 1250000,
+      "description": [
+        "Ngọc trai nước ngọt 8 mm, chốt bạc 925. Viên hơi méo nên mỗi đôi một dáng.",
+        "Đeo sau cùng, tháo ra đầu tiên."
+      ],
+      "material": "Ngọc trai nước ngọt, bạc 925",
+      "care": "Lau bằng khăn mềm hơi ẩm sau khi đeo.\nTránh nước hoa, keo xịt tóc và máy siêu âm.\nCất riêng trong túi vải.",
+      "weight": 20,
+      "stock": 12,
+      "options": []
+    },
+    {
+      "handle": "that-lung-da-ban-nho",
+      "title": "Thắt lưng da bản nhỏ",
+      "type": "Phụ kiện",
+      "price": 980000,
+      "description": [
+        "Bản 1,8 cm, khóa đồng mờ. Vừa đỉa của hầu hết quần cạp cao.",
+        "Năm lỗ, cách nhau 2,5 cm."
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "S",
+            "M",
+            "L"
+          ]
+        }
+      ],
+      "material": "Da bò, khóa đồng",
+      "care": "Lau bằng khăn mềm hơi ẩm, để khô tự nhiên.\nGặp mưa thì thấm khô ngay, không dùng máy sấy.\nDưỡng da bằng sáp không màu ba tháng một lần.",
+      "size_chart": "that-lung",
+      "weight": 140,
+      "stock": 10
+    }
+  ],
+  "skinTypes": [
+    {
+      "handle": "dau",
+      "name": "Dầu",
+      "description": "Bóng ở trán, mũi và cằm chỉ sau vài giờ. Lỗ chân lông dễ thấy."
+    },
+    {
+      "handle": "kho",
+      "name": "Khô",
+      "description": "Căng sau khi rửa mặt, dễ bong vảy khi trời hanh hoặc ngồi máy lạnh."
+    },
+    {
+      "handle": "hon-hop",
+      "name": "Hỗn hợp",
+      "description": "Dầu ở vùng chữ T, má bình thường hoặc hơi khô."
+    },
+    {
+      "handle": "nhay-cam",
+      "name": "Nhạy cảm",
+      "description": "Dễ đỏ, rát hoặc ngứa khi đổi sản phẩm hay thời tiết."
+    }
+  ],
+  "sizeCharts": [
+    {
+      "handle": "ao",
+      "name": "Áo",
+      "columns": [
+        "Size",
+        "Ngực (cm)",
+        "Vai (cm)",
+        "Dài áo (cm)"
+      ],
+      "rows": [
+        [
+          "S",
+          "80–84",
+          "38",
+          "62"
+        ],
+        [
+          "M",
+          "85–89",
+          "39",
+          "63"
+        ],
+        [
+          "L",
+          "90–94",
+          "40",
+          "64"
+        ],
+        [
+          "XL",
+          "95–100",
+          "41",
+          "65"
+        ]
+      ],
+      "how_to_measure": "Ngực: vòng thước qua chỗ đầy nhất, giữ thước nằm ngang.\nNếu số đo nằm giữa hai size, chọn size lớn hơn để áo rủ đẹp."
+    },
+    {
+      "handle": "quan",
+      "name": "Quần",
+      "columns": [
+        "Size",
+        "Eo (cm)",
+        "Mông (cm)",
+        "Dài quần (cm)"
+      ],
+      "rows": [
+        [
+          "S",
+          "62–66",
+          "86–90",
+          "98"
+        ],
+        [
+          "M",
+          "67–71",
+          "91–95",
+          "99"
+        ],
+        [
+          "L",
+          "72–76",
+          "96–100",
+          "100"
+        ],
+        [
+          "XL",
+          "77–82",
+          "101–106",
+          "101"
+        ]
+      ],
+      "how_to_measure": "Eo: đo ở chỗ nhỏ nhất, trên rốn khoảng 2 cm.\nMông: đo ở chỗ đầy nhất, hai chân khép."
+    },
+    {
+      "handle": "vay",
+      "name": "Váy",
+      "columns": [
+        "Size",
+        "Ngực (cm)",
+        "Eo (cm)",
+        "Mông (cm)",
+        "Dài váy (cm)"
+      ],
+      "rows": [
+        [
+          "S",
+          "80–84",
+          "62–66",
+          "86–90",
+          "118"
+        ],
+        [
+          "M",
+          "85–89",
+          "67–71",
+          "91–95",
+          "119"
+        ],
+        [
+          "L",
+          "90–94",
+          "72–76",
+          "96–100",
+          "120"
+        ],
+        [
+          "XL",
+          "95–100",
+          "77–82",
+          "101–106",
+          "121"
+        ]
+      ],
+      "how_to_measure": "Váy cắt xéo nên co giãn khoảng 3 cm theo người.\nLấy số đo mông làm chính, eo có thể lệch một size."
+    },
+    {
+      "handle": "ao-khoac",
+      "name": "Áo khoác",
+      "columns": [
+        "Size",
+        "Ngực (cm)",
+        "Vai (cm)",
+        "Dài áo (cm)"
+      ],
+      "rows": [
+        [
+          "S",
+          "80–86",
+          "42",
+          "106"
+        ],
+        [
+          "M",
+          "87–92",
+          "43",
+          "107"
+        ],
+        [
+          "L",
+          "93–98",
+          "44",
+          "108"
+        ],
+        [
+          "XL",
+          "99–105",
+          "45",
+          "109"
+        ]
+      ],
+      "how_to_measure": "Đo khi đang mặc áo mỏng bên trong.\nDáng áo rộng sẵn, không cần cộng thêm size."
+    },
+    {
+      "handle": "giay",
+      "name": "Giày",
+      "columns": [
+        "Size",
+        "Dài bàn chân (cm)"
+      ],
+      "rows": [
+        [
+          "35",
+          "22,1–22,5"
+        ],
+        [
+          "36",
+          "22,6–23,1"
+        ],
+        [
+          "37",
+          "23,2–23,8"
+        ],
+        [
+          "38",
+          "23,9–24,4"
+        ],
+        [
+          "39",
+          "24,5–25,0"
+        ],
+        [
+          "40",
+          "25,1–25,7"
+        ]
+      ],
+      "how_to_measure": "Đứng lên tờ giấy, đánh dấu gót và ngón dài nhất, rồi đo khoảng cách.\nĐo vào buổi chiều, lấy số của bàn chân dài hơn."
+    },
+    {
+      "handle": "that-lung",
+      "name": "Thắt lưng",
+      "columns": [
+        "Size",
+        "Vòng cạp quần (cm)",
+        "Dài thắt lưng (cm)"
+      ],
+      "rows": [
+        [
+          "S",
+          "66–74",
+          "90"
+        ],
+        [
+          "M",
+          "75–83",
+          "99"
+        ],
+        [
+          "L",
+          "84–92",
+          "108"
+        ]
+      ],
+      "how_to_measure": "Đo vòng cạp của chiếc quần bạn hay mặc nhất, không đo eo."
+    }
+  ],
+  "collections": [
+    {
+      "handle": "lam-dep",
+      "title": "Làm đẹp",
+      "description": "Chăm da, trang điểm, tóc và mùi hương. Ít món, mỗi món một việc.",
+      "children": [
+        "cham-soc-da",
+        "trang-diem",
+        "toc-va-co-the",
+        "nuoc-hoa"
+      ]
+    },
+    {
+      "handle": "thoi-trang",
+      "title": "Thời trang",
+      "description": "Lụa, linen, da và cói. Chọn chất liệu trước, chọn kiểu sau.",
+      "children": [
+        "quan-ao",
+        "tui",
+        "giay",
+        "phu-kien"
+      ]
+    },
+    {
+      "handle": "cham-soc-da",
+      "title": "Chăm sóc da",
+      "type": "Chăm sóc da",
+      "description": "Làm sạch, đặc trị, dưỡng ẩm. Mỗi loại da cần ba món, không hơn."
+    },
+    {
+      "handle": "trang-diem",
+      "title": "Trang điểm",
+      "type": "Trang điểm",
+      "description": "Lớp mỏng, màu lấy từ bông sen."
+    },
+    {
+      "handle": "toc-va-co-the",
+      "title": "Tóc và cơ thể",
+      "type": "Tóc và cơ thể",
+      "description": "Bồ kết cho tóc, hạt sen cho da."
+    },
+    {
+      "handle": "nuoc-hoa",
+      "title": "Nước hoa",
+      "type": "Nước hoa",
+      "description": "Hai mùi: một cho sáng sớm, một cho buổi tối."
+    },
+    {
+      "handle": "quan-ao",
+      "title": "Quần áo",
+      "type": "Quần áo",
+      "description": "Lụa tơ tằm và linen, từ size S đến XL."
+    },
+    {
+      "handle": "tui",
+      "title": "Túi",
+      "type": "Túi",
+      "description": "Một chiếc cho cả tuần, một chiếc cho mùa hè."
+    },
+    {
+      "handle": "giay",
+      "title": "Giày",
+      "type": "Giày",
+      "description": "Đế thấp, đi được cả ngày."
+    },
+    {
+      "handle": "phu-kien",
+      "title": "Phụ kiện",
+      "type": "Phụ kiện",
+      "description": "Khăn, khuyên tai và thắt lưng."
+    }
+  ]
+}

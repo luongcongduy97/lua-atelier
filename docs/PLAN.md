@@ -1,6 +1,6 @@
 # Kế hoạch dự án Lụa Atelier
 
-Trạng thái: **đã duyệt ngày 26/12/2026. Giai đoạn 1 đã làm xong, chờ duyệt**. Tài liệu Shopify và WordPress được tra ngày 26/12/2026.
+Trạng thái: **đã duyệt ngày 26/12/2026. Giai đoạn 1 đã duyệt. Giai đoạn 2 đã viết xong mã và dữ liệu, còn phải chạy thử trên dev store**. Tài liệu Shopify và WordPress được tra ngày 26/12/2026.
 
 Tài liệu đi kèm:
 

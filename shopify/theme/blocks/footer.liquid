@@ -1,0 +1,59 @@
+{% doc %}
+  Chân trang: bộ sưu tập, link sang tạp chí và chính sách. Gọi trong layout/theme.liquid,
+  phần thân để trống.
+
+  @example
+  {% block 'footer' %}{% endblock %}
+{% enddoc %}
+
+<footer class="footer" {{ block.shopify_attributes }}>
+  <p class="footer__tagline">{{ 'footer.tagline' | t }}</p>
+
+  <div>
+    <h2>{{ 'footer.shop' | t }}</h2>
+    <ul>
+      {% for link in linklists['main-menu'].links %}
+        {% if link.type == 'collection_link' %}
+          <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {% endif %}
+      {% endfor %}
+      <li><a href="{{ routes.all_products_collection_url }}">{{ 'home.cta' | t }}</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>{{ 'footer.more' | t }}</h2>
+    <ul>
+      {% for link in block.settings.menu.links %}
+        <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  {% if shop.policies.size > 0 %}
+    <div>
+      <h2>{{ 'footer.policies' | t }}</h2>
+      <ul>
+        {% for policy in shop.policies %}
+          <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <p class="footer__note">{{ 'footer.disclaimer' | t }}</p>
+</footer>
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

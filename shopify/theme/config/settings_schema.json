@@ -1,0 +1,34 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Lụa Atelier",
+    "theme_version": "0.1.0",
+    "theme_author": "Lụa Atelier",
+    "theme_documentation_url": "https://github.com/luongcongduy97/lua-atelier",
+    "theme_support_url": "https://github.com/luongcongduy97/lua-atelier/issues"
+  },
+  {
+    "name": "t:general.magazine",
+    "settings": [
+      {
+        "type": "text",
+        "id": "magazine_url",
+        "label": "t:labels.magazine_url",
+        "info": "t:info.magazine_url",
+        "default": "http://localhost:8888"
+      }
+    ]
+  },
+  {
+    "name": "t:general.colors",
+    "settings": [
+      { "type": "color", "id": "background_color", "label": "t:labels.background", "default": "#F7F1E6" },
+      { "type": "color", "id": "surface_color", "label": "t:labels.surface", "default": "#ECE3D3" },
+      { "type": "color", "id": "foreground_color", "label": "t:labels.foreground", "default": "#2A1D17" },
+      { "type": "color", "id": "muted_color", "label": "t:labels.muted", "default": "#6B584C" },
+      { "type": "color", "id": "accent_color", "label": "t:labels.accent", "default": "#9A2C4F" },
+      { "type": "color", "id": "line_color", "label": "t:labels.line", "default": "#D8CAB5" },
+      { "type": "color", "id": "input_color", "label": "t:labels.input", "default": "#8C7767" }
+    ]
+  }
+]

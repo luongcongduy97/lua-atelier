@@ -1,0 +1,23 @@
+{% block 'container' %}
+  <div class="page-head">
+    <h1>{{ blog.title | escape }}</h1>
+  </div>
+
+  {% paginate blog.articles by 5 %}
+    {% for article in blog.articles %}
+      <div class="prose">
+        {% if article.image %}
+          {{ article.image | image_url: width: 1000 | image_tag }}
+        {% endif %}
+        <h2>
+          {{ article.title | link_to: article.url }}
+        </h2>
+        {% assign date = article.published_at | time_tag: format: 'date' %}
+        <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
+        <p>{{ article.excerpt }}</p>
+      </div>
+    {% endfor %}
+
+    {% render 'pagination', paginate: paginate %}
+  {% endpaginate %}
+{% endblock %}

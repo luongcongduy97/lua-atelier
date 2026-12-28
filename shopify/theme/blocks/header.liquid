@@ -1,0 +1,75 @@
+{% doc %}
+  Đầu trang: menu, tên cửa hàng, tìm kiếm và giỏ hàng. Gọi trong layout/theme.liquid,
+  phần thân để trống.
+
+  Menu điện thoại là <dialog>: trình duyệt tự giữ phím Tab bên trong và tự đóng khi bấm Esc.
+  Nút mở dùng thuộc tính command/commandfor; assets/theme.js bổ sung cho trình duyệt cũ.
+
+  @example
+  {% block 'header' %}{% endblock %}
+{% enddoc %}
+
+<header class="header" {{ block.shopify_attributes }}>
+  <button class="header__toggle" type="button" command="show-modal" commandfor="menu-dien-thoai" aria-haspopup="dialog">
+    {{ 'header.menu' | t }}
+  </button>
+
+  <nav class="header__nav" aria-label="{{ 'header.main_menu' | t }}">
+    <ul>
+      {% for link in block.settings.menu.links %}
+        <li>
+          <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% elsif link.child_active %}aria-current="true"{% endif %}>
+            {{- link.title | escape -}}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <a class="header__brand" href="{{ routes.root_url }}">{{ shop.name | escape }}</a>
+
+  <div class="header__tools">
+    <a class="header__search" href="{{ routes.search_url }}">{{ 'header.search' | t }}</a>
+    <a href="{{ routes.cart_url }}">{{ 'header.cart' | t: count: cart.item_count }}</a>
+  </div>
+
+  <dialog class="menu" id="menu-dien-thoai" aria-label="{{ 'header.main_menu' | t }}">
+    <button class="header__toggle" type="button" command="close" commandfor="menu-dien-thoai">
+      {{ 'header.close' | t }}
+    </button>
+
+    <ul class="menu__main">
+      {% for link in block.settings.menu.links %}
+        <li>
+          <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {% if link.links.size > 0 %}
+            <ul class="menu__sub">
+              {% for child in link.links %}
+                <li>
+                  <a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+      <li class="menu__search">
+        <a href="{{ routes.search_url }}">{{ 'header.search' | t }}</a>
+      </li>
+    </ul>
+  </dialog>
+</header>
+
+{% schema %}
+{
+  "name": "t:general.header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

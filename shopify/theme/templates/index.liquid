@@ -1,0 +1,56 @@
+{% block 'container' %}
+  <div class="cover full-width">
+    <div class="cover__text">
+      <h1>{{ 'home.title' | t }}</h1>
+      <p class="lead">{{ 'home.intro' | t }}</p>
+      <p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'home.cta' | t }}</a></p>
+    </div>
+    <img
+      src="{{ 'bia-cua-hang.webp' | asset_url }}"
+      srcset="{{ 'bia-cua-hang-600.webp' | asset_url }} 600w, {{ 'bia-cua-hang.webp' | asset_url }} 1200w"
+      sizes="(min-width: 900px) 52vw, 100vw"
+      width="1200"
+      height="1500"
+      alt=""
+      fetchpriority="high"
+    >
+  </div>
+{% endblock %}
+
+{% for link in linklists['main-menu'].links %}
+  {% if link.links.size > 0 and link.object.products_count > 0 %}
+    {% block 'container' %}
+      <div class="shelf">
+        <div class="shelf__head">
+          <h2><a href="{{ link.url }}">{{ link.title | escape }}</a></h2>
+          <ul>
+            {% for child in link.links %}
+              <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="grid">
+          {% for child in link.links %}
+            {% for product in child.object.products limit: 1 %}
+              {% render 'product-card', product: product %}
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endblock %}
+  {% endif %}
+{% endfor %}
+
+{% block 'container', class: 'is-surface' %}
+  <div class="magazine">
+    <div>
+      <h2>{{ 'home.magazine_title' | t }}</h2>
+      <p>{{ 'home.magazine_intro' | t }}</p>
+    </div>
+    <ul>
+      <li><a href="{{ settings.magazine_url }}/bai-viet/mac-lua-giua-mua-nom/">{{ 'home.magazine_link_1' | t }}</a></li>
+      <li><a href="{{ settings.magazine_url }}/bai-viet/duong-am-cho-da-kho/">{{ 'home.magazine_link_2' | t }}</a></li>
+      <li><a href="{{ settings.magazine_url }}/bai-viet/thu-giay-bet-trong-nam-phut/">{{ 'home.magazine_link_3' | t }}</a></li>
+    </ul>
+  </div>
+{% endblock %}

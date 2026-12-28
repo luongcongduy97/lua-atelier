@@ -1,0 +1,43 @@
+{% block 'container' %}
+  {% paginate collection.products by 12 %}
+    <div class="page-head">
+      <h1>{{ collection.title | escape }}</h1>
+      {% if collection.description != blank %}
+        <div class="lead">{{ collection.description }}</div>
+      {% endif %}
+      {% render 'section-nav' %}
+    </div>
+
+    <div class="toolbar">
+      <p class="quiet">{{ 'collections.count' | t: count: collection.products_count }}</p>
+      <form action="{{ collection.url }}" method="get">
+        <label for="sort-by">{{ 'collections.sort_by' | t }}</label>
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        <select id="sort-by" name="sort_by">
+          {% for option in collection.sort_options %}
+            <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+          {% endfor %}
+        </select>
+        <button class="button button--plain" type="submit">{{ 'collections.sort_submit' | t }}</button>
+      </form>
+    </div>
+
+    {% if collection.products.size > 0 %}
+      <div class="grid">
+        {% for product in collection.products %}
+          {%- liquid
+            assign eager = false
+            if forloop.index <= 4
+              assign eager = true
+            endif
+          -%}
+          {% render 'product-card', product: product, heading: 'h2', eager: eager, priority: forloop.first %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>{{ 'collections.empty' | t }}</p>
+    {% endif %}
+
+    {% render 'pagination', paginate: paginate %}
+  {% endpaginate %}
+{% endblock %}

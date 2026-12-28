@@ -68,29 +68,71 @@ Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost
 
 Đừng chạy bằng `sudo`: Apache trong Docker từ chối chạy với user root.
 
-## Trước giai đoạn 2: dev store
+## Giai đoạn 2: đưa cửa hàng lên dev store
+
+Theme, dữ liệu và script đã viết xong. Phần này chỉ bạn làm được vì cần tài khoản Shopify của bạn. Làm đúng thứ tự: metaobject phải có trước khi nhập CSV, nếu không các cột thành phần và bảng size sẽ không khớp.
+
+### 1. Tạo dev store
 
 - [ ] Đăng ký tài khoản Shopify Partner (miễn phí), rồi vào [Dev Dashboard](https://dev.shopify.com/dashboard/).
 - [ ] Chọn **Stores → Create store → Dev**. Đặt tên `lua-atelier-dev`, gói **Basic**. Tên miền `myshopify.com` **không đổi được** về sau.
 
   Phải tạo store từ Dev Dashboard. Store tạo ở nơi khác có thể không thuộc tổ chức của bạn, và app ở giai đoạn 5 sẽ báo lỗi `shop_not_permitted`.
-- [ ] Trong trang quản trị của store, vào **Settings → General**, đặt tiền tệ là **VND** trước khi nhập sản phẩm.
-- [ ] Vào **Settings → Payments**, bật cổng thanh toán thử nghiệm để đặt đơn thử.
-- [ ] Đăng nhập Shopify CLI. Lệnh này mở trình duyệt để bạn xác nhận:
+- [ ] Vào **Settings → General**: đổi tên cửa hàng thành `Lụa Atelier`, tiền tệ là **VND**. Script sẽ dừng nếu tiền tệ chưa phải VND.
+- [ ] Vào **Settings → Languages**: đặt **Tiếng Việt** làm ngôn ngữ chính.
+- [ ] Vào **Settings → Payments**: bật cổng thanh toán thử nghiệm để đặt đơn thử.
+
+### 2. Nối dự án với cửa hàng
+
+Chép file mẫu, rồi mở `.env` và điền `SHOPIFY_STORE_DOMAIN`. Giai đoạn này **không cần token nào**.
 
 ```bash
-npx @shopify/cli@latest theme dev --store lua-atelier-dev
+cp .env.example .env
 ```
 
-- [ ] Đặt repo GitHub ở chế độ công khai trước khi nhập CSV, vì Shopify tải ảnh sản phẩm từ URL công khai.
+Đăng nhập. Lệnh mở trình duyệt để bạn đồng ý; phiên đăng nhập do Shopify CLI giữ, không nằm trong dự án:
 
-Thứ tự nạp dữ liệu, tôi sẽ viết sẵn script và hướng dẫn chi tiết ở giai đoạn 2:
+```bash
+npm run shopify:login
+```
 
-1. Chạy script tạo metaobject và định nghĩa metafield.
-2. Nhập `products.csv` ở **Products → Import**.
-3. Chạy script tạo bộ sưu tập cha.
+Muốn xem trước script sẽ gửi gì mà không chạm vào cửa hàng:
 
-Làm ngược thứ tự thì các cột metafield sẽ không khớp.
+```bash
+npm run shopify:setup -- --dry-run
+```
+
+Chạy thật. Script tạo metaobject, metafield, 10 bộ sưu tập, chính sách mẫu, và **ghi đè menu chính cùng menu chân trang**. Chạy lại không tạo trùng:
+
+```bash
+npm run shopify:setup
+```
+
+### 3. Nhập sản phẩm
+
+- [ ] Đặt repo GitHub ở chế độ **công khai**: Shopify tải ảnh sản phẩm từ link công khai. Nhập xong có thể đổi lại riêng tư, vì Shopify đã giữ bản sao của ảnh. Kiểm tra bằng cách mở [một ảnh mẫu](https://raw.githubusercontent.com/luongcongduy97/lua-atelier/main/shopify/data/images/gac-tra.jpg) trong cửa sổ ẩn danh: thấy ảnh là được.
+- [ ] Vào **Products → Import**, chọn file `shopify/data/products.csv`. Kết quả đúng là 24 sản phẩm, 75 biến thể.
+- [ ] Mở sản phẩm **Tinh chất rau má B5**, kéo xuống phần Metafields: phải thấy 4 thành phần và 2 loại da.
+
+### 4. Xem theme
+
+```bash
+npm run shopify:dev
+```
+
+Lệnh in ra một địa chỉ `http://127.0.0.1:9292`. Sửa file trong `shopify/theme` là trang tự cập nhật. Nếu CLI hỏi mật khẩu cửa hàng, lấy ở **Online Store → Preferences**.
+
+Ưng rồi thì đẩy lên. Chọn tạo theme mới, sau đó vào **Online Store → Themes** bấm **Publish**:
+
+```bash
+npm run shopify:push
+```
+
+| Lệnh | Việc |
+|---|---|
+| `npm run shopify:check` | Kiểm tra cú pháp theme, không cần cửa hàng |
+| `npm run shopify:csv` | Sinh lại `products.csv` sau khi sửa `shopify/data/catalog.json` |
+| `npm run shopify -- <lệnh>` | Chạy lệnh Shopify CLI bất kỳ, ví dụ `npm run shopify -- theme list` |
 
 ## Trước giai đoạn 3: token Storefront API
 

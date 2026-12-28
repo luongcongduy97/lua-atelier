@@ -1,0 +1,32 @@
+{
+  "general": {
+    "colors": "Màu",
+    "container": "Khung nội dung",
+    "footer": "Chân trang",
+    "header": "Đầu trang",
+    "magazine": "Tạp chí WordPress",
+    "main_product": "Sản phẩm"
+  },
+  "info": {
+    "magazine_url": "Dùng cho link sang từ điển thành phần và bài viết. Không có dấu / ở cuối."
+  },
+  "labels": {
+    "accent": "Nhấn: nút và liên kết",
+    "alignment": "Căn chữ",
+    "background": "Nền",
+    "foreground": "Chữ",
+    "input": "Viền ô nhập",
+    "line": "Đường kẻ",
+    "magazine_url": "Địa chỉ tạp chí",
+    "menu": "Menu",
+    "muted": "Chữ phụ",
+    "surface": "Mặt phụ"
+  },
+  "options": {
+    "alignment": {
+      "center": "Giữa",
+      "left": "Trái",
+      "right": "Phải"
+    }
+  }
+}

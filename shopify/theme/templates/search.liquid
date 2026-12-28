@@ -1,0 +1,37 @@
+{% block 'container' %}
+  <div class="page-head">
+    <h1>{{ 'search.title' | t }}</h1>
+
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label for="search-query">{{ 'search.label' | t }}</label>
+      <div>
+        <input type="search" id="search-query" name="q" value="{{ search.terms | escape }}">
+        <button class="button" type="submit">{{ 'search.submit' | t }}</button>
+      </div>
+    </form>
+  </div>
+
+  {% if search.performed and search.terms != blank %}
+    {% if search.results_count == 0 %}
+      <p>{{ 'search.no_results' | t }}</p>
+    {% else %}
+      {% paginate search.results by 12 %}
+        <p class="quiet">{{ 'search.count' | t: count: search.results_count }}</p>
+        <div class="grid">
+          {% for result in search.results %}
+            {% if result.object_type == 'product' %}
+              {% render 'product-card', product: result, heading: 'h2' %}
+            {% else %}
+              <article class="card">
+                <h2 class="card__title"><a href="{{ result.url }}">{{ result.title | escape }}</a></h2>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {% endpaginate %}
+    {% endif %}
+  {% else %}
+    <p>{{ 'search.hint' | t }}</p>
+  {% endif %}
+{% endblock %}

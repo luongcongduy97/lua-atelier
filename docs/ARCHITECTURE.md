@@ -169,13 +169,25 @@ Plugin có tám khối (block) chỉ viết bằng PHP, không cần bước bui
 
 Metaobject:
 
-- `lua_ingredient`: tên, tên INCI, mô tả ngắn, link sang từ điển.
-- `lua_skin_type`: tên, mô tả.
-- `lua_size_chart`: tên, bảng số đo (JSON), cách đo.
+- `lua_ingredient`: `name`, `inci`, `description`. Link sang từ điển không lưu mà ghép từ địa chỉ tạp chí và handle, nên đổi địa chỉ WordPress không phải sửa 25 mục.
+- `lua_skin_type`: `name`, `description`.
+- `lua_size_chart`: `name`, `table` (JSON gồm `columns` và `rows`), `how_to_measure`.
+
+Bộ sưu tập con tự gom sản phẩm theo trường Type. Hai bộ sưu tập cha gom các bộ con (nguồn `subCollections`). API 2026-10 dùng `sources` cho việc này; `ruleSet` trong các hướng dẫn cũ đã lỗi thời.
+
+Dữ liệu đi theo một chiều:
+
+```
+shopify/data/catalog.json ─┬─ build-csv.mjs ──── products.csv ─── nhập tay vào Shopify
+                           └─ setup-store.mjs ─┬─ metaobject, metafield, bộ sưu tập, menu
+wordpress/plugin/seed/ingredients.json ────────┘
+```
+
+Theme theo quy ước của Skeleton v2: template `.liquid` gọi `{% block %}`, CSS và JavaScript nằm trong `assets`. Riêng trang sản phẩm là `templates/product.json` cùng `sections/main-product.liquid` để nhận app block.
 
 ### 24 sản phẩm mẫu
 
-Tên, giá và mô tả là hư cấu.
+Tên, giá và mô tả là hư cấu. Món có hai dung tích ghi giá của dung tích nhỏ; dung tích lớn đắt hơn (dầu gội 620.000, nước hoa 2.950.000).
 
 | Nhóm | Sản phẩm | Giá (₫) | Biến thể |
 |---|---|---|---|
@@ -254,5 +266,6 @@ Phần còn lại của plugin không biết đang dùng lớp nào. `LUA_SHOPIF
 - [Dev store](https://shopify.dev/docs/apps/build/stores/development-stores), [tạo app](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard), [client credentials](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant)
 - [Webhook](https://shopify.dev/docs/apps/build/webhooks/subscribe), [xác thực webhook](https://shopify.dev/docs/apps/build/webhooks/verify-deliveries)
 - [App block](https://shopify.dev/docs/storefronts/themes/architecture/blocks/app-blocks), [theme app extension](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration), [thẻ `block`](https://shopify.dev/docs/api/liquid/tags/block), [Skeleton](https://github.com/Shopify/skeleton-theme)
-- [CSV sản phẩm](https://help.shopify.com/en/manual/products/import-export/using-csv)
+- [CSV sản phẩm](https://help.shopify.com/en/manual/products/import-export/using-csv), [`collectionCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionCreate), [kiểm tra giá trị metafield](https://shopify.dev/docs/apps/build/metafields/list-of-validation-options), [`shopify store execute`](https://github.com/Shopify/cli/blob/main/packages/cli/README.md)
+- [Đổi biến thể bằng Section Rendering API](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products)
 - [wp-env](https://github.com/WordPress/gutenberg/blob/trunk/packages/env/README.md), [create-block](https://github.com/WordPress/gutenberg/blob/trunk/packages/create-block/README.md), [theme.json](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/)

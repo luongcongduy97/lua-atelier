@@ -1,0 +1,13 @@
+{% doc %}
+  Giá của một sản phẩm. Khi các biến thể khác giá thì ghi "Từ ...".
+
+  @param {product} product - Sản phẩm.
+{% enddoc %}
+
+{%- if product.price_varies -%}
+  {%- assign lowest = product.price_min | money -%}
+  {{- 'product.from_html' | t: price: lowest -}}
+{%- else -%}
+  {{- product.price | money -}}
+{%- endif -%}
+{%- unless product.available %} <span class="price__note">{{ 'product.sold_out' | t }}</span>{% endunless -%}

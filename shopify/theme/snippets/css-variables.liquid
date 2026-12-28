@@ -1,0 +1,15 @@
+{% style %}
+  :root {
+    --font-serif: 'Noto Serif Display', 'Lua Serif Fallback', Georgia, serif;
+    --font-sans: 'Be Vietnam Pro', 'Lua Sans Fallback', system-ui, sans-serif;
+    --page-width: 1392px;
+    --page-margin: clamp(20px, 4.4vw, 56px);
+    --color-background: {{ settings.background_color }};
+    --color-surface: {{ settings.surface_color }};
+    --color-foreground: {{ settings.foreground_color }};
+    --color-muted: {{ settings.muted_color }};
+    --color-accent: {{ settings.accent_color }};
+    --color-line: {{ settings.line_color }};
+    --color-input: {{ settings.input_color }};
+  }
+{% endstyle %}

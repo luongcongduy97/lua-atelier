@@ -168,3 +168,106 @@ Không. Đó là số đo trong điều kiện giả lập, ở đây còn chạ
 2. Trong `theme.json`, đổi màu `canh-sen` sang màu khác. Có bao nhiêu chỗ đổi theo? Đổi lại sau khi thử.
 3. Tắt plugin rồi mở `/thanh-phan/`. Giải thích vì sao trang mất mà dữ liệu vẫn còn. Bật lại để kiểm chứng.
 4. Trong `save_fields()`, tự kể xem điều gì xảy ra nếu bỏ từng lớp kiểm tra một.
+
+## Giai đoạn 2: Shopify
+
+Trạng thái: mã, dữ liệu và script đã viết xong. Theme mới chạy trên bản mô phỏng, **chưa chạy trên dev store thật**.
+
+### Đã làm gì
+
+- Theme Liquid dựng từ Skeleton v2: trang chủ, bộ sưu tập, sản phẩm, giỏ hàng, tìm kiếm, 404, trang mật khẩu.
+- `catalog.json` chứa 24 sản phẩm, 75 biến thể, 6 bảng size. Một script sinh `products.csv` từ đó.
+- Script `setup-store.mjs` tạo metaobject, metafield, bộ sưu tập, menu và chính sách mẫu.
+- 34 ảnh giữ chỗ vẽ bằng thuật toán, mỗi chất liệu một kiểu.
+
+### Nên đọc mã theo thứ tự này
+
+1. `shopify/theme/templates/index.liquid`: một trang được ghép từ các khối ra sao.
+2. `shopify/theme/sections/main-product.liquid`: đọc metafield, chọn biến thể, chỗ gắn app.
+3. `shopify/theme/assets/product.js`: chuyện gì xảy ra khi khách đổi size.
+4. `shopify/data/catalog.json` rồi `shopify/scripts/build-csv.mjs`.
+5. `shopify/scripts/setup-store.mjs`: đọc từ cuối file lên, sáu bước nằm ở đó.
+
+### Vì sao
+
+**Metafield và metaobject khác nhau ở đâu?** Metafield là một ô thêm vào sản phẩm, ví dụ "Chất liệu". Metaobject là một loại bản ghi riêng, ví dụ thành phần "Glycerin" có tên, tên INCI, mô tả. Glycerin nằm trong bảy sản phẩm. Lưu thành metaobject thì sửa mô tả một chỗ, bảy trang cùng đổi. Metafield của sản phẩm chỉ giữ link tới nó.
+
+**Vì sao trình duyệt không tự tính giá khi đổi size?** Có thể in sẵn mọi biến thể vào trang rồi để JavaScript tra. Nhưng khi đó logic giá và tồn kho nằm ở hai nơi. Ở đây JavaScript chỉ gửi lựa chọn, Shopify trả về HTML của section, JavaScript thay vào. Đây cũng là cách tài liệu Shopify khuyên cho sản phẩm có nhiều biến thể. Cái giá là mỗi lần đổi phải chờ mạng, nên nút mua bị khóa trong lúc chờ để không thêm nhầm size cũ vào giỏ.
+
+**Vì sao script không cần token?** `shopify store auth` mở trình duyệt cho bạn đồng ý, rồi CLI tự giữ phiên. Script chỉ gọi CLI. Không có token trong `.env` thì không có token để lộ.
+
+**Vì sao script hỏi trước khi tạo?** Chạy giữa chừng mà mất mạng là chuyện thường. Script kiểm tra thứ gì đã có rồi mới tạo phần còn thiếu, nên cứ chạy lại là xong. Tính chất này gọi là *idempotent*.
+
+**Vì sao CSV được sinh ra chứ không viết tay?** Giai đoạn 3 cần dữ liệu giả cho WordPress. Nếu CSV và dữ liệu giả là hai file viết tay, sớm muộn cũng lệch giá. Sinh từ một nguồn thì không lệch được.
+
+### Kiểm tra theme khi chưa có cửa hàng
+
+Liquid của Shopify chỉ chạy trên máy chủ của họ. Trước khi có dev store, tôi kiểm tra bốn lớp, mỗi lớp bắt một loại lỗi khác nhau:
+
+| Cách | Bắt được | Không bắt được |
+|---|---|---|
+| `shopify theme check` | Sai cú pháp, thiếu file, thiếu bản dịch | Trang nhìn sai, bấm sai |
+| Đối chiếu 55 yêu cầu GraphQL với lược đồ API thật | Sai tên trường, trường lỗi thời | Thiếu quyền, giới hạn của gói |
+| Chạy script với cửa hàng giả có trạng thái | Sai thứ tự, tạo trùng | Khác biệt so với cửa hàng thật |
+| Máy chủ mô phỏng bằng thư viện Liquid của Shopify | Bố cục, bàn phím, đổi biến thể, giỏ hàng | Thanh toán, trình sửa theme, tốc độ thật |
+
+Không lớp nào thay được việc chạy trên cửa hàng thật.
+
+### Lỗi đã gặp
+
+| Hiện tượng | Nguyên nhân | Bài học |
+|---|---|---|
+| `theme check` báo lỗi thẻ `doc` | `{% doc %}` chỉ dùng trong block và snippet, không dùng trong section | Đọc thông báo lỗi trước khi tìm trên mạng |
+| Link Tìm kiếm chen vỡ đầu trang điện thoại | Hai luật CSS cùng nhắm một phần tử, luật cụ thể hơn thắng | Hiểu độ ưu tiên (specificity) trước khi thêm `!important` |
+| Ô tìm kiếm tràn ngang ở màn hình 320px | Cột của grid không tự hẹp hơn nội dung | Dùng `minmax(0, 1fr)` thay cho cột mặc định |
+| Hướng dẫn trên mạng dùng `ruleSet` cho bộ sưu tập | API đã đổi sang `sources` | API có phiên bản thì tài liệu cũng phải đúng phiên bản |
+
+### Câu hỏi phỏng vấn
+
+<details>
+<summary>1. Liquid chạy ở đâu và khi nào?</summary>
+
+Chạy trên máy chủ Shopify, trước khi HTML tới trình duyệt. Vì vậy Liquid không biết khách đang bấm gì. Muốn cập nhật sau khi bấm thì JavaScript phải xin máy chủ dựng lại HTML, ví dụ qua Section Rendering API.
+</details>
+
+<details>
+<summary>2. Section, block và snippet khác nhau thế nào?</summary>
+
+Section là một dải của trang, có phần cài đặt trong trình sửa theme và gắn được app block. Block là một khối nhỏ hơn, dùng lại được, cũng có cài đặt. Snippet là đoạn mã dùng chung, không có cài đặt, nhận dữ liệu qua tham số của `render`. Skeleton v2 bỏ section, ghép trang thẳng từ block trong template `.liquid`. Dự án này giữ một section cho trang sản phẩm vì app block cần nó.
+</details>
+
+<details>
+<summary>3. Online Store 2.0 mang lại điều gì?</summary>
+
+Template dạng JSON liệt kê các section, nên chủ cửa hàng tự thêm, xếp lại section ở mọi trang. App gắn vào bằng app block thay vì chèn mã vào file theme, gỡ app thì mã cũng mất theo.
+</details>
+
+<details>
+<summary>4. Khách bấm liên tiếp ba size, làm sao để không hiện nhầm kết quả?</summary>
+
+Mỗi lần bấm hủy yêu cầu trước bằng `AbortController`. Không hủy thì câu trả lời đến sau cùng sẽ thắng, dù nó thuộc lần bấm đầu tiên. Lỗi loại này gọi là race condition, và rất khó thấy khi mạng nhanh.
+</details>
+
+<details>
+<summary>5. Vì sao metafield phải bật quyền đọc cho Storefront?</summary>
+
+Mặc định metafield chỉ đọc được trong trang quản trị, vì nó có thể chứa ghi chú nội bộ như giá nhập. Bật `PUBLIC_READ` là quyết định có chủ ý cho từng trường. Quên bật thì WordPress ở giai đoạn 3 nhận về `null` mà không báo lỗi.
+</details>
+
+<details>
+<summary>6. Trang mua hàng của bạn có chạy khi JavaScript hỏng không?</summary>
+
+Có. Không có JavaScript thì `noscript` hiện danh sách biến thể, form vẫn gửi thẳng tới Shopify, giỏ hàng là form thường. JavaScript chỉ làm trải nghiệm mượt hơn. Cách làm này gọi là progressive enhancement, đáng làm nhất ở đúng chỗ kiếm ra tiền.
+</details>
+
+<details>
+<summary>7. Lưu tiền tệ VND trong Shopify có gì cần chú ý?</summary>
+
+Liquid trả giá theo đơn vị nhỏ nhất nhân 100, kể cả VND vốn không có số lẻ. Vì vậy luôn in giá qua filter `money`, đừng tự chia. Và phải đặt tiền tệ trước khi nhập sản phẩm, vì CSV chỉ ghi con số, không ghi đơn vị.
+</details>
+
+### Tự luyện
+
+1. Trong `catalog.json`, đổi giá Khăn lụa vuông, chạy `npm run shopify:csv`, rồi xem `git diff`. Bao nhiêu dòng đổi, vì sao?
+2. Gõ sai một handle trong `ingredients` của một sản phẩm rồi chạy lại lệnh trên. Thông báo lỗi đến từ hàm nào?
+3. Chạy `npm run shopify:setup -- --dry-run` và tìm yêu cầu tạo bộ sưu tập Làm đẹp. Vì sao nó phải chạy sau tám bộ kia?

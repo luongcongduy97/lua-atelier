@@ -1,0 +1,38 @@
+{% doc %}
+  Bảng số đo, đọc từ metaobject lua_size_chart. Trường table là JSON: { columns, rows }.
+
+  @param {metaobject} chart - Bảng size.
+{% enddoc %}
+
+{%- assign table = chart.table.value -%}
+
+<details class="size-chart">
+  <summary>{{ 'product.size_chart' | t }}</summary>
+  <div class="size-chart__scroll" tabindex="0" role="region" aria-label="{{ 'product.size_chart' | t }}">
+    <table>
+      <thead>
+        <tr>
+          {% for column in table.columns %}
+            <th scope="col">{{ column | escape }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in table.rows %}
+          <tr>
+            {% for value in row %}
+              {% if forloop.first %}
+                <th scope="row">{{ value | escape }}</th>
+              {% else %}
+                <td>{{ value | escape }}</td>
+              {% endif %}
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if chart.how_to_measure.value != blank %}
+    <p>{{ chart.how_to_measure.value | escape | newline_to_br }}</p>
+  {% endif %}
+</details>

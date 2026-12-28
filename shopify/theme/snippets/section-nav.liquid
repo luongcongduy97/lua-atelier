@@ -1,0 +1,25 @@
+{% doc %}
+  Các bộ sưu tập con của mục đang xem, lấy từ menu chính nhiều cấp.
+
+  @example
+  {% render 'section-nav' %}
+{% enddoc %}
+
+{% for link in linklists['main-menu'].links %}
+  {% if link.links.size > 0 %}
+    {% if link.current or link.child_current %}
+      <nav class="section-nav" aria-label="{{ link.title | escape }}">
+        <ul>
+          <li>
+            <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          </li>
+          {% for child in link.links %}
+            <li>
+              <a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  {% endif %}
+{% endfor %}

@@ -44,3 +44,7 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - Khai báo `@font-face`: file `latin-ext` đứng trước `vietnamese`, nếu không trang tiếng Việt sẽ tải thêm 174KB.
 - Khối chỉ đọc dữ liệu thì viết bằng PHP với `autoRegister`, không cần build.
 - Lệnh thường dùng: `npm start`, `npm run seed`, `npm test`, `npm run wp -- <lệnh>`.
+- `shopify store auth` và `shopify store execute` chạy Admin GraphQL bằng phiên đăng nhập, không cần token. Dùng qua `npm run shopify:login` và `npm run shopify:setup`.
+- Admin API 2026-10: bộ sưu tập dùng `sources`, không dùng `ruleSet`. Lược đồ để kiểm tra truy vấn: `https://shopify.dev/admin-graphql-direct-proxy/2026-10`, không cần đăng nhập.
+- Sửa sản phẩm trong `shopify/data/catalog.json` rồi chạy `npm run shopify:csv`. Không sửa tay `products.csv`.
+- `{% doc %}` không dùng được trong section, chỉ trong block và snippet. Sửa theme xong chạy `npm run shopify:check`.

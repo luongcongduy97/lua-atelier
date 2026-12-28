@@ -1,0 +1,120 @@
+{
+  "404": {
+    "title": "Trang này không còn ở đây",
+    "body": "Có thể đường dẫn gõ thiếu, hoặc sản phẩm đã đổi tên.",
+    "back": "Xem tất cả sản phẩm"
+  },
+  "blog": {
+    "article_comments": "Bình luận",
+    "article_metadata_html": "{{ date }}, {{ author }}",
+    "comment_form_body": "Nội dung",
+    "comment_form_email": "Email",
+    "comment_form_name": "Tên",
+    "comment_form_submit": "Gửi",
+    "comment_form_title": "Viết bình luận"
+  },
+  "cart": {
+    "title": "Giỏ hàng",
+    "empty": "Giỏ hàng đang trống.",
+    "continue": "Xem tất cả sản phẩm",
+    "quantity_for": "Số lượng của {{ title }}",
+    "remove": "Bỏ",
+    "remove_title": "Bỏ {{ title }} khỏi giỏ",
+    "update": "Cập nhật giỏ",
+    "subtotal": "Tạm tính",
+    "taxes_note": "Phí giao hàng tính ở bước thanh toán.",
+    "note": "Ghi chú cho đơn hàng",
+    "checkout": "Thanh toán"
+  },
+  "collections": {
+    "title": "Bộ sưu tập",
+    "empty": "Mục này chưa có sản phẩm.",
+    "sort_by": "Sắp xếp",
+    "sort_submit": "Áp dụng",
+    "count": {
+      "other": "{{ count }} sản phẩm"
+    }
+  },
+  "footer": {
+    "tagline": "Đọc trước, mua sau.",
+    "shop": "Cửa hàng",
+    "more": "Tạp chí",
+    "policies": "Chính sách",
+    "disclaimer": "Lụa Atelier là thương hiệu hư cấu, dựng cho một dự án học tập. Mọi sản phẩm và giá là dữ liệu mẫu."
+  },
+  "general": {
+    "skip_to_content": "Chuyển đến nội dung",
+    "new_window": "sang tạp chí"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Thêm vào Apple Wallet",
+    "card": "Thẻ quà tặng",
+    "expired": "Thẻ quà tặng này đã hết hạn",
+    "expires_on": "Hết hạn ngày {{ expires_on }}",
+    "use_at_checkout": "Nhập mã này ở bước thanh toán"
+  },
+  "header": {
+    "menu": "Menu",
+    "close": "Đóng",
+    "main_menu": "Menu chính",
+    "search": "Tìm kiếm",
+    "cart": "Giỏ ({{ count }})"
+  },
+  "home": {
+    "title": "Đồ dùng được mười mùa",
+    "intro": "Hai mươi tư món, chọn theo chất liệu và cách dùng. Mỗi món đều có bài viết hoặc mục từ điển đi kèm, để bạn đọc trước khi quyết định.",
+    "cta": "Xem tất cả sản phẩm",
+    "magazine_title": "Chưa chắc nên mua gì?",
+    "magazine_intro": "Tạp chí có cách chọn, cách dùng và cả lý do để không mua.",
+    "magazine_link_1": "Mặc lụa giữa mùa nồm",
+    "magazine_link_2": "Dưỡng ẩm cho da khô, từ lớp ngoài cùng",
+    "magazine_link_3": "Thử giày bệt trong năm phút"
+  },
+  "pagination": {
+    "label": "Phân trang",
+    "page": "Trang {{ number }}",
+    "previous": "Trang trước",
+    "next": "Trang sau"
+  },
+  "password": {
+    "title": "Cửa hàng thử nghiệm",
+    "intro": "Lụa Atelier là dự án học tập. Nhập mật khẩu để vào xem.",
+    "password": "Mật khẩu",
+    "enter": "Vào cửa hàng",
+    "error": "Mật khẩu chưa đúng. Bạn thử lại nhé."
+  },
+  "product": {
+    "add_to_cart": "Thêm vào giỏ",
+    "sold_out": "Hết hàng",
+    "sold_out_option": "(hết hàng)",
+    "unavailable": "Không có lựa chọn này",
+    "from_html": "Từ {{ price }}",
+    "variant": "Lựa chọn",
+    "choose_failed": "Chưa tải được lựa chọn này. Kiểm tra mạng rồi thử lại.",
+    "size_chart": "Bảng size",
+    "how_to_measure": "Cách đo",
+    "skin_types": "Hợp với da",
+    "routine_step": "Bước trong chu trình",
+    "ingredients": "Thành phần chính",
+    "ingredients_note": "Bấm vào tên để đọc trong từ điển.",
+    "material": "Chất liệu",
+    "care": "Bảo quản",
+    "related": "Cùng mục",
+    "steps": {
+      "lam-sach": "Làm sạch",
+      "dac-tri": "Đặc trị",
+      "duong-am": "Dưỡng ẩm",
+      "chong-nang": "Chống nắng"
+    }
+  },
+  "search": {
+    "title": "Tìm kiếm",
+    "label": "Từ khóa",
+    "submit": "Tìm",
+    "hint": "Gõ một từ rồi bấm Tìm. Ví dụ: lụa, rau má, giày bệt.",
+    "no_results": "Không tìm thấy gì. Thử một từ ngắn hơn, hoặc kiểm tra lại dấu.",
+    "count": {
+      "other": "{{ count }} kết quả"
+    }
+  }
+}

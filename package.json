@@ -14,7 +14,14 @@
     "seed:force": "wp-env run cli -- wp lua seed --force",
     "wp": "wp-env run cli -- wp",
     "test": "wp-env run cli --env-cwd=wp-content/plugins/lua-atelier -- phpunit",
-    "activate": "wp-env run cli -- wp plugin activate lua-atelier && wp-env run cli -- wp theme activate lua-atelier"
+    "activate": "wp-env run cli -- wp plugin activate lua-atelier && wp-env run cli -- wp theme activate lua-atelier",
+    "shopify": "node shopify/scripts/cli.mjs",
+    "shopify:login": "npm run shopify -- store auth --scopes write_products,write_metaobject_definitions,write_metaobjects,write_publications,write_online_store_navigation,write_legal_policies",
+    "shopify:setup": "node shopify/scripts/setup-store.mjs",
+    "shopify:csv": "node shopify/scripts/build-csv.mjs",
+    "shopify:dev": "npm run shopify -- theme dev --path shopify/theme",
+    "shopify:push": "npm run shopify -- theme push --path shopify/theme",
+    "shopify:check": "npx --yes @shopify/cli@5.2.9 theme check --path shopify/theme"
   },
   "devDependencies": {
     "@wordpress/env": "12.4.1"

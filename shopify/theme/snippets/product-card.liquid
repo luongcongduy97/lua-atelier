@@ -1,0 +1,42 @@
+{% doc %}
+  Thẻ sản phẩm theo style tile: ảnh 4:5, tên, giá. Cả thẻ bấm được nhưng chỉ có một link,
+  nên phím Tab và trình đọc màn hình không gặp cùng một link hai lần.
+
+  @param {product} product - Sản phẩm.
+  @param {string} [heading] - Thẻ tiêu đề, 'h2' hoặc 'h3'. Mặc định 'h3'.
+  @param {boolean} [eager] - true với ảnh nằm trong khung nhìn đầu tiên.
+  @param {boolean} [priority] - true với một ảnh quan trọng nhất của trang, để trình duyệt tải trước.
+
+  @example
+  {% render 'product-card', product: product, heading: 'h2' %}
+{% enddoc %}
+
+{%- liquid
+  assign heading = heading | default: 'h3'
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign fetchpriority = 'auto'
+  if priority
+    assign fetchpriority = 'high'
+  endif
+-%}
+
+<article class="card">
+  <div class="media">
+    {% if product.featured_image %}
+      {{
+        product.featured_image
+        | image_url: width: 900
+        | image_tag:
+          widths: '240, 360, 480, 720, 900',
+          sizes: '(min-width: 900px) 24vw, (min-width: 600px) 32vw, 46vw',
+          loading: loading,
+          fetchpriority: fetchpriority
+      }}
+    {% endif %}
+  </div>
+  <{{ heading }} class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ heading }}>
+  <p>{% render 'price', product: product %}</p>
+</article>

@@ -1,0 +1,20 @@
+{% block 'container' %}
+  <div class="page-head">
+    <h1>{{ 'collections.title' | t }}</h1>
+  </div>
+
+  <div class="grid">
+    {% for collection in collections %}
+      <article class="card">
+        <div class="media">
+          {%- assign image = collection.featured_image -%}
+          {% if image %}
+            {{ image | image_url: width: 900 | image_tag: widths: '240, 360, 480, 720, 900', sizes: '(min-width: 900px) 24vw, 46vw', alt: '', loading: 'lazy' }}
+          {% endif %}
+        </div>
+        <h2 class="card__title"><a href="{{ collection.url }}">{{ collection.title | escape }}</a></h2>
+        <p>{{ 'collections.count' | t: count: collection.products_count }}</p>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}
