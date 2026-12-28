@@ -72,6 +72,7 @@ const METAFIELD_DEFINITIONS = [
 	},
 ];
 
+/** Không có chính sách bảo mật: Shopify tự soạn và tự cập nhật nó ở mọi cửa hàng mới. */
 const POLICIES = {
 	REFUND_POLICY: [
 		'Nội dung mẫu, viết cho dự án học tập. Không áp dụng cho giao dịch thật.',
@@ -84,13 +85,10 @@ const POLICIES = {
 		'Nội thành Hà Nội và TP. Hồ Chí Minh: 1 đến 2 ngày. Tỉnh thành khác: 3 đến 5 ngày.',
 		'Phí giao hiện ở bước thanh toán, trước khi bạn trả tiền.',
 	],
-	PRIVACY_POLICY: [
-		'Nội dung mẫu, viết cho dự án học tập.',
-		'Đây là cửa hàng thử nghiệm. Đừng nhập thông tin cá nhân hay thông tin thẻ thật.',
-	],
 	TERMS_OF_SERVICE: [
 		'Nội dung mẫu, viết cho dự án học tập.',
 		'Lụa Atelier là thương hiệu hư cấu. Mọi sản phẩm, giá và mô tả là dữ liệu mẫu, không có hàng thật để bán.',
+		'Đây là cửa hàng thử nghiệm. Đừng nhập thông tin cá nhân hay thông tin thẻ thật.',
 	],
 };
 
@@ -102,8 +100,11 @@ function stop( message ) {
 	process.exit( 1 );
 }
 
-/** Gửi một yêu cầu GraphQL qua Shopify CLI. Dừng ngay nếu có lỗi. */
-function graphql( label, query, variables = {} ) {
+/**
+ * Gửi một yêu cầu GraphQL qua Shopify CLI. Dừng ngay nếu có lỗi, trừ khi `optional`:
+ * khi đó chỉ báo là đã bỏ qua, vì các bước khác không phụ thuộc vào nó.
+ */
+function graphql( label, query, variables = {}, { optional = false } = {} ) {
 	if ( DRY_RUN ) {
 		console.log( JSON.stringify( { label, query, variables } ) );
 		return null;
@@ -126,7 +127,10 @@ function graphql( label, query, variables = {} ) {
 	const { data } = JSON.parse( result.stdout );
 	const problems = Object.values( data ).flatMap( ( value ) => value?.userErrors ?? [] );
 	if ( problems.length ) {
-		stop( `Shopify từ chối ở bước "${ label }":\n${ problems.map( ( { field, message } ) => `- ${ field?.join( '.' ) ?? '' } ${ message }` ).join( '\n' ) }` );
+		const details = problems.map( ( { field, message } ) => `- ${ field?.join( '.' ) ?? '' } ${ message }` ).join( '\n' );
+		if ( ! optional ) stop( `Shopify từ chối ở bước "${ label }":\n${ details }` );
+		say( `  Bỏ qua ${ label }:\n  ${ details }` );
+		return null;
 	}
 
 	return data;
@@ -348,11 +352,13 @@ function saveMenus( catalog, ids ) {
 
 function savePolicies() {
 	for ( const [ type, paragraphs ] of Object.entries( POLICIES ) ) {
-		graphql(
+		const saved = graphql(
 			`Chính sách ${ type }`,
 			`mutation ($shopPolicy: ShopPolicyInput!) { shopPolicyUpdate(shopPolicy: $shopPolicy) { shopPolicy { id } userErrors { field message } } }`,
-			{ shopPolicy: { type, body: paragraphs.map( ( paragraph ) => `<p>${ paragraph }</p>` ).join( '' ) } }
+			{ shopPolicy: { type, body: paragraphs.map( ( paragraph ) => `<p>${ paragraph }</p>` ).join( '' ) } },
+			{ optional: true }
 		);
+		if ( saved ) say( `  Lưu ${ type }` );
 	}
 }
 
