@@ -1082,9 +1082,12 @@ nav.lua-overlay-more {
 
 .lua-cart-shop {
 	font-size: 16px;
-	justify-self: center;
-	padding-block: 8px;
 	text-align: center;
+}
+
+.lua-cart-shop a {
+	display: inline-block;
+	padding-block: 8px;
 }
 
 /* Ngăn kéo. Trình duyệt tự lo phần mở, đóng và giữ phím Tab. */

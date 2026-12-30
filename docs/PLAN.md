@@ -1,6 +1,6 @@
 # Kế hoạch dự án Lụa Atelier
 
-Trạng thái: **đã duyệt ngày 26/12/2026. Giai đoạn 1 và 2 đã duyệt. Giai đoạn 3 đã viết xong, chờ thử với token thật**. Tài liệu Shopify và WordPress được tra ngày 26/12/2026.
+Trạng thái: **đã duyệt ngày 26/12/2026. Giai đoạn 1 và 2 đã duyệt. Giai đoạn 3 đã chạy với dev store, chờ duyệt**. Tài liệu Shopify và WordPress được tra ngày 26/12/2026.
 
 Tài liệu đi kèm:
 
@@ -97,7 +97,7 @@ Mọi cặp chữ và nền đều vượt mức AA (4,5 : 1). Viền ô nhập 
 ## 5. Rủi ro đã biết
 
 1. **Dev store luôn có mật khẩu và không tắt được.** Nhà tuyển dụng bấm link sẽ gặp trang mật khẩu, kể cả khi vào giỏ hàng bằng link. Cách xử lý: README có video quay trọn luồng mua, và chế độ dữ liệu giả để ai cũng chạy được phần WordPress. Link công khai không mật khẩu chỉ có khi trả phí gói Shopify.
-2. **Hai giỏ hàng.** Giỏ ở WordPress tạo qua Storefront API, giỏ ở theme Shopify do cookie của cửa hàng giữ, hai giỏ không tự gộp. Đề xuất: giỏ WordPress đi thẳng tới checkout; khi khách sang cửa hàng thì mang giỏ theo bằng cart permalink (`/cart/{variant}:{số lượng}?storefront=true`). Còn phải thử trên store thật xem link này cộng thêm hay thay giỏ cũ. Shopify đã xếp cart permalink vào loại cũ nhưng vẫn hỗ trợ; loại thay thế chưa cần cho dự án này.
+2. **Hai giỏ hàng.** Giỏ ở WordPress tạo qua Storefront API, giỏ ở theme Shopify do cookie của cửa hàng giữ, hai giỏ không tự gộp. Đề xuất: giỏ WordPress đi thẳng tới checkout; khi khách sang cửa hàng thì mang giỏ theo bằng cart permalink (`/cart/{variant}:{số lượng}?storefront=true`). Đã thử trên store thật: các món sang đủ. Link này **thay** giỏ cũ bên cửa hàng chứ không cộng thêm, nên dưới link có câu báo trước. Chiều ngược lại chưa xử lý: mua xong ở cửa hàng thì giỏ bên tạp chí vẫn còn. Shopify đã xếp cart permalink vào loại cũ nhưng vẫn hỗ trợ; loại thay thế chưa cần cho dự án này.
 3. **Ảnh sản phẩm trong CSV phải có URL công khai.** Dùng ảnh nằm trong repo GitHub công khai là đơn giản nhất. Repo riêng tư thì bạn phải tải ảnh lên Shopify bằng tay.
 4. **Giấy phép Skeleton không phải MIT chuẩn.** File `LICENSE.md` chỉ cho dùng để làm theme chạy với Shopify. Dự án này hợp lệ, nhưng phải giữ nguyên file đó trong `shopify/theme`.
 5. **API Shopify đổi mỗi quý.** Dự án khóa ở `2026-10`, dùng được tới 16/10/2027. Phiên bản nằm trong biến môi trường.

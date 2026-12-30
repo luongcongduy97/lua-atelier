@@ -104,7 +104,10 @@ function cart_contents(): string {
 				?>
 			</p>
 			<button type="button" class="wp-element-button" data-wp-on--click="actions.checkout" data-wp-bind--aria-disabled="state.isBusy"><?php esc_html_e( 'Thanh toán', 'lua-atelier' ); ?></button>
-			<a class="lua-cart-shop" data-wp-bind--href="state.shopUrl" data-wp-bind--hidden="!state.shopUrl" hidden><?php esc_html_e( 'Mang giỏ sang cửa hàng để xem tiếp', 'lua-atelier' ); ?></a>
+			<div class="lua-cart-shop" data-wp-bind--hidden="!state.shopUrl" hidden>
+				<a data-wp-bind--href="state.shopUrl"><?php esc_html_e( 'Mang giỏ sang cửa hàng để xem tiếp', 'lua-atelier' ); ?></a>
+				<p class="lua-cart-quiet"><?php esc_html_e( 'Giỏ này sẽ thay cho giỏ bạn đang có bên cửa hàng.', 'lua-atelier' ); ?></p>
+			</div>
 		</div>
 	</div>
 	<?php

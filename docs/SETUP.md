@@ -187,6 +187,8 @@ Mở [Mặc lụa giữa mùa nồm](http://localhost:8888/bai-viet/mac-lua-giua
   | `unauthenticated_read_checkouts` | Đọc giỏ hàng |
   | `unauthenticated_write_checkouts` | Thêm, bớt trong giỏ hàng |
 
+  Các quyền khác (khách hàng, nội dung, gói bán hàng…) dự án không dùng, nên tắt đi. Token lỡ bị lộ thì người khác cũng chỉ làm được chừng đó việc.
+
 - [ ] **Đưa 24 sản phẩm lên kênh Headless**: ở trang **Products**, chọn tất cả, bấm dấu ba chấm rồi thêm vào kênh bán. Quên bước này thì API trả về rỗng dù token đúng.
 - [ ] Ở thẻ **Credentials**, chép **Private access token** (không phải Public) vào dòng `SHOPIFY_STOREFRONT_PRIVATE_TOKEN=` trong `.env`. Dòng `SHOPIFY_STORE_DOMAIN=` đã điền từ giai đoạn 2.
 
@@ -223,7 +225,7 @@ Muốn quay về dữ liệu giả: đặt `LUA_SHOPIFY_MODE=mock` trong `.env` 
 
 - [ ] Bài viết hiện đúng giá của Shopify, tên sản phẩm bấm vào thì sang cửa hàng.
 - [ ] Thêm hai món, đổi số lượng, bấm **Thanh toán**: sang trang của Shopify với đúng món và đúng tổng tiền. Cửa hàng hỏi mật khẩu thì nhập mật khẩu xem cửa hàng.
-- [ ] Để sẵn một món trong giỏ của **cửa hàng**, rồi từ tạp chí bấm **Mang giỏ sang cửa hàng để xem tiếp**. Ghi lại: món cũ còn hay mất?
+- [ ] Bấm **Mang giỏ sang cửa hàng để xem tiếp**: giỏ bên cửa hàng có đúng các món đó. Giỏ cũ bên cửa hàng bị thay, đúng như câu báo dưới link.
 
 ## Trước giai đoạn 5: app và webhook
 

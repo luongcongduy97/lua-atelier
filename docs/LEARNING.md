@@ -277,7 +277,7 @@ Liquid trả giá theo đơn vị nhỏ nhất nhân 100, kể cả VND vốn kh
 
 ## Giai đoạn 3: Kết nối
 
-Trạng thái: đã chạy bằng dữ liệu giả, và với một cửa hàng mô phỏng dựng theo lược đồ Storefront API 2026-10. **Chưa thử với token thật.**
+Trạng thái: đã chạy với dev store thật ngày 30/12/2026. Kết nối được, thấy đủ 24 sản phẩm, trang thanh toán đúng món và đúng tổng tiền. Trước đó đã thử bằng dữ liệu giả và một cửa hàng mô phỏng dựng theo lược đồ Storefront API 2026-10.
 
 ### Đã làm gì
 
@@ -321,6 +321,7 @@ Tất cả nằm trong `wordpress/plugin`:
 | Chữ hiện chậm hơn trước | CSS vượt 40KB nên WordPress tách thành file riêng | Tối ưu có ngưỡng. Thêm tính năng xong phải đo lại |
 | Khối ba sản phẩm không nới rộng được | Khung bài viết bị giới hạn 660px, con không rộng hơn cha | Xem từ phần tử cha xuống, đừng chỉ sửa phần tử thấy lỗi |
 | Gõ 90 vào ô số lượng, ô vẫn ghi 90 dù giỏ chỉ có 8 | Số cũ và số mới đều là 8 nên giao diện không vẽ lại | Thư viện chỉ vẽ lại khi dữ liệu đổi, không biết khách đã gõ gì |
+| Mang giỏ sang cửa hàng thì giỏ cũ bên đó biến mất | Cart permalink tạo giỏ mới, không gộp | Không đổi được cách nền tảng chạy thì báo trước cho khách, đừng để họ tự phát hiện |
 | ESLint báo hook gọi trong nhánh điều kiện | `useBlockProps()` nằm sau một lệnh `return` | React nhớ hook theo thứ tự gọi, nên hook luôn đặt ở đầu hàm |
 
 ### Câu hỏi phỏng vấn
