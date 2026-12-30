@@ -302,9 +302,11 @@ npm run shop:sync
 
 ### 4. Thử
 
-- [ ] Đổi giá **Áo lụa cổ đổ** trên Shopify rồi bấm lưu. Cửa sổ đang chạy `npm run sync` phải in một dòng `products/update  đã làm mới`. Tải lại [bài Mặc lụa giữa mùa nồm](http://localhost:8888/bai-viet/mac-lua-giua-mua-nom/): giá phải đổi theo. Xong nhớ đổi giá lại.
-- [ ] Mở **Áo lụa cổ đổ** trên cửa hàng: cuối phần thông tin có mục **Đọc trước khi mua** với ba bài.
-- [ ] Sửa tên một bài có sản phẩm trong WordPress rồi lưu. Tải lại trang sản phẩm: tên bài phải đổi theo.
+Dùng **Túi cói đan tay** vì món này chỉ có một giá. Món có nhiều size thì phải đổi giá mọi biến thể mới thấy giá trên tạp chí đổi.
+
+- [ ] Ở [trang Sản phẩm](https://admin.shopify.com/products) của cửa hàng, mở **Túi cói đan tay**, đổi giá thành 1.500.000 rồi bấm **Lưu**. Cửa sổ đang chạy `npm run sync` phải in một dòng `products/update  đã làm mới`. Tải lại [bài Túi cói đi hết mùa hè](http://localhost:8888/bai-viet/tui-coi-di-het-mua-he/): giá phải là 1.500.000 ₫. Xong nhớ đổi giá lại.
+- [ ] Mở **Túi cói đan tay** trên cửa hàng: cuối phần thông tin có mục **Đọc trước khi mua** với một bài viết và một bộ ảnh.
+- [ ] Sửa tên bài đó trong WordPress rồi lưu. Tải lại trang sản phẩm: tên bài phải đổi theo.
 
 ### Khi gặp lỗi
 
