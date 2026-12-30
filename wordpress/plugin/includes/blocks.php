@@ -44,9 +44,20 @@ function register_blocks(): void {
 		),
 		'look-items'          => array(
 			'title'        => __( 'Món đồ trong ảnh', 'lua-atelier' ),
-			'description'  => __( 'Tên các món đã gắn điểm bấm. Ẩn khi để trống.', 'lua-atelier' ),
+			'description'  => __( 'Các món đã gắn điểm bấm, kèm chọn size và mua trọn bộ. Ẩn khi để trống.', 'lua-atelier' ),
 			'icon'         => 'tag',
 			'uses_context' => array( 'postId' ),
+		),
+		'look-hotspots'       => array(
+			'title'        => __( 'Điểm bấm trên ảnh', 'lua-atelier' ),
+			'description'  => __( 'Đặt ngay sau ảnh đại diện, trong cùng một nhóm.', 'lua-atelier' ),
+			'icon'         => 'location',
+			'uses_context' => array( 'postId' ),
+		),
+		'skin-quiz'           => array(
+			'title'       => __( 'Trắc nghiệm da', 'lua-atelier' ),
+			'description' => __( 'Câu hỏi và kết quả, dùng cho trang /trac-nghiem-da/.', 'lua-atelier' ),
+			'icon'        => 'forms',
 		),
 		'section-nav'         => array(
 			'title'       => __( 'Chuyên mục con', 'lua-atelier' ),

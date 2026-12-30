@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lụa Atelier
  * Description:       Nội dung của tạp chí Lụa Atelier và phần nối với Shopify: sản phẩm trong bài viết, giỏ hàng, chuyển sang thanh toán.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            Lụa Atelier
@@ -18,7 +18,7 @@ namespace LuaAtelier;
 // Chặn mở thẳng file này trên trình duyệt, ngoài WordPress.
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 
 require_once __DIR__ . '/includes/vietnamese.php';
 require_once __DIR__ . '/includes/post-types.php';
@@ -28,6 +28,8 @@ require_once __DIR__ . '/includes/meta.php';
 require_once __DIR__ . '/includes/dictionary.php';
 require_once __DIR__ . '/includes/image-credits.php';
 require_once __DIR__ . '/includes/description.php';
+require_once __DIR__ . '/includes/look.php';
+require_once __DIR__ . '/includes/quiz.php';
 require_once __DIR__ . '/includes/blocks.php';
 
 require_once __DIR__ . '/includes/shopify/interfaces.php';
@@ -37,6 +39,7 @@ require_once __DIR__ . '/includes/shopify/class-storefront-source.php';
 require_once __DIR__ . '/includes/shopify/class-mock-source.php';
 require_once __DIR__ . '/includes/shopify/products.php';
 require_once __DIR__ . '/includes/shopify/product-card.php';
+require_once __DIR__ . '/includes/shopify/bundle.php';
 require_once __DIR__ . '/includes/shopify/cart.php';
 require_once __DIR__ . '/includes/shopify/cart-view.php';
 require_once __DIR__ . '/includes/shopify/editor.php';

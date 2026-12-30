@@ -1,0 +1,43 @@
+{% doc %}
+  Hộp thoại "Tìm size của tôi". Ô nhập do assets/size-finder.js tạo từ bảng size, nên bảng có cột
+  nào dạng khoảng số ("80–84") thì hỏi số đo đó.
+
+  Đặt ngoài form mua hàng, vì HTML không cho form nằm trong form.
+
+  @param {metaobject} chart - Bảng size.
+{% enddoc %}
+
+<dialog class="size-finder" id="size-finder" aria-labelledby="size-finder-title" data-size-finder>
+  <div class="size-finder__head">
+    <h2 id="size-finder-title">{{ 'size_finder.title' | t }}</h2>
+    <button type="button" command="close" commandfor="size-finder">{{ 'size_finder.close' | t }}</button>
+  </div>
+  <p>{{ 'size_finder.intro' | t }}</p>
+
+  <form method="dialog" novalidate data-size-finder-form>
+    <div class="size-finder__fields" data-size-finder-fields></div>
+    {% if chart.how_to_measure.value != blank %}
+      <p class="quiet">{{ chart.how_to_measure.value | escape | newline_to_br }}</p>
+    {% endif %}
+    <button class="button" type="submit">{{ 'size_finder.submit' | t }}</button>
+  </form>
+
+  <div class="size-finder__result" role="status" data-size-finder-result></div>
+  <button class="button button--plain" type="button" data-size-finder-choose hidden></button>
+
+  <script type="application/json" data-size-finder-table>{{ chart.table.value | json }}</script>
+  <script type="application/json" data-size-finder-text>
+    {
+      "choose": {{ 'size_finder.choose_html' | t: size: '%size%' | json }},
+      "result": {{ 'size_finder.result_html' | t: size: '%size%' | json }},
+      "mixed": {{ 'size_finder.mixed_html' | t: size: '%size%', details: '%details%' | json }},
+      "detail": {{ 'size_finder.detail_html' | t: size: '%size%', label: '%label%' | json }},
+      "small": {{ 'size_finder.small_html' | t: size: '%size%' | json }},
+      "large": {{ 'size_finder.large_html' | t: size: '%size%', label: '%label%' | json }},
+      "empty": {{ 'size_finder.empty' | t | json }},
+      "soldOut": {{ 'size_finder.sold_out' | t | json }}
+    }
+  </script>
+</dialog>
+
+<script src="{{ 'size-finder.js' | asset_url }}" type="module"></script>

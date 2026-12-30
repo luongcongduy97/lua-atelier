@@ -59,6 +59,7 @@ class Mock_Source implements Product_Source, Cart_Source {
 	 *
 	 * @param string|null $cart_id Mã giỏ, hoặc null.
 	 * @param array       $lines   Các dòng cần thêm.
+	 * @throws Cart_Exception Khi không thêm được món nào.
 	 */
 	public function add_lines( ?string $cart_id, array $lines ): array {
 		$cart_id  ??= 'mock-' . bin2hex( random_bytes( 16 ) );
@@ -66,9 +67,22 @@ class Mock_Source implements Product_Source, Cart_Source {
 		$quantities = is_array( $quantities ) ? $quantities : array();
 		$notices    = array();
 
+		$errors = array();
 		foreach ( $lines as $line ) {
-			$id                = $line['variant_id'];
-			$quantities[ $id ] = self::clamp( $id, ( $quantities[ $id ] ?? 0 ) + $line['quantity'], $notices );
+			$id = $line['variant_id'];
+			try {
+				$quantities[ $id ] = self::clamp( $id, ( $quantities[ $id ] ?? 0 ) + $line['quantity'], $notices );
+			} catch ( Cart_Exception $error ) {
+				$errors[] = $error;
+			}
+		}
+
+		// Mua trọn bộ mà một món hết hàng: các món còn lại vẫn vào giỏ, món hết thì báo tên.
+		if ( count( $errors ) === count( $lines ) ) {
+			throw $errors[0];
+		}
+		foreach ( $errors as $error ) {
+			$notices[] = html_entity_decode( $error->getMessage(), ENT_QUOTES );
 		}
 
 		return $this->save( $cart_id, $quantities, $notices );
@@ -239,7 +253,9 @@ class Mock_Source implements Product_Source, Cart_Source {
 			'title'        => $item['title'],
 			'url'          => '',
 			'available'    => array_sum( array_column( $item['variants'], 'stock' ) ) > 0,
+			'options'      => $item['options'],
 			'price'        => format_money( min( $prices ) ),
+			'amount'       => (float) min( $prices ),
 			'price_varies' => min( $prices ) !== max( $prices ),
 			'image'        => self::to_image( $item['image'] ),
 			'variants'     => array_map(

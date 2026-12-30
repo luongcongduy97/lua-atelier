@@ -63,6 +63,13 @@ final class CartTest extends TestCase {
 		$this->source->add_lines( null, array( $this->line( 'mock:AO-LUA-CO-DO-XL-NAU-GO' ) ) );
 	}
 
+	public function test_mua_tron_bo_co_mon_het_hang_thi_cac_mon_khac_van_vao_gio(): void {
+		$cart = $this->source->add_lines( null, array( $this->line( self::SHIRT ), $this->line( 'mock:SANDAL-QUAI-MANH-40' ), $this->line( self::SERUM ) ) );
+
+		$this->assertSame( 2, $cart['count'] );
+		$this->assertSame( array( 'Sandal quai mảnh đã hết hàng.' ), $cart['notices'] );
+	}
+
 	public function test_so_luong_khong_thi_bo_dong(): void {
 		$cart = $this->source->add_lines( null, array( $this->line( self::SHIRT ) ) );
 		$cart = $this->source->update_line( $cart['id'], self::SHIRT, 0 );

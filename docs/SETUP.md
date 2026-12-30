@@ -54,6 +54,7 @@ Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost
 | `npm run seed` | Nạp nội dung mẫu, giữ nguyên thứ đã có |
 | `npm run seed:force` | Đưa các mục mẫu về nội dung gốc, **mất sửa đổi của bạn trên các mục đó** |
 | `npm test` | Chạy test PHP |
+| `npm run test:js` | Chạy test phần gợi ý size |
 | `npm run lint` | Kiểm tra JavaScript |
 | `npm run build:watch` | Tự build lại khi sửa `wordpress/plugin/src` |
 | `npm run shop:check` | Kiểm tra kết nối với Shopify |
@@ -226,6 +227,34 @@ Muốn quay về dữ liệu giả: đặt `LUA_SHOPIFY_MODE=mock` trong `.env` 
 - [ ] Bài viết hiện đúng giá của Shopify, tên sản phẩm bấm vào thì sang cửa hàng.
 - [ ] Thêm hai món, đổi số lượng, bấm **Thanh toán**: sang trang của Shopify với đúng món và đúng tổng tiền. Cửa hàng hỏi mật khẩu thì nhập mật khẩu xem cửa hàng.
 - [ ] Bấm **Mang giỏ sang cửa hàng để xem tiếp**: giỏ bên cửa hàng có đúng các món đó. Giỏ cũ bên cửa hàng bị thay, đúng như câu báo dưới link.
+
+## Giai đoạn 4: điểm nhấn
+
+Không cần tài khoản hay token mới. Cập nhật mã:
+
+```bash
+git pull
+```
+
+Tạo trang trắc nghiệm da. Lệnh này chỉ thêm thứ còn thiếu, không đụng tới bài bạn đã sửa:
+
+```bash
+npm run seed
+```
+
+Gợi ý size nằm trong theme Shopify, nên phải đẩy theme lên cửa hàng:
+
+```bash
+npm run shopify:push -- --theme "Lua Atelier" --allow-live
+```
+
+Thử trên cửa hàng thật:
+
+- [ ] [Bộ ảnh Gác trà](http://localhost:8888/lookbook/gac-tra/): bấm từng điểm trên ảnh, chọn size cho cả ba món, bấm **Mua trọn bộ**. Giỏ phải có ba dòng.
+- [ ] [Trắc nghiệm da](http://localhost:8888/trac-nghiem-da/): trả lời năm câu, ra một chu trình bốn bước.
+- [ ] Trang **Váy lụa hai dây** trên cửa hàng: bấm **Tìm size của tôi**, điền ngực 82, eo 68, mông 97. Kết quả phải là size L.
+
+Tự gắn điểm bấm cho ảnh của bạn: sửa một bộ trong **Lookbook**, kéo xuống khung **Điểm bấm trên ảnh chính**. Handle là phần cuối địa chỉ sản phẩm trên Shopify.
 
 ## Trước giai đoạn 5: app và webhook
 

@@ -17,8 +17,9 @@ $lua_columns = array(
 		'/lookbook/'              => __( 'Lookbook', 'lua-atelier' ),
 	),
 	__( 'Tra cứu', 'lua-atelier' )      => array(
-		'/thanh-phan/' => __( 'Từ điển thành phần', 'lua-atelier' ),
-		'/?s='         => __( 'Tìm kiếm', 'lua-atelier' ),
+		'/thanh-phan/'     => __( 'Từ điển thành phần', 'lua-atelier' ),
+		'/trac-nghiem-da/' => __( 'Trắc nghiệm da', 'lua-atelier' ),
+		'/?s='             => __( 'Tìm kiếm', 'lua-atelier' ),
 	),
 	__( 'Về chúng tôi', 'lua-atelier' ) => array(
 		'/cau-chuyen/' => __( 'Câu chuyện của Lụa', 'lua-atelier' ),

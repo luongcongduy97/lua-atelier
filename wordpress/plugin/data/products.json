@@ -18,6 +18,7 @@
 			"nhay-cam"
 		],
 		"routine_step": "lam-sach",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:SUA-RUA-MAT-GAO-NEP",
@@ -44,6 +45,7 @@
 			"dau"
 		],
 		"routine_step": "lam-sach",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:GEL-RUA-MAT-TRA-XANH",
@@ -72,6 +74,7 @@
 			"nhay-cam"
 		],
 		"routine_step": "dac-tri",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:TINH-CHAT-RAU-MA-B5",
@@ -99,6 +102,7 @@
 			"hon-hop"
 		],
 		"routine_step": "dac-tri",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:TINH-CHAT-NIACINAMIDE-LA-SEN",
@@ -126,6 +130,7 @@
 			"kho"
 		],
 		"routine_step": "duong-am",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:KEM-DUONG-CERAMIDE-TO-TAM",
@@ -154,6 +159,7 @@
 			"nhay-cam"
 		],
 		"routine_step": "duong-am",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:GEL-DUONG-BI-DAO",
@@ -183,6 +189,9 @@
 			"nhay-cam"
 		],
 		"routine_step": "chong-nang",
+		"options": [
+			"Tông"
+		],
 		"variants": [
 			{
 				"id": "mock:KEM-CHONG-NANG-NANG-TONG-SANG",
@@ -213,6 +222,9 @@
 		],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Màu"
+		],
 		"variants": [
 			{
 				"id": "mock:SON-LI-CANH-SEN-CANH-SEN",
@@ -258,6 +270,9 @@
 		],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Dung tích"
+		],
 		"variants": [
 			{
 				"id": "mock:DAU-GOI-BO-KET-250-ML",
@@ -288,6 +303,7 @@
 		],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:DAU-DUONG-THE-HAT-SEN",
@@ -308,6 +324,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Dung tích"
+		],
 		"variants": [
 			{
 				"id": "mock:SOM-TAY-HO-50-ML",
@@ -335,6 +354,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Dung tích"
+		],
 		"variants": [
 			{
 				"id": "mock:GAC-TRA-50-ML",
@@ -362,6 +384,10 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Size",
+			"Màu"
+		],
 		"variants": [
 			{
 				"id": "mock:AO-LUA-CO-DO-S-KEM",
@@ -431,6 +457,10 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Size",
+			"Màu"
+		],
 		"variants": [
 			{
 				"id": "mock:QUAN-LUA-ONG-SUONG-S-KEM",
@@ -500,6 +530,10 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Size",
+			"Màu"
+		],
 		"variants": [
 			{
 				"id": "mock:VAY-LUA-HAI-DAY-S-TRA-XANH",
@@ -569,6 +603,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Size"
+		],
 		"variants": [
 			{
 				"id": "mock:AO-KHOAC-LINEN-DANG-DAI-S",
@@ -610,6 +647,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Màu"
+		],
 		"variants": [
 			{
 				"id": "mock:TUI-DA-NEP-GAP-NAU-GO",
@@ -637,6 +677,7 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:TUI-COI-DAN-TAY",
@@ -657,6 +698,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Size"
+		],
 		"variants": [
 			{
 				"id": "mock:SANDAL-QUAI-MANH-35",
@@ -712,6 +756,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Size"
+		],
 		"variants": [
 			{
 				"id": "mock:GIAY-BET-MUI-VUONG-35",
@@ -767,6 +814,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Size"
+		],
 		"variants": [
 			{
 				"id": "mock:GUOC-GO-QUAI-LUA-35",
@@ -822,6 +872,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Màu"
+		],
 		"variants": [
 			{
 				"id": "mock:KHAN-LUA-VUONG-CANH-SEN",
@@ -856,6 +909,7 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [],
 		"variants": [
 			{
 				"id": "mock:KHUYEN-TAI-NGOC-TRAI",
@@ -876,6 +930,9 @@
 		"ingredients": [],
 		"skin_types": [],
 		"routine_step": "",
+		"options": [
+			"Size"
+		],
 		"variants": [
 			{
 				"id": "mock:THAT-LUNG-DA-BAN-NHO-S",

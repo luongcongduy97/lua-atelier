@@ -66,6 +66,11 @@ a {
   text-underline-offset: 0.25em;
 }
 
+/* Class nào đặt display cũng không được làm hiện phần tử đang ẩn. */
+[hidden] {
+  display: none !important;
+}
+
 button,
 input,
 select,

@@ -20,12 +20,13 @@ const KEEP_FOR  = DAY_IN_SECONDS;
 const RETRY_AFTER = 30;
 
 /**
- * Tên transient. Có tên miền trong đó, nên đổi cửa hàng hoặc đổi chế độ không đọc nhầm dữ liệu cũ.
+ * Tên transient. Có tên miền và phiên bản plugin trong đó, nên đổi cửa hàng, đổi chế độ hay đổi dạng
+ * dữ liệu ở bản mới đều không đọc nhầm dữ liệu cũ.
  *
  * @param string $name Phần riêng, ví dụ "product:ao-lua-co-do".
  */
 function cache_key( string $name ): string {
-	return 'lua_shop_' . md5( implode( '|', array( mode(), shop_domain(), setting( 'SHOPIFY_API_VERSION' ), $name ) ) );
+	return 'lua_shop_' . md5( implode( '|', array( \LuaAtelier\VERSION, mode(), shop_domain(), setting( 'SHOPIFY_API_VERSION' ), $name ) ) );
 }
 
 /**

@@ -116,5 +116,20 @@
     "count": {
       "other": "{{ count }} kết quả"
     }
+  },
+  "size_finder": {
+    "open": "Tìm size của tôi",
+    "title": "Tìm size của bạn",
+    "intro": "Điền số đo bạn có, không cần đủ. Số đo chỉ dùng ngay trên máy này, không gửi đi đâu.",
+    "close": "Đóng",
+    "submit": "Xem size",
+    "choose_html": "Chọn size {{ size }}",
+    "result_html": "Size {{ size }} hợp với bạn.",
+    "mixed_html": "{{ details }}. Chọn size {{ size }} để chỗ rộng nhất vẫn thoải mái.",
+    "detail_html": "{{ label }} vừa size {{ size }}",
+    "small_html": "Số đo nhỏ hơn bảng size. Size {{ size }} là gần nhất, nhưng món này sẽ hơi rộng.",
+    "large_html": "{{ label }} lớn hơn size lớn nhất ({{ size }}), nên món này có thể sẽ chật.",
+    "empty": "Bạn điền ít nhất một số đo nhé.",
+    "sold_out": "Size này đang hết hàng."
   }
 }

@@ -480,6 +480,80 @@ main:has(> .is-surface:last-child) {
   font-size: 15px;
 }
 
+[data-size-finder-open] {
+  justify-self: start;
+}
+
+.size-finder {
+  background: var(--color-background);
+  border: 0;
+  color: inherit;
+  max-height: calc(100dvh - 32px);
+  max-width: none;
+  overflow-y: auto;
+  padding: 24px;
+  width: min(520px, calc(100vw - 32px));
+}
+
+.size-finder::backdrop {
+  background: rgb(42 29 23 / 0.5);
+}
+
+.size-finder:not([open]) {
+  display: none;
+}
+
+.size-finder > * + *,
+.size-finder form > * + * {
+  margin-top: 16px;
+}
+
+.size-finder__head {
+  align-items: baseline;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.size-finder__head h2 {
+  font-size: 30px;
+}
+
+.size-finder__head button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: 500 16px/1.4 var(--font-sans);
+  min-height: 44px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.size-finder__fields {
+  display: grid;
+  gap: 14px;
+}
+
+.size-finder__fields label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.size-finder__fields input {
+  width: 100%;
+}
+
+.size-finder .button {
+  width: 100%;
+}
+
+.size-finder__result:not(:empty) {
+  border-left: 2px solid var(--color-accent);
+  padding-left: 12px;
+}
+
 .facts {
   margin: 0;
 }
@@ -730,6 +804,10 @@ main .quiet + .grid {
 
   .facts > div {
     grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .size-finder__fields {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   }
 
   .cart {

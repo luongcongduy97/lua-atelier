@@ -6,7 +6,8 @@
  * hàng và REST chỉ biết các interface này, nên không có chỗ nào phải hỏi "đang chạy thật hay giả".
  *
  * Một sản phẩm luôn có dạng:
- *   handle, title, url (rỗng khi chưa có cửa hàng), available, price, price_varies,
+ *   handle, title, url (rỗng khi chưa có cửa hàng), available, options (tên các lựa chọn),
+ *   price (đã định dạng), amount (con số, của biến thể rẻ nhất), price_varies,
  *   image => ( src, src_large, width, height, alt ) hoặc null,
  *   variants => danh sách ( id, title, price, available ).
  *

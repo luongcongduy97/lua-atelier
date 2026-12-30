@@ -373,3 +373,89 @@ Khối chỉ đọc dữ liệu rồi in HTML thì viết bằng PHP là đủ. 
 1. Trong `.env` đặt `LUA_SHOPIFY_MODE=live` nhưng bỏ trống token, chạy lại `npm start`, rồi mở một bài. Trang hiện gì? Xem lý do trong nhật ký bằng `npx wp-env run cli tail wp-content/debug.log`. Xong nhớ đặt lại.
 2. Trong `CacheTest.php`, đổi `601` thành `599`. Test nào hỏng, và vì sao?
 3. Mở DevTools, tab Application, xóa cookie `lua_cart` nhưng giữ `lua_cart_count`. Đầu trang ghi gì, và mở ngăn kéo ra thì sao?
+
+## Giai đoạn 4: Điểm nhấn
+
+Trạng thái: đã chạy bằng dữ liệu giả, cửa hàng mô phỏng và máy chủ mô phỏng theme. **Chưa thử trên dev store thật.**
+
+### Đã làm gì
+
+- **Shop the look:** bấm điểm trên ảnh, một sợi chỉ kéo ra nối tới tên và giá.
+- **Mua trọn bộ:** chọn size từng món rồi thêm cả bộ vào giỏ trong một lần gọi.
+- **Trắc nghiệm da** ở `/trac-nghiem-da/`: năm câu, ra một trong bốn loại da và chu trình bốn bước.
+- **Tìm size của tôi** trên trang sản phẩm Shopify.
+- 21 test PHP và 9 test JavaScript mới.
+
+### Nên đọc mã theo thứ tự này
+
+1. `wordpress/plugin/includes/quiz.php`: đọc từ `score_quiz()`, rồi xem `tests/QuizTest.php` kiểm tra nó ra sao.
+2. `wordpress/plugin/includes/look.php`: tính chỗ đặt nhãn.
+3. `wordpress/plugin/includes/blocks/look-hotspots.php` và `assets/look.js`: 50 dòng JavaScript cho cả tính năng.
+4. `wordpress/plugin/includes/shopify/bundle.php`: một thành phần, hai chỗ dùng.
+5. `shopify/theme/assets/size-finder.js`: nửa trên là toán, nửa dưới là giao diện.
+
+### Vì sao
+
+**Vì sao trắc nghiệm không dùng JavaScript?** Nó chỉ là form có năm câu chọn một. HTML làm được trọn vẹn: bàn phím chạy sẵn, trình đọc màn hình hiểu sẵn, nút Quay lại hoạt động đúng. Server chấm điểm thì phần tính nằm ở PHP, test được. Thêm JavaScript ở đây chỉ thêm chỗ để hỏng.
+
+**Vì sao chấm xong lại chuyển trang?** Để địa chỉ cuối cùng là `?ket-qua=kho`, không phải một chuỗi dài chứa mọi câu trả lời. Gửi link cho bạn bè thì họ thấy kết quả, không thấy bạn đã trả lời gì. Và cả triệu lượt làm chỉ dẫn tới bốn trang, dễ cache.
+
+**Vì sao mua trọn bộ không chọn sẵn size?** Chọn sẵn size S thì số lần bấm ít hơn, nhưng số đơn đổi trả sẽ nhiều hơn. Trong bài viết mỗi lần chỉ mua một món, khách nhìn thấy ngay ô chọn. Mua ba món một lúc thì rất dễ bỏ sót.
+
+**Vì sao tính vị trí nhãn ở server?** Trình duyệt không phải đo đạc gì nên trang không giật. Vị trí là phần trăm nên đúng ở mọi màn hình. Và hàm PHP thuần thì test được trên cả 14 điểm bấm trong nội dung mẫu.
+
+**Vì sao lệch số đo thì lấy size lớn nhất?** Áo rộng một chút vẫn mặc được, chật thì không. Nhưng máy phải nói rõ lý do ("eo vừa size M, mông vừa size L"), để khách tự quyết nếu họ thích mặc ôm.
+
+### Lỗi đã gặp
+
+| Hiện tượng | Nguyên nhân | Bài học |
+|---|---|---|
+| Sợi chỉ bị đứt thành nhiều đoạn | `non-scaling-stroke` làm nét đứt tính theo pixel màn hình, không theo `pathLength` | Hai thuộc tính đúng riêng lẻ có thể sai khi đi cùng nhau |
+| Mọi nút trên theme Shopify biến mất | Chèn luật `[hidden]` vào giữa danh sách `button, input, select` | Sửa CSS xong phải chạy lại cả những trang không định sửa. Bài thử cũ bắt được ngay |
+| Bấm "Xem size" trên điện thoại mà không thấy gì | Kết quả nằm dưới mép hộp thoại, phải cuộn mới thấy | Test xanh hết vẫn chưa đủ, phải nhìn ảnh chụp ở cỡ máy thật |
+| Không báo hết hàng dù size đó đã hết ở màu đang chọn | Shopify chỉ đánh dấu size khi nó hết ở mọi màu | Đọc kỹ tài liệu của một trường trước khi dựa vào nó |
+| Bản cập nhật có thể đọc cache cũ thiếu trường mới | Cache sống lâu hơn mã sinh ra nó | Cho phiên bản vào khóa cache |
+
+### Câu hỏi phỏng vấn
+
+<details>
+<summary>1. Điểm bấm trên ảnh dùng bằng bàn phím thế nào?</summary>
+
+Mỗi điểm là một thẻ `button` thật, vùng bấm 44px, có tên món đồ trong `aria-label` và trạng thái trong `aria-expanded`. Tab tới, Enter để mở, Tab tiếp vào link trong nhãn, Esc để đóng và con trỏ quay về đúng điểm đó. Link trong nhãn đưa thẳng tới ô chọn size của món ấy trong danh sách.
+</details>
+
+<details>
+<summary>2. Bạn test phần tính toán ra sao?</summary>
+
+Tách phép tính khỏi giao diện thành hàm thuần: cùng đầu vào thì luôn cùng đầu ra. Trắc nghiệm có 324 tổ hợp trả lời, test chạy hết và kiểm tra tổ hợp nào cũng ra một trong bốn kết quả, và cả bốn đều có thể xảy ra. Gợi ý size thì test đúng mép (84 và 85), giữa hai size (84,5) và ngoài bảng.
+</details>
+
+<details>
+<summary>3. Mua trọn bộ mà một món vừa hết hàng thì sao?</summary>
+
+Các món còn lại vẫn vào giỏ và khách được báo tên món hết. Hủy cả đơn vì một món thì khách phải làm lại từ đầu. Cả bộ là một lần gọi API, nên không có chuyện mất mạng giữa chừng và chỉ vào được một nửa.
+</details>
+
+<details>
+<summary>4. Vì sao form trắc nghiệm không cần nonce?</summary>
+
+Nonce chống việc trang khác lừa trình duyệt **thay đổi** dữ liệu. Trắc nghiệm chỉ đọc: không lưu, không gửi email, không đổi gì. Vẫn phải lọc đầu vào, nên chỉ những câu trả lời có trong danh sách mới được nhận.
+</details>
+
+<details>
+<summary>5. Số đo cơ thể là dữ liệu nhạy cảm. Bạn xử lý thế nào?</summary>
+
+Không thu thập. Bảng size đã có sẵn trong trang nên trình duyệt tự tính được, số đo không gửi đi và cũng không lưu lại. Cách bảo vệ dữ liệu chắc nhất là không giữ nó. Hộp thoại cũng nói rõ điều này với khách.
+</details>
+
+<details>
+<summary>6. Vì sao phần gợi ý size chỉ hỏi vài số đo?</summary>
+
+Mã tự xem cột nào trong bảng là khoảng số, ví dụ "80–84", thì hỏi cột đó. Cột "Dài áo" chỉ có một con số, là số đo của áo chứ không phải của người. Nhờ vậy thêm bảng size mới trên Shopify là dùng được, không phải sửa mã.
+</details>
+
+### Tự luyện
+
+1. Trong `quiz.php`, đổi `SENSITIVE_FROM` thành `3` rồi chạy `npm test`. Test nào hỏng? Theo bạn mức nào hợp lý hơn?
+2. Thêm một điểm bấm cho bộ Gác trà trong trang quản trị, đặt ngay cạnh điểm có sẵn. Nhãn dời đi đâu?
+3. Trong `size-finder.test.mjs`, viết thêm một test cho thắt lưng với vòng cạp 74,5 cm. Bạn đoán ra size nào trước khi chạy?

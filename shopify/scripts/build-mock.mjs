@@ -24,6 +24,7 @@ const mock = products.map( ( product ) => ( {
 	ingredients: product.ingredients ?? [],
 	skin_types: product.skin_types ?? [],
 	routine_step: product.routine_step ?? '',
+	options: product.options.map( ( option ) => option.name ),
 	variants: product.variants.map( ( variant ) => ( {
 		id: `mock:${ variant.sku }`,
 		title: variant.title,

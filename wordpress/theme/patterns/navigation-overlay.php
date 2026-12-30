@@ -25,6 +25,7 @@ use function LuaAtelier\Theme\menu_link;
 <?php
 // phpcs:disable WordPress.Security.EscapeOutput
 echo menu_link( __( 'Cẩm nang', 'lua-atelier' ), '/cam-nang/' )
+	. menu_link( __( 'Trắc nghiệm da', 'lua-atelier' ), '/trac-nghiem-da/' )
 	. menu_link( __( 'Câu chuyện của Lụa', 'lua-atelier' ), '/cau-chuyen/' )
 	. menu_link( __( 'Tìm kiếm', 'lua-atelier' ), '/?s=' );
 // phpcs:enable

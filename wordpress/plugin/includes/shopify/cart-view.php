@@ -45,6 +45,10 @@ function enqueue_cart_script(): void {
 				'added'    => __( 'Đã thêm %s vào giỏ.', 'lua-atelier' ),
 				/* translators: %s: tên sản phẩm. */
 				'removed'  => __( 'Đã bỏ %s khỏi giỏ.', 'lua-atelier' ),
+				/* translators: %s: số món. */
+				'items'    => __( '%s món', 'lua-atelier' ),
+				/* translators: %s: tên các món. */
+				'choose'   => __( 'Bạn chọn phân loại cho %s trước nhé.', 'lua-atelier' ),
 				'updated'  => __( 'Đã cập nhật giỏ.', 'lua-atelier' ),
 				'leaving'  => __( 'Đang mở trang thanh toán…', 'lua-atelier' ),
 				/* translators: %s: tên sản phẩm. */

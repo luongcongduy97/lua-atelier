@@ -787,17 +787,6 @@ nav.lua-overlay-more {
 	margin-top: 16px !important;
 }
 
-.wp-block-lua-atelier-look-items ul {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-}
-
-.wp-block-lua-atelier-look-items li {
-	border-top: var(--lua-line);
-	padding-block: 10px;
-}
-
 .lua-pager {
 	margin-top: var(--wp--preset--spacing--50);
 }
@@ -973,6 +962,312 @@ nav.lua-overlay-more {
 	gap: 20px;
 	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	grid-template-rows: auto;
+}
+
+/* ---------- Bộ sản phẩm: Shop the look, chu trình da ---------- */
+
+.lua-bundle > ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lua-bundle-item {
+	align-items: center;
+	border-top: var(--lua-line);
+	display: grid;
+	font-size: 16px;
+	gap: 10px 20px;
+	line-height: 1.45;
+	margin: 0;
+	padding-block: 16px;
+	scroll-margin-block: 80px;
+}
+
+.lua-bundle-item p {
+	margin: 0;
+}
+
+.lua-bundle-text .lua-product-price + .lua-product-note {
+	margin-top: 0 !important;
+}
+
+.lua-bundle-step {
+	color: var(--wp--preset--color--canh-sen);
+	font-weight: 500;
+}
+
+.lua-bundle-actions {
+	display: flex;
+	gap: 10px;
+}
+
+.lua-bundle-actions .lua-product-options {
+	flex: 1;
+	min-width: 0;
+}
+
+.lua-outline-button {
+	background: none;
+	border: 1px solid var(--wp--preset--color--nau-den);
+	color: inherit;
+	cursor: pointer;
+	font: 500 16px/1.4 var(--wp--preset--font-family--sans);
+	min-height: 46px;
+	padding: 0 20px;
+}
+
+.lua-outline-button:hover {
+	background: var(--wp--preset--color--nau-den);
+	color: var(--wp--preset--color--kem);
+}
+
+.lua-product select[aria-invalid] {
+	border-color: var(--wp--preset--color--canh-sen);
+	outline: 1px solid var(--wp--preset--color--canh-sen);
+}
+
+.lua-buy-all {
+	cursor: pointer;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 16px;
+	justify-content: space-between;
+	margin-top: 8px;
+	width: 100%;
+}
+
+.lua-bundle-error,
+.lua-quiz-error {
+	color: var(--wp--preset--color--canh-sen);
+	font-size: 16px;
+	font-weight: 500;
+	margin: 12px 0 0;
+}
+
+.lua-bundle-error:empty {
+	display: none;
+}
+
+.lua-bundle.has-images .lua-bundle-item {
+	grid-template-columns: 88px minmax(0, 1fr);
+}
+
+.lua-bundle.has-images .lua-bundle-actions,
+.lua-bundle.has-images .lua-bundle-item > .lua-product-note {
+	grid-column: 2;
+}
+
+.lua-bundle-image {
+	aspect-ratio: 4 / 5;
+	background: var(--wp--preset--color--kem-dam);
+	display: block;
+	grid-row: span 2;
+	height: auto;
+	object-fit: cover;
+	width: 100%;
+}
+
+/* ---------- Điểm bấm trên ảnh ---------- */
+
+.lua-look-figure {
+	position: relative;
+}
+
+.lua-hotspots {
+	inset: 0;
+	list-style: none;
+	margin: 0 !important;
+	padding: 0;
+	pointer-events: none;
+	position: absolute;
+}
+
+.lua-hotspot {
+	margin: 0;
+}
+
+.lua-dot {
+	background: none;
+	border: 0;
+	cursor: pointer;
+	height: 44px;
+	margin: -22px 0 0 -22px;
+	padding: 0;
+	pointer-events: auto;
+	position: absolute;
+	width: 44px;
+}
+
+.lua-dot::before {
+	background: var(--wp--preset--color--canh-sen);
+	border: 3px solid var(--wp--preset--color--kem);
+	border-radius: 50%;
+	content: "";
+	inset: 13px;
+	position: absolute;
+}
+
+.lua-dot:hover::before,
+.is-active > .lua-dot::before {
+	inset: 10px;
+}
+
+.lua-dot:focus-visible {
+	border-radius: 50%;
+	box-shadow: 0 0 0 3px var(--wp--preset--color--kem);
+	outline-offset: 3px;
+}
+
+/*
+ * Sợi chỉ. pathLength="1" nên chỉ cần dời nét đứt từ 1 về 0 là chỉ tự kéo ra. Hai lớp chồng nhau,
+ * viền kem dưới và chỉ cánh sen trên, để thấy rõ trên ảnh tối lẫn ảnh sáng. Bề dày tính theo
+ * phần trăm chiều rộng ảnh.
+ */
+.lua-thread {
+	height: 100%;
+	inset: 0;
+	position: absolute;
+	visibility: hidden;
+	width: 100%;
+}
+
+.lua-thread path {
+	fill: none;
+	stroke: var(--wp--preset--color--kem);
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	stroke-width: 1.1;
+}
+
+.lua-thread path + path {
+	stroke: var(--wp--preset--color--canh-sen);
+	stroke-width: 0.42;
+}
+
+.is-active > .lua-thread {
+	visibility: visible;
+}
+
+.is-active > .lua-thread path {
+	stroke-dashoffset: 0;
+}
+
+.lua-hotspot-label {
+	background: var(--wp--preset--color--kem);
+	font-size: 15px;
+	line-height: 1.45;
+	max-width: 50%;
+	min-width: 164px;
+	padding: 10px 14px;
+	pointer-events: auto;
+	position: absolute;
+	z-index: 1;
+}
+
+.lua-hotspot-label p {
+	margin: 0;
+}
+
+.lua-hotspot-label a {
+	display: inline-block;
+	padding-block: 4px;
+}
+
+/* ---------- Trắc nghiệm da ---------- */
+
+.lua-quiz {
+	border-top: var(--lua-line);
+	display: grid;
+	gap: 48px;
+	max-width: 760px;
+	padding-top: var(--wp--preset--spacing--50);
+}
+
+.lua-quiz fieldset {
+	border: 0;
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+.lua-quiz legend {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: clamp(24px, 2.6vw, 32px);
+	font-weight: 300;
+	line-height: 1.25;
+	margin-bottom: 14px;
+	padding: 0;
+	text-wrap: balance;
+}
+
+.lua-quiz label {
+	display: block;
+	position: relative;
+}
+
+.lua-quiz input {
+	cursor: pointer;
+	height: 100%;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	position: absolute;
+	width: 100%;
+}
+
+.lua-quiz label span {
+	border: 1px solid var(--wp--preset--color--vien-dam);
+	display: block;
+	padding: 12px 16px;
+}
+
+.lua-quiz input:hover + span {
+	border-color: var(--wp--preset--color--nau-den);
+}
+
+.lua-quiz input:checked + span {
+	background: var(--wp--preset--color--nau-den);
+	border-color: var(--wp--preset--color--nau-den);
+	color: var(--wp--preset--color--kem);
+}
+
+.lua-quiz input:focus-visible + span {
+	outline: 2px solid var(--wp--preset--color--canh-sen);
+	outline-offset: 3px;
+}
+
+.lua-quiz .wp-element-button {
+	cursor: pointer;
+	justify-self: start;
+}
+
+.lua-quiz-error {
+	margin: 0;
+}
+
+.lua-quiz-result {
+	border-top: var(--lua-line);
+	display: grid;
+	gap: 48px;
+	padding-top: var(--wp--preset--spacing--50);
+}
+
+.lua-quiz-result h2 {
+	margin: 0 0 16px;
+	scroll-margin-top: 24px;
+}
+
+.lua-quiz-summary > p {
+	margin: 0 0 14px;
+	max-width: 560px;
+}
+
+.lua-quiz-summary > .lua-quiz-note {
+	color: var(--lua-quiet);
+	font-size: 16px;
 }
 
 /* ---------- Giỏ hàng ---------- */
@@ -1378,6 +1673,34 @@ html:has(.lua-cart-drawer[open]) {
 		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
 	}
 
+	.lua-bundle:not(.has-images) .lua-bundle-item {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+	}
+
+	.lua-bundle:not(.has-images) .lua-bundle-actions {
+		justify-content: flex-end;
+	}
+
+	.lua-thread path {
+		stroke-width: 0.62;
+	}
+
+	.lua-thread path + path {
+		stroke-width: 0.24;
+	}
+
+	.lua-hotspot-label {
+		max-width: 40%;
+		min-width: 200px;
+		padding: 14px 18px;
+	}
+
+	.lua-quiz-result {
+		align-items: start;
+		gap: 80px;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	}
+
 	.wp-block-lua-atelier-cart .lua-cart-body {
 		align-items: start;
 		display: grid;
@@ -1412,6 +1735,14 @@ html:has(.lua-cart-drawer[open]) {
 
 	.lua-card:hover .wp-block-post-featured-image img {
 		opacity: 0.9;
+	}
+
+	.lua-thread path {
+		transition: stroke-dashoffset 280ms ease-out;
+	}
+
+	.lua-dot::before {
+		transition: inset 160ms ease;
 	}
 
 	.lua-cart-drawer[open] {

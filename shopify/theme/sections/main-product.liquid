@@ -107,6 +107,10 @@
         {% endunless %}
 
         {% for chart in size_charts limit: 1 %}
+          {% comment %} JavaScript mới hiện nút này. Không có thì khách vẫn đọc được bảng size bên dưới. {% endcomment %}
+          <button class="button button--plain" type="button" command="show-modal" commandfor="size-finder" data-size-finder-open hidden>
+            {{- 'size_finder.open' | t -}}
+          </button>
           {% render 'size-chart', chart: chart %}
         {% endfor %}
 
@@ -222,6 +226,10 @@
     </div>
   {% endif %}
 </div>
+
+{% for chart in size_charts limit: 1 %}
+  {% render 'size-finder', chart: chart %}
+{% endfor %}
 
 <script src="{{ 'product.js' | asset_url }}" type="module"></script>
 

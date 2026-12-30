@@ -45,8 +45,11 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - Khối chỉ đọc dữ liệu thì viết bằng PHP với `autoRegister`, không cần build.
 - Cấu hình wp-env đổi (kể cả `.wp-env.override.json`) thì wp-env **xóa thư mục WordPress rồi tải lại** và đặt lại đường dẫn. Vì vậy `uploads` và `languages` nằm trong `.wp-data`, và `npm start` chạy `wp lua permalinks`. Cài plugin bằng trang quản trị sẽ mất, phải khai trong `.wp-env.json`.
 - Script chạy ở trang ngoài (`assets/cart.js`) là ES module dùng Interactivity API, không cần build. Chỉ `src/` mới cần.
+- Đổi dạng dữ liệu sản phẩm thì tăng `VERSION` trong `lua-atelier.php`: phiên bản nằm trong khóa cache, không tăng thì trang đọc bản cũ thiếu trường.
+- SVG có `vector-effect: non-scaling-stroke` thì `pathLength` và nét đứt tính theo pixel màn hình, hiệu ứng vẽ nét sẽ đứt đoạn. Dùng `viewBox` đúng tỉ lệ ảnh.
+- Trong Liquid, `value.available` của lựa chọn đầu tiên (Size) chỉ sai khi size đó hết ở mọi màu.
 - WordPress nhúng thẳng CSS vào trang khi tổng dưới 40KB. Theme nới lên 80KB bằng `styles_inline_size_limit`.
-- Lệnh thường dùng: `npm start`, `npm run seed`, `npm test`, `npm run lint`, `npm run shop:check`, `npm run wp -- <lệnh>`.
+- Lệnh thường dùng: `npm start`, `npm run seed`, `npm test`, `npm run test:js`, `npm run lint`, `npm run shop:check`, `npm run wp -- <lệnh>`.
 - `shopify store auth` và `shopify store execute` chạy Admin GraphQL bằng phiên đăng nhập, không cần token. Dùng qua `npm run shopify:login` và `npm run shopify:setup`.
 - Admin API 2026-10: bộ sưu tập dùng `sources`, không dùng `ruleSet`. Lược đồ để kiểm tra truy vấn: `https://shopify.dev/admin-graphql-direct-proxy/2026-10`, không cần đăng nhập.
 - Sửa sản phẩm trong `shopify/data/catalog.json` rồi chạy `npm run shopify:csv`: lệnh sinh cả `products.csv` lẫn dữ liệu giả của WordPress. Không sửa tay hai file đó. Sản phẩm mới cần thêm ảnh webp 600×750 trong `wordpress/plugin/data/images`.

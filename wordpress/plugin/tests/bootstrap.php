@@ -67,6 +67,14 @@ namespace {
 		return json_decode( file_get_contents( $file ), $options['associative'] );
 	}
 	function add_action(): void {}
+	function add_filter(): void {}
+}
+
+namespace LuaAtelier {
+	const VERSION = 'test';
+
+	require_once dirname( __DIR__ ) . '/includes/look.php';
+	require_once dirname( __DIR__ ) . '/includes/quiz.php';
 }
 
 namespace LuaAtelier\Shopify {

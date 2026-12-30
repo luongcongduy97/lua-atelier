@@ -95,6 +95,72 @@ function openDrawer() {
 	}
 }
 
+const titleOf = ( card ) =>
+	card.querySelector( '.lua-product-title' ).textContent.trim();
+
+/**
+ * Mã biến thể của một thẻ. Đọc thẳng ô chọn, vì trình duyệt có thể tự khôi phục lựa chọn cũ khi
+ * khách quay lại trang.
+ *
+ * @param {Element} card Thẻ sản phẩm.
+ */
+const variantOf = ( card ) =>
+	card.querySelector( 'select' )?.value ?? card.dataset.variantId;
+
+/**
+ * Khách đã chọn size cho mọi món chưa. Chưa thì báo tên món và đưa con trỏ tới ô đầu tiên còn trống.
+ *
+ * @param {Element[]} cards   Các thẻ sản phẩm.
+ * @param {Object}    context Ngữ cảnh của bộ, nơi hiện câu báo.
+ */
+function hasChosen( cards, context ) {
+	const missing = cards.filter( ( card ) => ! variantOf( card ) );
+
+	for ( const card of cards ) {
+		card.querySelector( 'select' )?.removeAttribute( 'aria-invalid' );
+	}
+	for ( const card of missing ) {
+		card.querySelector( 'select' ).setAttribute( 'aria-invalid', 'true' );
+	}
+	context.error = missing.length
+		? fill( state.text.choose, missing.map( titleOf ).join( ', ' ) )
+		: '';
+	missing[ 0 ]?.querySelector( 'select' ).focus();
+
+	return ! missing.length;
+}
+
+/**
+ * Thêm một hoặc nhiều món trong một lần gọi, rồi mở ngăn kéo.
+ *
+ * @param {Element[]} cards Các thẻ sản phẩm.
+ */
+async function addCards( cards ) {
+	const lines = cards.map( ( card ) => ( {
+		variant_id: variantOf( card ),
+		quantity: 1,
+	} ) );
+	const name =
+		cards.length > 1
+			? fill( state.text.items, cards.length )
+			: titleOf( cards[ 0 ] );
+
+	state.message = '';
+	openDrawer();
+	await enqueue( async () => {
+		show(
+			await request( 'POST', '/lines', { lines } ),
+			fill( state.text.added, name )
+		);
+	} );
+	if ( ! state.isLoaded ) {
+		// Thêm không được mà giỏ cũng chưa tải: vẫn hiện những món đã có từ trước.
+		const { message } = state;
+		await callbacks.load();
+		state.message = message;
+	}
+}
+
 const { state, callbacks } = store( 'lua-atelier/cart', {
 	state: {
 		get hasLines() {
@@ -116,31 +182,33 @@ const { state, callbacks } = store( 'lua-atelier/cart', {
 
 	actions: {
 		*add() {
-			if ( state.isBusy ) {
+			const card = getElement().ref.closest( '.lua-product' );
+			if ( state.isBusy || ! hasChosen( [ card ], getContext() ) ) {
 				return;
 			}
-			const card = getElement().ref.closest( '.lua-product' );
-			// Đọc thẳng ô chọn: trình duyệt có thể tự khôi phục lựa chọn cũ khi khách quay lại trang.
-			const variantId =
-				card.querySelector( 'select' )?.value ?? getContext().variantId;
-			const title =
-				card.querySelector( '.lua-product-title' ).textContent;
+			yield addCards( [ card ] );
+		},
 
-			state.message = '';
-			openDrawer();
-			yield enqueue( async () => {
-				const lines = [ { variant_id: variantId, quantity: 1 } ];
-				show(
-					await request( 'POST', '/lines', { lines } ),
-					fill( state.text.added, title )
-				);
-			} );
-			if ( ! state.isLoaded ) {
-				// Thêm không được mà giỏ cũng chưa tải: vẫn hiện những món đã có từ trước.
-				const { message } = state;
-				yield callbacks.load();
-				state.message = message;
+		/**
+		 * Vừa chọn size xong thì bỏ câu nhắc.
+		 *
+		 * @param {Event} event Sự kiện change của ô chọn.
+		 */
+		clearError( { target } ) {
+			getContext().error = '';
+			target.removeAttribute( 'aria-invalid' );
+		},
+
+		*addAll() {
+			const cards = [
+				...getElement()
+					.ref.closest( '.lua-bundle' )
+					.querySelectorAll( '.lua-product' ),
+			].filter( ( card ) => card.querySelector( 'button' ) );
+			if ( state.isBusy || ! hasChosen( cards, getContext() ) ) {
+				return;
 			}
+			yield addCards( cards );
 		},
 
 		*changeQuantity() {

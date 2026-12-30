@@ -17,6 +17,7 @@
     "seed:force": "wp-env run cli -- wp lua seed --force",
     "wp": "wp-env run cli -- wp",
     "test": "wp-env run cli --env-cwd=wp-content/plugins/lua-atelier -- phpunit",
+    "test:js": "node --test shopify/tests/*.test.mjs",
     "activate": "wp-env run cli -- wp plugin activate lua-atelier && wp-env run cli -- wp theme activate lua-atelier && wp-env run cli -- wp lua permalinks",
     "shopify": "node shopify/scripts/cli.mjs",
     "shopify:login": "npm run shopify -- store auth --scopes write_products,write_metaobject_definitions,write_metaobjects,write_publications,write_online_store_navigation,write_legal_policies",

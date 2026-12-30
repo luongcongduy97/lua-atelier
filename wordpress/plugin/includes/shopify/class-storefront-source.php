@@ -24,6 +24,7 @@ class Storefront_Source implements Product_Source, Cart_Source {
 			handle title availableForSale onlineStoreUrl
 			featuredImage { ' . self::IMAGE . ' }
 			priceRange { minVariantPrice { amount currencyCode } maxVariantPrice { amount } }
+			options { name }
 			variants(first: 100) { nodes { id title availableForSale price { amount currencyCode } } }
 		}';
 
@@ -308,7 +309,9 @@ class Storefront_Source implements Product_Source, Cart_Source {
 			'title'        => $node['title'],
 			'url'          => $node['onlineStoreUrl'] ? $node['onlineStoreUrl'] : shop_url( '/products/' . $node['handle'] ),
 			'available'    => $node['availableForSale'],
+			'options'      => array_column( $node['options'], 'name' ),
 			'price'        => self::money( $min ),
+			'amount'       => (float) $min['amount'],
 			'price_varies' => (float) $min['amount'] !== (float) $node['priceRange']['maxVariantPrice']['amount'],
 			'image'        => self::to_image( $node['featuredImage'], $node['title'] ),
 			'variants'     => array_map(

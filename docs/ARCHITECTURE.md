@@ -90,7 +90,7 @@ sequenceDiagram
 - Mã giỏ hết hạn (sau khi mua xong hoặc để lâu) thì plugin tự mở giỏ mới.
 - Giao diện dùng Interactivity API. Ngăn kéo, nút trên đầu trang và trang `/gio-hang/` chung một trạng thái.
 - `checkoutUrl` chỉ lấy khi khách bấm thanh toán, đúng khuyến nghị của Shopify.
-- "Mua trọn bộ" là một lần `cartLinesAdd` với nhiều dòng. Món hết hàng được báo tên, các món còn lại vẫn vào giỏ.
+- "Mua trọn bộ" là một lần `cartLinesAdd` với nhiều dòng. Món hết hàng được báo tên, các món còn lại vẫn vào giỏ. Khách phải tự chọn size cho từng món, không có size chọn sẵn.
 
 ### Đồng bộ khi sản phẩm thay đổi
 
@@ -148,13 +148,14 @@ Chi tiết khi hiện thực ở giai đoạn 1:
 - Loại da không có trang riêng. Link của nó là từ điển đã lọc: `/thanh-phan/?loai-da=kho`. Lọc theo chữ: `?chu=đ`.
 - Cẩm nang nằm ở `/cam-nang/`, các dạng bài khác ở `/dang-bai/{slug}/`.
 
-Khối `lua-atelier/products` (Sản phẩm Shopify) có ô chọn sản phẩm nên cần build bằng `@wordpress/scripts`. Trong bài chỉ lưu handle và tên, giá lấy lúc xem. Mười một khối còn lại chỉ viết bằng PHP, không cần build:
+Khối `lua-atelier/products` (Sản phẩm Shopify) có ô chọn sản phẩm nên cần build bằng `@wordpress/scripts`. Trong bài chỉ lưu handle và tên, giá lấy lúc xem. Mười ba khối còn lại chỉ viết bằng PHP, không cần build:
 
 | Khối `lua-atelier/…` | Hiện gì |
 |---|---|
 | `dictionary-filter` | Lọc theo chữ cái và loại da |
 | `skin-types`, `ingredient-caution`, `ingredient-sources` | Các trường của một thành phần |
-| `look-items` | Tên món đồ trong bộ ảnh, lấy từ `lua_hotspots` |
+| `look-hotspots`, `look-items` | Điểm bấm trên ảnh, và danh sách món để chọn size, mua lẻ hoặc mua trọn bộ. Cùng lấy từ `lua_hotspots` |
+| `skin-quiz` | Trắc nghiệm da: câu hỏi và kết quả |
 | `section-nav` | Chuyên mục con |
 | `image-credit`, `image-credits-list` | Nguồn của một ảnh, và danh sách ở trang Nguồn ảnh |
 | `ingredient-products` | Sản phẩm có chứa thành phần đang xem |
@@ -242,6 +243,19 @@ Chăm sóc da có 6 món để trắc nghiệm cho ra bốn chu trình khác nha
 | Hỗn hợp | Sữa gạo nếp | Niacinamide | Gel bí đao |
 | Khô | Sữa gạo nếp | Rau má B5 | Ceramide |
 | Nhạy cảm | Sữa gạo nếp | Rau má B5 | Gel bí đao |
+
+### Phần tính toán ở giai đoạn 4
+
+Mỗi phép tính là một hàm không đụng tới database hay trang web, nên test được riêng.
+
+| Phần | Ở đâu | Cách tính |
+|---|---|---|
+| Chỗ đặt nhãn trên ảnh | `includes/look.php`, `place_label()` | Thử các chỗ hai bên ảnh. Tránh che điểm khác, tránh sợi chỉ đi ngang điểm khác, rồi chọn chỗ có sợi chỉ dài vừa phải. |
+| Loại da | `includes/quiz.php`, `score_quiz()` | Năm câu cộng điểm. Nhạy cảm từ 4 điểm thì xét trước. Hòa điểm là da hỗn hợp. |
+| Chu trình | `includes/quiz.php`, `routine_for()` | Mỗi bước lấy sản phẩm có `routine_step` và `skin_types` phù hợp. |
+| Gợi ý size | `shopify/theme/assets/size-finder.js`, `recommendSize()` | Mỗi số đo lấy size nhỏ nhất còn chứa được nó. Lệch nhau thì lấy size lớn nhất. |
+
+Trắc nghiệm gửi bằng GET. Server chấm điểm rồi chuyển sang `/trac-nghiem-da/?ket-qua=kho`, nên link gửi cho người khác chỉ lộ loại da, không lộ câu trả lời. Số đo cơ thể ở phần gợi ý size không rời khỏi trình duyệt.
 
 ## 4. Dữ liệu giả và dữ liệu thật
 
