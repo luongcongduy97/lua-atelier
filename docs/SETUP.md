@@ -260,11 +260,11 @@ Tự gắn điểm bấm cho ảnh của bạn: sửa một bộ trong **Lookboo
 
 Shopify admin không còn cho tạo custom app mới. Các hướng dẫn cũ kiểu "Settings → Develop apps → lấy token `shpat_`" không dùng được nữa.
 
-- [ ] Trong Dev Dashboard, chọn **Apps → Create app**, đặt tên `lua-atelier-sync`.
-- [ ] Tạo một version với quyền `read_products` và `write_products`, bấm **Release**.
+- [ ] Trong Dev Dashboard, chọn **Apps → Create app → Start from Dev Dashboard**, đặt tên `lua-atelier-sync`.
+- [ ] Ở trang **Versions**, tạo một version với quyền `read_products` và `write_products`. App URL giữ nguyên địa chỉ mặc định, vì app này không có trang riêng. Bấm **Release**.
 - [ ] Bấm **Install app**, chọn dev store.
-- [ ] Vào **Settings** của app, chép **Client ID** và **Client secret** vào `.env`.
-- [ ] Cài một công cụ tunnel, ví dụ [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/). WordPress chạy ở `localhost`, Shopify cần một địa chỉ HTTPS công khai để gửi webhook.
+- [ ] Vào **Settings** của app, chép **Client ID** và **Client secret** vào hai dòng `SHOPIFY_CLIENT_ID=` và `SHOPIFY_CLIENT_SECRET=` trong `.env`.
+- [ ] Cài một công cụ tunnel, ví dụ [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/). Trên Mac: `brew install cloudflared`. WordPress chạy ở `localhost`, Shopify cần một địa chỉ HTTPS công khai để gửi webhook.
 
 ## Xem cửa hàng sau khi có dev store
 

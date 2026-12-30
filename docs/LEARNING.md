@@ -376,7 +376,7 @@ Khối chỉ đọc dữ liệu rồi in HTML thì viết bằng PHP là đủ. 
 
 ## Giai đoạn 4: Điểm nhấn
 
-Trạng thái: đã chạy bằng dữ liệu giả, cửa hàng mô phỏng và máy chủ mô phỏng theme. **Chưa thử trên dev store thật.**
+Trạng thái: đã chạy trên dev store thật, chủ dự án tự thử và xác nhận ba phần: mua trọn bộ, trắc nghiệm da, gợi ý size. Trước đó đã thử bằng dữ liệu giả và máy chủ mô phỏng.
 
 ### Đã làm gì
 
