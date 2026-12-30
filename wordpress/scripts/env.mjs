@@ -22,12 +22,14 @@ import { loadEnv } from '../../shopify/scripts/catalog.mjs';
 
 const root = fileURLToPath( new URL( '../../', import.meta.url ) );
 
-// Chỉ gồm những gì WordPress cần. Secret của app và mật khẩu cửa hàng không chép sang.
+// Chỉ gồm những gì WordPress cần. Mật khẩu xem cửa hàng không chép sang.
 const KEYS = {
 	LUA_SHOPIFY_MODE: 'auto',
 	SHOPIFY_STORE_DOMAIN: '',
 	SHOPIFY_API_VERSION: '2026-10',
 	SHOPIFY_STOREFRONT_PRIVATE_TOKEN: '',
+	SHOPIFY_CLIENT_ID: '',
+	SHOPIFY_CLIENT_SECRET: '',
 };
 
 /** Thư mục WordPress mà wp-env đã dựng trước đây, nếu có. */
@@ -78,7 +80,7 @@ function writeOverride() {
 	const override = JSON.parse( current );
 	const config = { ...override.config };
 	for ( const [ key, fallback ] of Object.entries( KEYS ) ) {
-		// Luôn ghi đủ bốn khóa: bỏ trống trong .env phải xóa được giá trị cũ trong WordPress.
+		// Luôn ghi đủ mọi khóa: bỏ trống trong .env phải xóa được giá trị cũ trong WordPress.
 		config[ key ] = process.env[ key ]?.trim() || fallback;
 	}
 

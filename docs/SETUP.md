@@ -54,10 +54,12 @@ Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost
 | `npm run seed` | Nạp nội dung mẫu, giữ nguyên thứ đã có |
 | `npm run seed:force` | Đưa các mục mẫu về nội dung gốc, **mất sửa đổi của bạn trên các mục đó** |
 | `npm test` | Chạy test PHP |
-| `npm run test:js` | Chạy test phần gợi ý size |
+| `npm run test:js` | Chạy test phần gợi ý size và cổng nhận tin |
 | `npm run lint` | Kiểm tra JavaScript |
 | `npm run build:watch` | Tự build lại khi sửa `wordpress/plugin/src` |
 | `npm run shop:check` | Kiểm tra kết nối với Shopify |
+| `npm run sync` | Bật đồng bộ tự động với Shopify |
+| `npm run shop:sync` | Gửi lại toàn bộ danh sách bài viết sang Shopify |
 | `npm run wp -- <lệnh>` | Chạy WP-CLI, ví dụ `npm run wp -- post list` |
 
 ### Khi gặp lỗi
@@ -139,10 +141,10 @@ Bản xem thử bị xóa sau bảy ngày không dùng. Ưng rồi thì lưu the
 npm run shopify:push -- --unpublished --theme "Lua Atelier"
 ```
 
-Những lần sau, sửa theme xong thì cập nhật thẳng theme đang chạy:
+Những lần sau, sửa theme xong thì cập nhật thẳng theme đang chạy. Lệnh này chừa lại `templates/product.json`, nơi Shopify lưu các khối bạn thêm bằng trình sửa theme:
 
 ```bash
-npm run shopify:push -- --theme "Lua Atelier" --allow-live
+npm run shopify:update
 ```
 
 | Lệnh | Việc |
@@ -245,7 +247,7 @@ npm run seed
 Gợi ý size nằm trong theme Shopify, nên phải đẩy theme lên cửa hàng:
 
 ```bash
-npm run shopify:push -- --theme "Lua Atelier" --allow-live
+npm run shopify:update
 ```
 
 Thử trên cửa hàng thật:
@@ -256,15 +258,65 @@ Thử trên cửa hàng thật:
 
 Tự gắn điểm bấm cho ảnh của bạn: sửa một bộ trong **Lookbook**, kéo xuống khung **Điểm bấm trên ảnh chính**. Handle là phần cuối địa chỉ sản phẩm trên Shopify.
 
-## Trước giai đoạn 5: app và webhook
+## Giai đoạn 5: đồng bộ tự động
 
-Shopify admin không còn cho tạo custom app mới. Các hướng dẫn cũ kiểu "Settings → Develop apps → lấy token `shpat_`" không dùng được nữa.
+Kết quả: đổi giá trên Shopify thì tạp chí đổi theo ngay, và trang sản phẩm có mục **Đọc trước khi mua** dẫn về các bài viết.
 
-- [ ] Trong Dev Dashboard, chọn **Apps → Create app → Start from Dev Dashboard**, đặt tên `lua-atelier-sync`.
-- [ ] Ở trang **Versions**, tạo một version với quyền `read_products` và `write_products`. App URL giữ nguyên địa chỉ mặc định, vì app này không có trang riêng. Bấm **Release**.
-- [ ] Bấm **Install app**, chọn dev store.
-- [ ] Vào **Settings** của app, chép **Client ID** và **Client secret** vào hai dòng `SHOPIFY_CLIENT_ID=` và `SHOPIFY_CLIENT_SECRET=` trong `.env`.
-- [ ] Cài một công cụ tunnel, ví dụ [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/). Trên Mac: `brew install cloudflared`. WordPress chạy ở `localhost`, Shopify cần một địa chỉ HTTPS công khai để gửi webhook.
+Shopify admin không còn cho tạo custom app. Các hướng dẫn cũ kiểu "Settings → Develop apps → lấy token `shpat_`" không dùng được nữa.
+
+### 1. Tạo app và lấy hai mã
+
+- [ ] Trong [Dev Dashboard](https://dev.shopify.com/dashboard/), chọn **Apps → Create app → Start from Dev Dashboard**, đặt tên `lua-atelier-sync`, bấm **Create**. Không cần tạo version hay chọn quyền, lệnh ở bước 2 làm việc đó.
+- [ ] Vào **Settings** của app, chép **Client ID** và **Client secret** vào hai dòng `SHOPIFY_CLIENT_ID=` và `SHOPIFY_CLIENT_SECRET=` trong `.env`. Ai có Client secret thì sửa được sản phẩm của bạn, nên đừng gửi cho ai và che đi khi chụp màn hình.
+
+### 2. Bật đồng bộ
+
+```bash
+git pull
+```
+
+Chạy lại để WordPress biết hai mã vừa điền:
+
+```bash
+npm start
+```
+
+Bật đồng bộ. Lần đầu lệnh mở trình duyệt để bạn đăng nhập Shopify. Để cửa sổ Terminal này mở:
+
+```bash
+npm run sync
+```
+
+Lệnh xin một địa chỉ công khai tạm thời, khai báo quyền và webhook, rồi đưa app lên. Địa chỉ đó chỉ nhận tin của Shopify, trang quản trị WordPress trên máy bạn không bị lộ ra ngoài.
+
+### 3. Ba việc chỉ làm lần đầu
+
+- [ ] Trong Dev Dashboard, mở app, bấm **Install app**, chọn dev store rồi đồng ý.
+- [ ] Mở link **Thêm khối vào trang sản phẩm** mà lệnh vừa in ra, bấm **Save**.
+- [ ] Mở một cửa sổ Terminal khác, gửi danh sách bài viết sang Shopify:
+
+```bash
+npm run shop:sync
+```
+
+### 4. Thử
+
+- [ ] Đổi giá **Áo lụa cổ đổ** trên Shopify rồi bấm lưu. Cửa sổ đang chạy `npm run sync` phải in một dòng `products/update  đã làm mới`. Tải lại [bài Mặc lụa giữa mùa nồm](http://localhost:8888/bai-viet/mac-lua-giua-mua-nom/): giá phải đổi theo. Xong nhớ đổi giá lại.
+- [ ] Mở **Áo lụa cổ đổ** trên cửa hàng: cuối phần thông tin có mục **Đọc trước khi mua** với ba bài.
+- [ ] Sửa tên một bài có sản phẩm trong WordPress rồi lưu. Tải lại trang sản phẩm: tên bài phải đổi theo.
+
+### Khi gặp lỗi
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| `npm run sync` báo WordPress chưa biết Client secret | Chạy lại `npm start` |
+| `npm run shop:sync` báo app chưa được cài | Làm việc đầu tiên ở bước 3 |
+| Báo app và cửa hàng không cùng tổ chức | Cửa hàng phải được tạo từ Dev Dashboard, cùng tài khoản với app |
+| `chữ ký sai, đã từ chối` | Client secret trong `.env` không phải của app này, hoặc vừa đổi mà chưa chạy lại `npm start` |
+| Đổi giá mà không thấy dòng nào | Cửa sổ `npm run sync` đã đóng, hoặc app chưa cài. Giá vẫn tự cập nhật sau 10 phút |
+| Mục Đọc trước khi mua biến mất sau khi đẩy theme | Lệnh đẩy theme đầy đủ ghi đè trang sản phẩm. Từ nay dùng `npm run shopify:update`, lệnh này giữ nguyên các khối bạn đã thêm |
+
+Tắt `npm run sync` thì mọi thứ vẫn chạy, chỉ là tạp chí chờ tối đa 10 phút mới có giá mới. Mỗi lần bật lại, địa chỉ công khai đổi nên lệnh tự đưa app lên lần nữa.
 
 ## Xem cửa hàng sau khi có dev store
 

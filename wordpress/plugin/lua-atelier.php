@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lụa Atelier
  * Description:       Nội dung của tạp chí Lụa Atelier và phần nối với Shopify: sản phẩm trong bài viết, giỏ hàng, chuyển sang thanh toán.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            Lụa Atelier
@@ -18,7 +18,7 @@ namespace LuaAtelier;
 // Chặn mở thẳng file này trên trình duyệt, ngoài WordPress.
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 
 require_once __DIR__ . '/includes/vietnamese.php';
 require_once __DIR__ . '/includes/post-types.php';
@@ -43,6 +43,9 @@ require_once __DIR__ . '/includes/shopify/bundle.php';
 require_once __DIR__ . '/includes/shopify/cart.php';
 require_once __DIR__ . '/includes/shopify/cart-view.php';
 require_once __DIR__ . '/includes/shopify/editor.php';
+require_once __DIR__ . '/includes/shopify/webhook.php';
+require_once __DIR__ . '/includes/shopify/class-admin-client.php';
+require_once __DIR__ . '/includes/shopify/related-articles.php';
 
 if ( is_admin() ) {
 	require_once __DIR__ . '/includes/meta-boxes.php';
@@ -56,6 +59,7 @@ if ( defined( 'WP_CLI' ) && \WP_CLI ) {
 
 	require_once __DIR__ . '/includes/shopify/class-shop-command.php';
 	\WP_CLI::add_command( 'lua shop', Shopify\Shop_Command::class );
+	\WP_CLI::add_command( 'lua sync', 'LuaAtelier\Shopify\sync_command' );
 }
 
 /**

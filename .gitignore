@@ -14,6 +14,8 @@ wordpress/plugin/build/
 
 # Shopify CLI
 .shopify/
+shopify/app/shopify.app.toml
+shopify/app/.env*
 
 # Hệ thống, log, kết quả kiểm thử
 .DS_Store

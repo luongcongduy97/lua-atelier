@@ -1,0 +1,34 @@
+# Cấu hình app đồng bộ. `npm run sync` điền Client ID và địa chỉ nhận tin rồi ghi thành shopify.app.toml, file đó
+# không commit vì mỗi người có app và địa chỉ riêng.
+#
+# App không có máy chủ và không có trang trong Shopify admin: tin báo đi thẳng tới plugin WordPress,
+# phần hiển thị nằm trong extensions/.
+
+name = "lua-atelier-sync"
+client_id = "{{CLIENT_ID}}"
+application_url = "https://shopify.dev/apps/default-app-home"
+embedded = false
+
+# Chỉ xin đúng hai quyền cần dùng.
+[access_scopes]
+scopes = "read_products,write_products"
+
+# Bắt buộc phải khai, dù app không đăng nhập bằng OAuth.
+[auth]
+redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
+
+[webhooks]
+api_version = "2026-10"
+
+  # Chỉ nhận ba trường. Plugin không cần gì hơn, và không nên nhận thứ mình không cần.
+  [[webhooks.subscriptions]]
+  topics = [ "products/create", "products/update", "products/delete" ]
+  uri = "{{WEBHOOK_URL}}"
+  include_fields = [ "id", "handle", "updated_at" ]
+
+# Danh sách bài viết, do plugin WordPress ghi. Chủ cửa hàng xem được nhưng không sửa tay.
+[product.metafields.app.related_articles]
+name = "Bài viết liên quan"
+description = "Bài trên tạp chí có nhắc tới sản phẩm này. Plugin WordPress tự cập nhật."
+type = "json"
+access.admin = "merchant_read"

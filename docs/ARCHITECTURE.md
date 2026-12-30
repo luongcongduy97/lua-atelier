@@ -105,12 +105,29 @@ sequenceDiagram
         W-->>A: 401
     else Đúng
         W->>W: Bỏ qua nếu X-Shopify-Webhook-Id đã xử lý
-        W->>C: Xóa cache của sản phẩm đó
+        W->>C: Đánh dấu cache của sản phẩm đó là đã cũ
         W-->>A: 200, trong 5 giây
     end
 ```
 
-Chiều ngược lại: khi đăng bài có gắn sản phẩm, plugin ghi danh sách bài liên quan vào metafield của sản phẩm qua Admin API. Theme app extension đọc metafield đó bằng Liquid. Trang sản phẩm không gọi sang WordPress, nên WordPress tắt thì cửa hàng vẫn chạy.
+- Tin báo không mang giá vào thẳng trang, chỉ làm cache hết mới. Nhận trùng hay nhận sai thứ tự đều không gây hại.
+- Đánh dấu cũ chứ không xóa: Shopify sập đúng lúc đó thì vẫn còn bản cũ để hiện.
+- Bản lấy về trong 20 giây sau tin báo được hỏi lại một lần nữa, phòng khi Storefront API còn trả giá cũ.
+- Tin xóa sản phẩm chỉ có ID nên plugin làm mới tất cả.
+
+Chiều ngược lại: khi đăng, sửa hoặc gỡ một bài có gắn sản phẩm, plugin ghi danh sách bài liên quan (tối đa ba, gồm cả bộ ảnh) vào metafield của sản phẩm qua Admin API. Theme app extension đọc metafield đó bằng Liquid. Trang sản phẩm không gọi sang WordPress, nên WordPress tắt thì cửa hàng vẫn chạy.
+
+Trên máy cá nhân, `npm run sync` nối hai bên:
+
+```mermaid
+flowchart LR
+    SH[Shopify] -->|HTTPS| CF[cloudflared<br/>trong Docker]
+    CF --> G[Cổng gác<br/>webhook-gate.mjs]
+    G -->|chỉ POST tới<br/>/wp-json/lua/v1/shopify| W[WordPress]
+    G -.->|mọi thứ khác: 404| X((✕))
+```
+
+Cổng gác có mặt vì wp-env dùng tài khoản `admin`/`password`. Mở thẳng cả trang ra internet thì ai cũng đăng nhập được.
 
 ## 3. Mô hình dữ liệu
 
@@ -144,6 +161,7 @@ Chi tiết khi hiện thực ở giai đoạn 1:
 
 - `lua_hotspots` dùng khóa `label` cho nhãn. `lua_sources` là danh sách `{title, url}`.
 - `_lua_sort_key` là trường ẩn, plugin tự tính từ tên thành phần để xếp và lọc theo bảng chữ cái tiếng Việt.
+- `_lua_product` là trường ẩn, mỗi sản phẩm bài nhắc tới là một dòng, để tìm ngược từ sản phẩm ra bài.
 - `_lua_seed_key` là trường ẩn, lệnh nạp nội dung mẫu dùng để nhận ra mục đã tạo.
 - Loại da không có trang riêng. Link của nó là từ điển đã lọc: `/thanh-phan/?loai-da=kho`. Lọc theo chữ: `?chu=đ`.
 - Cẩm nang nằm ở `/cam-nang/`, các dạng bài khác ở `/dang-bai/{slug}/`.
@@ -170,6 +188,7 @@ REST của plugin, tất cả nằm dưới `/wp-json/lua/v1`:
 | `PATCH /cart/lines` | Đổi số lượng, 0 là bỏ | Như trên |
 | `POST /cart/checkout` | Lấy địa chỉ thanh toán | Như trên |
 | `GET /products` | Danh mục cho ô chọn sản phẩm | Người có quyền `edit_posts` |
+| `POST /shopify` | Nhận tin báo sản phẩm thay đổi | Shopify, có chữ ký HMAC đúng |
 
 ### Shopify
 
@@ -268,7 +287,7 @@ Phần còn lại của plugin không biết đang dùng lớp nào. Mã nằm t
 
 Ở chế độ giả, nút thanh toán mở một trang ghi rõ "Bản demo, chưa nối Shopify", và menu không có mục Cửa hàng vì chưa có nơi để dẫn tới.
 
-`npm start` chạy `wordpress/scripts/env.mjs` trước: chép bốn biến từ `.env` sang `.wp-env.override.json`, và giữ ảnh tải lên cùng gói ngôn ngữ trong `.wp-data`. Lý do có `.wp-data`: mỗi khi cấu hình đổi, wp-env xóa cả thư mục WordPress rồi tải lại.
+`npm start` chạy `wordpress/scripts/env.mjs` trước: chép các biến WordPress cần từ `.env` sang `.wp-env.override.json`, và giữ ảnh tải lên cùng gói ngôn ngữ trong `.wp-data`. Lý do có `.wp-data`: mỗi khi cấu hình đổi, wp-env xóa cả thư mục WordPress rồi tải lại.
 
 ## 5. Bảo mật
 
@@ -276,7 +295,7 @@ Phần còn lại của plugin không biết đang dùng lớp nào. Mã nằm t
 |---|---|
 | Bí mật | Nằm trong `.env`. Một script chép sang `.wp-env.override.json`, cũng không commit. Không gửi token nào xuống trình duyệt. |
 | Storefront API | Dùng private token ở server, kèm header `Shopify-Storefront-Buyer-IP` để Shopify phân biệt từng khách. Token chỉ được gửi tới tên miền dạng `*.myshopify.com` và không theo chuyển hướng. |
-| Admin API | Token lấy bằng client credentials, hết hạn sau 24 giờ. Plugin tự lấy lại. App chỉ xin `read_products` và `write_products`. |
+| Admin API | Token lấy bằng client credentials, hết hạn sau 24 giờ. Plugin xin token mới mỗi lần cần và không ghi vào database. App chỉ xin `read_products` và `write_products`. |
 | Webhook | HMAC-SHA256 trên nội dung gốc, so sánh bằng `hash_equals`. Thiếu secret thì trả 500, không bỏ qua bước kiểm tra. Chống xử lý trùng bằng `X-Shopify-Webhook-Id`. |
 | REST trong trang quản trị | Nonce và `current_user_can( 'edit_posts' )`. |
 | REST giỏ hàng | Nonce, kiểm tra `Origin`, cookie `HttpOnly; Secure; SameSite=Lax`. Khách chưa đăng nhập dùng chung một nonce, nên nonce một mình là chưa đủ. Câu trả lời có `Cache-Control: no-store`. |

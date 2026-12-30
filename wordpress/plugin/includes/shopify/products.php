@@ -20,6 +20,12 @@ const KEEP_FOR  = DAY_IN_SECONDS;
 const RETRY_AFTER = 30;
 
 /**
+ * Vừa có tin báo thay đổi thì bản lấy về trong lúc này chỉ tin tạm. Tin báo và Storefront API đi hai
+ * đường khác nhau, nên có thể tin đã tới mà API vẫn trả giá cũ thêm vài giây.
+ */
+const SETTLE_FOR = 20;
+
+/**
  * Tên transient. Có tên miền và phiên bản plugin trong đó, nên đổi cửa hàng, đổi chế độ hay đổi dạng
  * dữ liệu ở bản mới đều không đọc nhầm dữ liệu cũ.
  *
@@ -30,6 +36,25 @@ function cache_key( string $name ): string {
 }
 
 /**
+ * Bản cache này còn dùng được mà không cần hỏi lại Shopify không.
+ *
+ * @param int $fetched_at Lúc lấy về.
+ * @param int $changed_at Lúc Shopify báo thay đổi gần nhất, 0 nếu chưa có.
+ */
+function is_fresh( int $fetched_at, int $changed_at ): bool {
+	if ( $fetched_at <= $changed_at ) {
+		return false; // Lấy về trước khi có thay đổi.
+	}
+
+	$settled_at = $changed_at + SETTLE_FOR;
+	if ( $fetched_at < $settled_at && time() >= $settled_at ) {
+		return false; // Lấy về ngay sau thay đổi, có thể vẫn là bản cũ. Hỏi lại một lần cho chắc.
+	}
+
+	return $fetched_at >= time() - FRESH_FOR;
+}
+
+/**
  * Đọc nhiều mục qua cache, chỉ hỏi nguồn những mục đã cũ và gộp vào một lần gọi.
  *
  * @param string[] $names Tên mục.
@@ -37,15 +62,18 @@ function cache_key( string $name ): string {
  * @return array<string, mixed> Tên => dữ liệu, hoặc null nếu không tồn tại. Tên vắng mặt nghĩa là chưa biết.
  */
 function remember( array $names, callable $fetch ): array {
-	$known = array();
-	$stale = array();
+	$all_changed_at = (int) get_transient( cache_key( 'flushed' ) );
+	$known          = array();
+	$stale          = array();
+	$changed        = array();
 
 	foreach ( $names as $name ) {
-		$entry = get_transient( cache_key( $name ) );
+		$entry            = get_transient( cache_key( $name ) );
+		$changed[ $name ] = max( $all_changed_at, $entry['changed_at'] ?? 0 );
 		if ( is_array( $entry ) ) {
 			$known[ $name ] = $entry['data'];
 		}
-		if ( ! is_array( $entry ) || $entry['at'] < time() - FRESH_FOR ) {
+		if ( ! is_array( $entry ) || ! is_fresh( $entry['fetched_at'], $changed[ $name ] ) ) {
 			$stale[] = $name;
 		}
 	}
@@ -68,8 +96,9 @@ function remember( array $names, callable $fetch ): array {
 		set_transient(
 			cache_key( $name ),
 			array(
-				'at'   => time(),
-				'data' => $known[ $name ],
+				'fetched_at' => time(),
+				'changed_at' => $changed[ $name ],
+				'data'       => $known[ $name ],
 			),
 			KEEP_FOR
 		);
@@ -172,19 +201,24 @@ function log_error( \Throwable $error ): void {
 }
 
 /**
- * Làm cache sản phẩm hết mới, để lần xem sau hỏi lại Shopify. Bản cũ vẫn còn đó để dùng khi Shopify lỗi.
+ * Làm vài mục hết mới, để lần xem sau hỏi lại Shopify. Bản cũ vẫn còn đó để dùng khi Shopify lỗi.
+ *
+ * @param string[] $names Tên mục.
  */
-function flush_products(): void {
-	$names = array( 'catalog' );
-	foreach ( get_catalog() as $item ) {
-		$names[] = 'product:' . $item['handle'];
-	}
-
+function expire( array $names ): void {
 	foreach ( $names as $name ) {
 		$entry = get_transient( cache_key( $name ) );
 		if ( is_array( $entry ) ) {
-			set_transient( cache_key( $name ), array( 'at' => 0 ) + $entry, KEEP_FOR );
+			set_transient( cache_key( $name ), array( 'changed_at' => time() ) + $entry, KEEP_FOR );
 		}
 	}
+	delete_transient( cache_key( 'down' ) );
+}
+
+/**
+ * Làm mọi mục hết mới.
+ */
+function flush_products(): void {
+	set_transient( cache_key( 'flushed' ), time(), KEEP_FOR );
 	delete_transient( cache_key( 'down' ) );
 }

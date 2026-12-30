@@ -59,8 +59,32 @@ class Shop_Command {
 		if ( ! array_filter( array_column( $catalog, 'ingredients' ) ) ) {
 			WP_CLI::warning( 'Không đọc được thành phần của sản phẩm. Bật quyền đọc metaobject (unauthenticated_read_metaobjects) cho storefront trong kênh Headless.' );
 		}
+		$this->check_app();
+
 		if ( ! $missing ) {
 			WP_CLI::success( 'Kết nối tốt, đủ mọi sản phẩm mẫu.' );
+		}
+	}
+
+	/**
+	 * App dùng để đồng bộ: có cấp được token không và có đủ quyền không.
+	 */
+	private function check_app(): void {
+		if ( ! Admin_Client::is_configured() ) {
+			WP_CLI::log( 'App đồng bộ: chưa có SHOPIFY_CLIENT_ID và SHOPIFY_CLIENT_SECRET. Tạp chí và giỏ hàng vẫn chạy, chỉ chưa có phần đồng bộ.' );
+			return;
+		}
+
+		try {
+			$data = ( new Admin_Client() )->query( '{ currentAppInstallation { app { title } accessScopes { handle } } }' )['currentAppInstallation'];
+		} catch ( Shopify_Exception $error ) {
+			WP_CLI::warning( 'App đồng bộ: ' . $error->getMessage() );
+			return;
+		}
+
+		WP_CLI::log( 'App đồng bộ: ' . $data['app']['title'] );
+		if ( ! in_array( 'write_products', array_column( $data['accessScopes'], 'handle' ), true ) ) {
+			WP_CLI::warning( 'App chưa có quyền write_products. Chạy lại npm run sync, rồi đồng ý quyền mới trong trang quản trị cửa hàng.' );
 		}
 	}
 }

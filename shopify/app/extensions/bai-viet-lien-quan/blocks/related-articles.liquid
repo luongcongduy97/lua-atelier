@@ -1,0 +1,41 @@
+{% comment %}
+  Các bài trên tạp chí có nhắc tới sản phẩm đang xem. Danh sách nằm trong metafield của chính sản
+  phẩm, nên khối này không gọi mạng và không cần JavaScript. Không có bài nào thì không in gì.
+{% endcomment %}
+
+{%- assign articles = product.metafields['$app'].related_articles.value -%}
+
+{% if articles.size > 0 %}
+  <section class="lua-articles" aria-labelledby="lua-articles-{{ block.id }}">
+    <h2 id="lua-articles-{{ block.id }}">{{ block.settings.heading | escape }}</h2>
+    <ul>
+      {% for article in articles %}
+        <li>
+          <a href="{{ article.url | escape }}">{{ article.title | escape }}</a>
+          <span>{{ article.kind | escape }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% elsif request.design_mode %}
+  <p>{{ 'related_articles.empty' | t }}</p>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:related_articles.name",
+  "target": "content",
+  "stylesheet": "related-articles.css",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:related_articles.heading",
+      "default": "Đọc trước khi mua"
+    }
+  ]
+}
+{% endschema %}

@@ -459,3 +459,95 @@ Mã tự xem cột nào trong bảng là khoảng số, ví dụ "80–84", thì
 1. Trong `quiz.php`, đổi `SENSITIVE_FROM` thành `3` rồi chạy `npm test`. Test nào hỏng? Theo bạn mức nào hợp lý hơn?
 2. Thêm một điểm bấm cho bộ Gác trà trong trang quản trị, đặt ngay cạnh điểm có sẵn. Nhãn dời đi đâu?
 3. Trong `size-finder.test.mjs`, viết thêm một test cho thắt lưng với vòng cạp 74,5 cm. Bạn đoán ra size nào trước khi chạy?
+
+## Giai đoạn 5: Đồng bộ
+
+Trạng thái: đã chạy toàn tuyến với cửa hàng mô phỏng theo lược đồ API thật. File cấu hình app và khối hiển thị đã qua bước kiểm tra của Shopify CLI. **Chưa thử với app thật, địa chỉ công khai thật và webhook thật.**
+
+### Đã làm gì
+
+- Shopify báo cho tạp chí: `POST /wp-json/lua/v1/shopify`, kiểm tra chữ ký HMAC, bỏ qua tin trùng, làm mới đúng sản phẩm vừa đổi.
+- Tạp chí báo cho Shopify: đăng, sửa, gỡ bài thì mục **Đọc trước khi mua** trên trang sản phẩm đổi theo.
+- App Shopify không có máy chủ: một file cấu hình và một theme app extension.
+- `npm run sync`: một lệnh lo địa chỉ công khai, quyền, webhook và đưa app lên.
+- 12 test PHP và 5 test JavaScript mới.
+
+### Nên đọc mã theo thứ tự này
+
+1. `wordpress/plugin/includes/shopify/webhook.php`: `is_valid_signature()` trước, rồi `verify_webhook()`.
+2. `wordpress/plugin/tests/WebhookTest.php`: các kiểu chữ ký sai.
+3. `wordpress/plugin/includes/shopify/products.php`: `is_fresh()`, ba câu quyết định cache còn mới hay không.
+4. `wordpress/plugin/includes/shopify/related-articles.php`: từ lúc lưu bài tới lúc gửi sang Shopify.
+5. `shopify/app/app.template.toml` và `extensions/bai-viet-lien-quan/blocks/related-articles.liquid`.
+6. `shopify/scripts/webhook-gate.mjs`: vì sao không mở thẳng WordPress ra internet.
+
+### Vì sao
+
+**HMAC hoạt động thế nào?** Shopify và plugin cùng giữ một bí mật là Client secret. Shopify trộn nội dung tin với bí mật đó, băm ra một chuỗi rồi gửi kèm. Plugin làm lại y hệt và so hai chuỗi. Người ngoài không có bí mật nên không tạo được chuỗi đúng, và sửa một chữ trong nội dung thì chuỗi cũng sai.
+
+**Vì sao phải tính trên nội dung gốc?** Giải mã JSON rồi mã hóa lại thì ý nghĩa giữ nguyên nhưng cách viết đổi: thêm bớt khoảng trắng, chữ "ổ" thành `\u1ed5`. HMAC tính trên từng byte nên sẽ báo sai. Đây là lỗi hay gặp nhất khi làm webhook.
+
+**Vì sao không lấy luôn giá trong tin báo?** Lấy luôn thì nhanh hơn một lượt gọi. Nhưng hai tin có thể tới ngược thứ tự, và giá cũ sẽ đè giá mới. Coi tin báo chỉ là tiếng gõ cửa "có thay đổi đấy", rồi tự đi hỏi giá, thì thứ tự không còn quan trọng.
+
+**Vì sao cần cổng gác?** Webhook cần một địa chỉ công khai trỏ vào máy mình. Nhưng WordPress trên máy dùng tài khoản `admin`, mật khẩu `password`. Mở cả trang ra ngoài là mời người lạ vào trang quản trị. Cổng gác chỉ cho đúng một đường đi qua.
+
+**Vì sao trang sản phẩm không gọi sang WordPress để lấy bài viết?** Làm vậy thì trang bán hàng chậm theo tạp chí, và tạp chí sập là trang bán hàng lỗi theo. Ghi sẵn danh sách vào sản phẩm thì Shopify tự có đủ mọi thứ.
+
+### Lỗi đã gặp
+
+| Hiện tượng | Nguyên nhân | Bài học |
+|---|---|---|
+| Tin xóa sản phẩm có thể xử lý chậm quá 5 giây | Bản đầu phải hỏi danh mục từ Shopify trước khi làm mới | Trong webhook, làm ít nhất có thể rồi trả lời ngay |
+| CLI từ chối cấu hình app dù viết đúng tài liệu | Thiếu mục `[auth]`, tài liệu không ghi là bắt buộc | Tìm cách kiểm tra được càng sớm càng tốt. `app build` làm việc này mà không cần đăng nhập |
+| Test báo sai dù mã đúng | Test đọc giá trong cùng một giây với lúc xóa cache, và dùng lại mã tin cũ | Test cũng là mã, cũng có lỗi. Xem kỹ trước khi sửa mã chính theo nó |
+| Đẩy theme sẽ xóa khối app vừa thêm | Trình sửa theme lưu khối vào `templates/product.json`, lệnh đẩy ghi đè file đó | Biết file nào do người viết mã giữ, file nào do chủ cửa hàng giữ |
+
+### Câu hỏi phỏng vấn
+
+<details>
+<summary>1. Làm sao biết webhook đến từ Shopify?</summary>
+
+Tính HMAC-SHA256 trên nội dung gốc với Client secret, mã hóa base64, so với header `X-Shopify-Hmac-Sha256` bằng `hash_equals`. Sai thì trả 401. Thiếu secret thì trả 500 chứ không bỏ qua bước kiểm tra, vì "tạm bỏ qua" rất dễ bị quên và thành lỗ hổng.
+</details>
+
+<details>
+<summary>2. Vì sao dùng hash_equals mà không dùng dấu ===?</summary>
+
+`===` dừng ngay ở ký tự sai đầu tiên. Đo thời gian trả lời đủ nhiều lần thì đoán được đã đúng tới ký tự thứ mấy, rồi dò dần ra chữ ký. `hash_equals` luôn so hết chuỗi nên thời gian không nói lên điều gì.
+</details>
+
+<details>
+<summary>3. Shopify gửi cùng một tin hai lần thì sao?</summary>
+
+Mỗi tin có mã riêng trong `X-Shopify-Webhook-Id`, plugin nhớ mã trong một ngày và bỏ qua tin trùng. Nhưng thứ đáng tin hơn là thiết kế: làm mới cache hai lần cũng chỉ như một lần. Thao tác như vậy gọi là idempotent.
+</details>
+
+<details>
+<summary>4. Webhook bị mất thì dữ liệu sai mãi à?</summary>
+
+Không. Cache tự hết hạn sau 10 phút nên giá sẽ tự đúng lại. Chiều bài viết thì có `npm run shop:sync` gửi lại toàn bộ. Webhook là để nhanh, không phải để đúng. Hệ thống phải tự lành được khi mất một tin.
+</details>
+
+<details>
+<summary>5. Theme app extension khác gì chèn mã vào theme?</summary>
+
+Mã nằm trong app, không nằm trong theme. Chủ cửa hàng tự thêm, dời hoặc gỡ khối bằng trình sửa theme. Đổi theme thì thêm lại một lần, gỡ app thì khối biến mất, không để lại mã rác. App cũng cập nhật được khối mà không đụng tới theme của ai.
+</details>
+
+<details>
+<summary>6. App của bạn lấy token thế nào?</summary>
+
+Bằng client credentials: gửi Client ID và Client secret, nhận token sống 24 giờ. Cách này chỉ dùng được khi app và cửa hàng cùng một tổ chức, đúng trường hợp nối hệ thống nội bộ. Lưu bài là việc không thường xuyên nên plugin xin token mới mỗi lần, khỏi phải cất token trong database.
+</details>
+
+<details>
+<summary>7. Shopify lỗi đúng lúc người viết bấm Lưu bài thì sao?</summary>
+
+Bài vẫn lưu bình thường, vì việc gửi sang Shopify chạy sau cùng. Lỗi được ghi lại và hiện thành thông báo trong trang quản trị, kèm lệnh để gửi lại. Người viết không được mất bài vì một hệ thống khác hỏng.
+</details>
+
+### Tự luyện
+
+1. Tự tính một chữ ký bằng lệnh `openssl` trong `WebhookTest.php`, đổi một chữ trong nội dung rồi tính lại. Hai chuỗi giống nhau được bao nhiêu ký tự?
+2. Trong `is_valid_signature()`, thêm dòng `$body = json_encode( json_decode( $body ) );` lên đầu rồi chạy `npm test`. Test nào hỏng, và vì sao những test khác vẫn đạt? Nhớ xóa dòng đó đi.
+3. Khi `npm run sync` đang chạy, mở địa chỉ `trycloudflare.com` nó in ra bằng trình duyệt. Bạn thấy gì, và vì sao?

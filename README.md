@@ -4,7 +4,7 @@ Tạp chí làm đẹp và thời trang mà mua hàng được. WordPress lo n�
 
 Dự án học tập và portfolio. Lụa Atelier là thương hiệu hư cấu, mọi sản phẩm và giá đều là dữ liệu mẫu.
 
-**Trạng thái:** xong giai đoạn 1 (WordPress) và 2 (Shopify). Xong giai đoạn 3 (nối hai bên): sản phẩm trong bài viết, giỏ hàng, chuyển sang thanh toán. Giai đoạn 4 đã chạy trên dev store, chờ duyệt: Shop the look, mua trọn bộ, trắc nghiệm da, gợi ý size. Chưa có đồng bộ bằng webhook.
+**Trạng thái:** xong giai đoạn 1 (WordPress) và 2 (Shopify). Xong giai đoạn 3 (nối hai bên): sản phẩm trong bài viết, giỏ hàng, chuyển sang thanh toán. Xong giai đoạn 4: Shop the look, mua trọn bộ, trắc nghiệm da, gợi ý size. Giai đoạn 5 (đồng bộ bằng webhook, bài viết liên quan trên trang sản phẩm) đã viết xong, chờ thử trên dev store.
 
 ## Chạy thử
 
@@ -39,7 +39,7 @@ wordpress/plugin   custom post type, từ điển, nối Shopify, giỏ hàng, n
 wordpress/scripts  chuẩn bị cấu hình trước khi bật WordPress
 shopify/theme      theme Liquid, dựng từ Skeleton
 shopify/data       catalog.json (nguồn của 24 sản phẩm), products.csv, ảnh giữ chỗ
-shopify/scripts    sinh CSV, chuẩn bị dev store
+shopify/scripts    sinh CSV, chuẩn bị dev store, bật đồng bộ
 shopify/app        cấu hình webhook và theme app extension
 docs/              tài liệu
 ```

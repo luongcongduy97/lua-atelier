@@ -11,6 +11,8 @@ use LuaAtelier\Shopify\Shopify_Exception;
 use Lua_Test_Store;
 use PHPUnit\Framework\TestCase;
 
+use function LuaAtelier\Shopify\expire;
+use function LuaAtelier\Shopify\flush_products;
 use function LuaAtelier\Shopify\remember;
 
 final class CacheTest extends TestCase {
@@ -97,5 +99,44 @@ final class CacheTest extends TestCase {
 		$this->assertSame( array( 'a' => null ), $this->read( array( 'a' ), array() ) );
 		$this->assertSame( array( 'a' => null ), $this->read( array( 'a' ), array() ) );
 		$this->assertCount( 1, $this->calls, 'Món không tồn tại cũng phải được nhớ.' );
+	}
+
+	public function test_co_tin_bao_thi_hoi_lai_ngay_nhung_van_giu_ban_cu(): void {
+		$this->read( array( 'a', 'b' ), array( 'a' => 'giá cũ', 'b' => 'b' ) );
+		Lua_Test_Store::$now += 60;
+		expire( array( 'a', 'chưa từng lưu' ) );
+
+		$this->assertSame( array( 'a' => 'giá cũ' ), $this->read_while_down( array( 'a' ) ), 'Shopify lỗi đúng lúc đó thì vẫn còn bản cũ.' );
+		Lua_Test_Store::$now += 31;
+		$this->calls          = array();
+		$this->read( array( 'a', 'b' ), array( 'a' => 'giá mới' ) );
+		$this->assertSame( array( array( 'a' ) ), $this->calls, 'Món khác không bị hỏi lại.' );
+	}
+
+	public function test_api_con_tra_gia_cu_ngay_sau_tin_bao_thi_hoi_lai_mot_lan_nua(): void {
+		$this->read( array( 'a' ), array( 'a' => 'giá cũ' ) );
+		Lua_Test_Store::$now += 60;
+		expire( array( 'a' ) );
+
+		Lua_Test_Store::$now += 2;
+		$this->read( array( 'a' ), array( 'a' => 'giá cũ' ) );
+		Lua_Test_Store::$now += 5;
+		$this->read( array( 'a' ), array( 'a' => 'giá mới' ) );
+		$this->assertCount( 2, $this->calls, 'Trong 20 giây đầu không hỏi dồn dập.' );
+
+		Lua_Test_Store::$now += 15;
+		$this->assertSame( array( 'a' => 'giá mới' ), $this->read( array( 'a' ), array( 'a' => 'giá mới' ) ) );
+		Lua_Test_Store::$now += 500;
+		$this->read( array( 'a' ), array() );
+		$this->assertCount( 3, $this->calls, 'Sau đó trở lại nhịp 10 phút.' );
+	}
+
+	public function test_lam_moi_tat_ca(): void {
+		$this->read( array( 'a', 'b' ), array( 'a' => 1, 'b' => 2 ) );
+		Lua_Test_Store::$now += 60;
+		flush_products();
+		Lua_Test_Store::$now += 1;
+
+		$this->assertSame( array( 'a' => 3, 'b' => 4 ), $this->read( array( 'a', 'b' ), array( 'a' => 3, 'b' => 4 ) ) );
 	}
 }

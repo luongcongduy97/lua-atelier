@@ -14,6 +14,7 @@ namespace {
 	define( 'LUA_SHOPIFY_MODE', 'live' );
 	define( 'SHOPIFY_STORE_DOMAIN', 'lua-test.myshopify.com' );
 	define( 'SHOPIFY_STOREFRONT_PRIVATE_TOKEN', 'token-thu' );
+	define( 'SHOPIFY_CLIENT_SECRET', 'bi-mat-thu' );
 
 	/** Kho tạm, có hạn dùng như transient thật. */
 	final class Lua_Test_Store {
@@ -36,15 +37,36 @@ namespace {
 		return true;
 	}
 
-	/** Chỉ có phần header, đủ cho việc kiểm tra Origin. */
+	function delete_transient( string $name ): bool {
+		unset( Lua_Test_Store::$items[ $name ] );
+
+		return true;
+	}
+
+	/** Chỉ có header và nội dung gốc, đủ cho phần kiểm tra Origin và chữ ký. */
 	class WP_REST_Request {
-		public function __construct( private array $headers = array() ) {}
+		public function __construct( private array $headers = array(), private string $body = '' ) {}
+
+		public function get_body(): string {
+			return $this->body;
+		}
 
 		public function get_header( string $name ): ?string {
 			return $this->headers[ $name ] ?? null;
 		}
 	}
 
+	class WP_REST_Response {
+		public function __construct( public array $data = array() ) {}
+	}
+
+	class WP_Error {
+		public function __construct( public string $code, public string $message, public array $data ) {}
+	}
+
+	function sanitize_title( string $text ): string {
+		return strtolower( preg_replace( '/[^A-Za-z0-9-]+/', '', $text ) );
+	}
 	function __( string $text ): string {
 		return $text;
 	}
@@ -94,4 +116,5 @@ namespace LuaAtelier\Shopify {
 	require_once $includes . 'class-mock-source.php';
 	require_once $includes . 'products.php';
 	require_once $includes . 'cart.php';
+	require_once $includes . 'webhook.php';
 }
