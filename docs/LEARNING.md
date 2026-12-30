@@ -171,7 +171,7 @@ Không. Đó là số đo trong điều kiện giả lập, ở đây còn chạ
 
 ## Giai đoạn 2: Shopify
 
-Trạng thái: mã, dữ liệu và script đã viết xong. Theme mới chạy trên bản mô phỏng, **chưa chạy trên dev store thật**.
+Trạng thái: đã chạy trên dev store thật ngày 30/12/2026. Script tạo đủ dữ liệu, CSV nhập đủ 24 sản phẩm, theme đã đăng, giỏ hàng và thanh toán thử chạy đúng.
 
 ### Đã làm gì
 
@@ -211,17 +211,18 @@ Liquid của Shopify chỉ chạy trên máy chủ của họ. Trước khi có 
 | Chạy script với cửa hàng giả có trạng thái | Sai thứ tự, tạo trùng | Khác biệt so với cửa hàng thật |
 | Máy chủ mô phỏng bằng thư viện Liquid của Shopify | Bố cục, bàn phím, đổi biến thể, giỏ hàng | Thanh toán, trình sửa theme, tốc độ thật |
 
-Không lớp nào thay được việc chạy trên cửa hàng thật.
+Không lớp nào thay được việc chạy trên cửa hàng thật. Lần chạy thật đầu tiên lộ ngay ba lỗi mà cả bốn lớp trên đều bỏ sót, nằm ở ba dòng đầu của bảng dưới.
 
 ### Lỗi đã gặp
 
 | Hiện tượng | Nguyên nhân | Bài học |
 |---|---|---|
+| Menu gãy thành hai dòng ở màn hình 900 đến 1300px | Chỉ thử ở 820 và 1440px, bỏ qua khoảng giữa | Kéo cửa sổ từ hẹp tới rộng để tìm chỗ vỡ. Đặt mốc chuyển bố cục theo nội dung, không theo tên thiết bị |
+| Script dừng ở `custom.ingredients` khi chạy trên cửa hàng thật | Tài liệu cho phép chỉ định metaobject bằng tên kiểu, cửa hàng thật chỉ nhận ID | Đúng lược đồ chưa chắc chạy được. Script chạy lại được nên chỉ cần sửa rồi chạy tiếp |
+| Script dừng vì không sửa được chính sách bảo mật | Shopify bật sẵn chính sách tự động ở cửa hàng mới | Phân biệt việc bắt buộc và việc phụ. Việc phụ hỏng thì báo rồi đi tiếp |
 | `theme check` báo lỗi thẻ `doc` | `{% doc %}` chỉ dùng trong block và snippet, không dùng trong section | Đọc thông báo lỗi trước khi tìm trên mạng |
 | Link Tìm kiếm chen vỡ đầu trang điện thoại | Hai luật CSS cùng nhắm một phần tử, luật cụ thể hơn thắng | Hiểu độ ưu tiên (specificity) trước khi thêm `!important` |
 | Ô tìm kiếm tràn ngang ở màn hình 320px | Cột của grid không tự hẹp hơn nội dung | Dùng `minmax(0, 1fr)` thay cho cột mặc định |
-| Script dừng ở `custom.ingredients` khi chạy trên cửa hàng thật | Tài liệu cho phép chỉ định metaobject bằng tên kiểu, cửa hàng thật chỉ nhận ID | Đúng lược đồ chưa chắc chạy được. Script chạy lại được nên chỉ cần sửa rồi chạy tiếp |
-| Script dừng vì không sửa được chính sách bảo mật | Shopify bật sẵn chính sách tự động ở cửa hàng mới | Phân biệt việc bắt buộc và việc phụ. Việc phụ hỏng thì báo rồi đi tiếp |
 | Hướng dẫn trên mạng dùng `ruleSet` cho bộ sưu tập | API đã đổi sang `sources` | API có phiên bản thì tài liệu cũng phải đúng phiên bản |
 
 ### Câu hỏi phỏng vấn

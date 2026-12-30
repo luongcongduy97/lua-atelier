@@ -163,8 +163,8 @@ a {
 	padding: 0;
 }
 
-/* WordPress mở menu ngang từ 600px, nhưng bốn mục tiếng Việt cần khoảng 900px. */
-@media (max-width: 899px) {
+/* WordPress mở menu ngang từ 600px, nhưng bốn mục tiếng Việt cùng tên trang nằm giữa cần khoảng 1100px. */
+@media (max-width: 1099px) {
 	.lua-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
 		display: flex;
 	}

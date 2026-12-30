@@ -4,7 +4,7 @@ Tạp chí làm đẹp và thời trang mà mua hàng được. WordPress lo n�
 
 Dự án học tập và portfolio. Lụa Atelier là thương hiệu hư cấu, mọi sản phẩm và giá đều là dữ liệu mẫu.
 
-**Trạng thái:** xong giai đoạn 1 (WordPress). Giai đoạn 2 (Shopify) đã viết xong theme, dữ liệu 24 sản phẩm và script, nhưng chưa chạy trên cửa hàng thật. Chưa nối hai bên, chưa có giỏ hàng trên tạp chí, trắc nghiệm da và điểm bấm Shop the look.
+**Trạng thái:** xong giai đoạn 1 (WordPress). Giai đoạn 2 (Shopify) đã chạy trên dev store: 24 sản phẩm, theme đã đăng, đặt được đơn thử; đang chờ duyệt. Chưa nối hai bên, chưa có giỏ hàng trên tạp chí, trắc nghiệm da và điểm bấm Shop the look.
 
 ## Chạy thử
 

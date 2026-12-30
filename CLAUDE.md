@@ -47,5 +47,6 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - `shopify store auth` và `shopify store execute` chạy Admin GraphQL bằng phiên đăng nhập, không cần token. Dùng qua `npm run shopify:login` và `npm run shopify:setup`.
 - Admin API 2026-10: bộ sưu tập dùng `sources`, không dùng `ruleSet`. Lược đồ để kiểm tra truy vấn: `https://shopify.dev/admin-graphql-direct-proxy/2026-10`, không cần đăng nhập.
 - Sửa sản phẩm trong `shopify/data/catalog.json` rồi chạy `npm run shopify:csv`. Không sửa tay `products.csv`.
+- Khi kiểm tra giao diện, thử cả 1024 và 1280px, không chỉ 390 và 1440px. Menu ngang cần từ 1260px ở Shopify (năm mục) và 1100px ở WordPress (bốn mục; thêm "Cửa hàng" thì nâng lên 1260px).
 - `{% doc %}` không dùng được trong section, chỉ trong block và snippet. Sửa theme xong chạy `npm run shopify:check`.
 - Metafield trỏ tới metaobject phải khai `metaobject_definition_id`. Tài liệu có ghi `metaobject_definition_type`, nhưng dev store thật từ chối với lỗi "Validations require that you select a metaobject" (28/12/2026).

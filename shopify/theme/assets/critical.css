@@ -203,16 +203,37 @@ textarea {
     min-height: 80px;
   }
 
+  .header__brand {
+    font-size: 32px;
+  }
+}
+
+/*
+ * Năm mục tiếng Việt cùng tên cửa hàng nằm giữa cần khoảng 1260px. Hẹp hơn thì dùng nút Menu,
+ * nếu không từng mục sẽ gãy thành hai dòng.
+ */
+@media (min-width: 1260px) {
   .header__nav,
   .header__tools .header__search {
     display: block;
   }
 
+  .header__nav ul {
+    gap: 18px;
+  }
+
+  .header__nav a,
+  .header__tools a {
+    white-space: nowrap;
+  }
+
   .header > .header__toggle {
     display: none;
   }
+}
 
-  .header__brand {
-    font-size: 32px;
+@media (min-width: 1400px) {
+  .header__nav ul {
+    gap: 26px;
   }
 }

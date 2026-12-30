@@ -82,7 +82,7 @@ Theme, dữ liệu và script đã viết xong. Phần này chỉ bạn làm đ�
 - [ ] Vào **Settings → Languages**: đặt **Tiếng Việt** làm ngôn ngữ chính.
 - [ ] Vào **Settings → Payments** (Cài đặt → Thanh toán): ở mục **Payment providers** (Nhà cung cấp dịch vụ thanh toán) bấm **Choose a provider** (Chọn nhà cung cấp), gõ `Bogus` vào ô tìm kiếm, chọn **Test payment gateway** rồi bấm **Activate**. Không gõ thì không thấy, vì Shopify ẩn cổng này khỏi danh sách.
 
-  Khi đặt đơn thử, nhập số thẻ `1` (thành công), `2` (bị từ chối) hoặc `3` (cổng thanh toán lỗi), tên trên thẻ `Test payment gateway`, CVV `111` và ngày hết hạn bất kỳ trong tương lai. Đừng nhập thẻ thật.
+  Khi đặt đơn thử, nhập số thẻ `1` (thành công), `2` (bị từ chối) hoặc `3` (cổng thanh toán lỗi), tên trên thẻ `Test payment gateway`, CVV `111` và ngày hết hạn bất kỳ trong tương lai. Đừng nhập thẻ thật, và dùng tên, địa chỉ, số điện thoại giả.
 
 ### 2. Nối dự án với cửa hàng
 
@@ -126,10 +126,16 @@ Lệnh in ra một địa chỉ `http://127.0.0.1:9292`. Sửa file trong `shopi
 
 Lệnh sẽ hỏi mật khẩu xem cửa hàng, lấy ở **Online Store → Preferences** (Cửa hàng trực tuyến → Tùy chọn). Ô nhập trong Terminal che ký tự nên rất dễ gõ nhầm. Chép mật khẩu vào dòng `SHOPIFY_FLAG_STORE_PASSWORD=` trong `.env` thì lệnh không hỏi nữa.
 
-Ưng rồi thì đẩy lên. Chọn tạo theme mới, sau đó vào **Online Store → Themes** bấm **Publish**:
+Bản xem thử bị xóa sau bảy ngày không dùng. Ưng rồi thì lưu theme lên cửa hàng, sau đó vào **Online Store → Themes** bấm **Publish**. Chưa đăng thì địa chỉ chính vẫn hiện theme mặc định của Shopify:
 
 ```bash
-npm run shopify:push
+npm run shopify:push -- --unpublished --theme "Lua Atelier"
+```
+
+Những lần sau, sửa theme xong thì cập nhật thẳng theme đang chạy:
+
+```bash
+npm run shopify:push -- --theme "Lua Atelier" --allow-live
 ```
 
 | Lệnh | Việc |
