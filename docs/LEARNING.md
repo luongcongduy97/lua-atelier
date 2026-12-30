@@ -462,7 +462,7 @@ Mã tự xem cột nào trong bảng là khoảng số, ví dụ "80–84", thì
 
 ## Giai đoạn 5: Đồng bộ
 
-Trạng thái: đã chạy toàn tuyến với cửa hàng mô phỏng theo lược đồ API thật. File cấu hình app và khối hiển thị đã qua bước kiểm tra của Shopify CLI. **Chưa thử với app thật, địa chỉ công khai thật và webhook thật.**
+Trạng thái: đã chạy trên dev store thật với app thật. Chủ dự án tự thử và xác nhận: đổi giá trên Shopify thì bài viết đổi theo, cửa sổ `npm run sync` báo đã nhận tin, trang sản phẩm có mục **Đọc trước khi mua**. Chữ ký sai bị trả 401 thì mới thử trên máy, bằng test tự động và cửa hàng mô phỏng.
 
 ### Đã làm gì
 
