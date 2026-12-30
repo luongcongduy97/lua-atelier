@@ -8,13 +8,14 @@
     "wp-content/plugins/lua-atelier": "./wordpress/plugin",
     "wp-content/themes/lua-atelier": "./wordpress/theme",
     "wp-content/uploads": "./.wp-data/uploads",
-    "wp-content/languages": "./.wp-data/languages"
+    "wp-content/lua-data": "./.wp-data"
   },
   "config": {
     "WP_DEBUG": true,
     "WP_DEBUG_LOG": true,
     "SCRIPT_DEBUG": false,
-    "WP_DEVELOPMENT_MODE": "theme"
+    "WP_DEVELOPMENT_MODE": "theme",
+    "WP_LANG_DIR": "/var/www/html/wp-content/lua-data/languages"
   },
   "lifecycleScripts": {
     "afterStart": "npm run activate"

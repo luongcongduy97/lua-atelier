@@ -551,3 +551,44 @@ Bài vẫn lưu bình thường, vì việc gửi sang Shopify chạy sau cùng.
 1. Tự tính một chữ ký bằng lệnh `openssl` trong `WebhookTest.php`, đổi một chữ trong nội dung rồi tính lại. Hai chuỗi giống nhau được bao nhiêu ký tự?
 2. Trong `is_valid_signature()`, thêm dòng `$body = json_encode( json_decode( $body ) );` lên đầu rồi chạy `npm test`. Test nào hỏng, và vì sao những test khác vẫn đạt? Nhớ xóa dòng đó đi.
 3. Khi `npm run sync` đang chạy, mở địa chỉ `trycloudflare.com` nó in ra bằng trình duyệt. Bạn thấy gì, và vì sao?
+
+## Kết thúc: cho người khác xem được
+
+### Đã làm gì
+
+- README có ảnh, sơ đồ và các bước chạy thử không cần tài khoản Shopify.
+- [DEMO.md](DEMO.md): kịch bản quay video. [CV.md](CV.md): mô tả tiếng Việt và tiếng Anh.
+- Thử lại từ đầu như một người lạ: tải mã từ GitHub, làm đúng từng lệnh trong README.
+
+### Lỗi đã gặp
+
+| Hiện tượng | Nguyên nhân | Bài học |
+|---|---|---|
+| Người chạy từ đầu thấy "đọc 2 minutes" giữa trang tiếng Việt | Thư mục ngôn ngữ gắn thẳng vào Docker nên WordPress không xóa được để cài gói mới. Lỗi có từ giai đoạn 3, máy đã cài sẵn gói thì không thấy | "Chạy được trên máy tôi" chưa phải là chạy được. Thử từ một bản tải mới trước khi giao cho ai |
+| Mô tả CV ghi thừa một khối | Đếm bằng trí nhớ | Số nào đưa ra ngoài cũng phải đếm lại từ mã |
+
+### Câu hỏi phỏng vấn chung
+
+<details>
+<summary>1. Kể về dự án trong một phút.</summary>
+
+Lụa Atelier là một tạp chí mà mua hàng được. WordPress giữ bài viết, Shopify giữ sản phẩm và thanh toán. Người đọc thấy sản phẩm ngay trong bài, thêm vào giỏ rồi sang Shopify trả tiền. Hai bên tự đồng bộ: đổi giá trên Shopify thì tạp chí đổi theo, đăng bài mới thì trang sản phẩm có link về bài đó. Tôi chia làm năm giai đoạn, mỗi giai đoạn đều có test và chạy thử trên cửa hàng thật.
+</details>
+
+<details>
+<summary>2. Phần nào khó nhất?</summary>
+
+Làm cho hai hệ thống phụ thuộc nhau mà không kéo nhau sập. Shopify có thể chậm, lỗi hoặc gửi tin trùng. Cách giải quyết là mỗi bên giữ đủ thứ để tự chạy: tạp chí có bản cache, trang sản phẩm có sẵn danh sách bài viết. Kết nối chỉ làm dữ liệu mới hơn, không phải điều kiện để trang hiện ra.
+</details>
+
+<details>
+<summary>3. Nếu đưa lên chạy thật thì còn thiếu gì?</summary>
+
+Máy chủ có HTTPS và tên miền riêng, để webhook có địa chỉ cố định. Cache đối tượng như Redis thay cho transient trong database. Theo dõi lỗi, sao lưu, và giới hạn số lượt gọi vào giỏ hàng. Ảnh thật thay cho ảnh giữ chỗ. Và kiểm tra với trình đọc màn hình, Safari cùng vài điện thoại thật.
+</details>
+
+<details>
+<summary>4. Nếu làm lại, bạn sẽ đổi điều gì?</summary>
+
+Thử từ một bản tải mới ngay ở giai đoạn đầu, và lặp lại sau mỗi giai đoạn. Hai lỗi nặng nhất, mất ảnh và mất gói ngôn ngữ, đều chỉ lộ ra khi dựng lại từ đầu.
+</details>

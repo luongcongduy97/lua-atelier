@@ -45,6 +45,7 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - Khai báo `@font-face`: file `latin-ext` đứng trước `vietnamese`, nếu không trang tiếng Việt sẽ tải thêm 174KB.
 - Khối chỉ đọc dữ liệu thì viết bằng PHP với `autoRegister`, không cần build.
 - Cấu hình wp-env đổi (kể cả `.wp-env.override.json`) thì wp-env **xóa thư mục WordPress rồi tải lại** và đặt lại đường dẫn. Vì vậy `uploads` và `languages` nằm trong `.wp-data`, và `npm start` chạy `wp lua permalinks`. Cài plugin bằng trang quản trị sẽ mất, phải khai trong `.wp-env.json`.
+- Không gắn (map) thẳng `wp-content/languages`: WordPress xóa thư mục này trước khi cài gói ngôn ngữ, mà thư mục đang gắn thì không xóa được. Gắn `.wp-data` vào `wp-content/lua-data` rồi trỏ `WP_LANG_DIR` vào trong đó.
 - Script chạy ở trang ngoài (`assets/cart.js`) là ES module dùng Interactivity API, không cần build. Chỉ `src/` mới cần.
 - Đổi dạng dữ liệu sản phẩm thì tăng `VERSION` trong `lua-atelier.php`: phiên bản nằm trong khóa cache, không tăng thì trang đọc bản cũ thiếu trường.
 - SVG có `vector-effect: non-scaling-stroke` thì `pathLength` và nét đứt tính theo pixel màn hình, hiệu ứng vẽ nét sẽ đứt đoạn. Dùng `viewBox` đúng tỉ lệ ảnh.
