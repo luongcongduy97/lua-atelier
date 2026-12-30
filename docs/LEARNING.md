@@ -557,7 +557,7 @@ Bài vẫn lưu bình thường, vì việc gửi sang Shopify chạy sau cùng.
 ### Đã làm gì
 
 - README có ảnh, sơ đồ và các bước chạy thử không cần tài khoản Shopify.
-- [DEMO.md](DEMO.md): kịch bản quay video. [CV.md](CV.md): mô tả tiếng Việt và tiếng Anh.
+- [DEMO.md](DEMO.md): kịch bản quay video. Mô tả cho CV gửi riêng, không để trong repo công khai.
 - Thử lại từ đầu như một người lạ: tải mã từ GitHub, làm đúng từng lệnh trong README.
 
 ### Lỗi đã gặp
