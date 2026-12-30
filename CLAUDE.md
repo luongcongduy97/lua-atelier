@@ -19,6 +19,7 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - `docs/LEARNING.md` mỗi giai đoạn có: đã làm gì, vì sao, vài câu hỏi phỏng vấn kèm đáp án.
 - Tra tài liệu chính thức mới nhất trước khi dùng API hoặc lệnh, không dựa vào trí nhớ.
 - Báo cáo đúng sự thật: việc nào chưa kiểm tra thì nói là chưa.
+- Khi chỉ chủ dự án thao tác, mỗi bước ghi rõ đang ở **trang nào** (kèm địa chỉ), bấm **nút nào, ở vị trí nào**, và thấy gì thì là đúng. Đừng viết tắt kiểu "vào Settings của app".
 
 ## Yêu cầu kỹ thuật
 

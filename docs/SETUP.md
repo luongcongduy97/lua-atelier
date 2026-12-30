@@ -268,7 +268,7 @@ Shopify admin không còn cho tạo custom app. Các hướng dẫn cũ kiểu "
 
 - [ ] Trong [Dev Dashboard](https://dev.shopify.com/dashboard/), chọn **Apps → Create app**. Nếu trang hỏi cách tạo thì chọn **Start from Dev Dashboard**. Điền **App name** là `lua-atelier-sync`, các ô khác giữ nguyên, bấm **Create app**. Địa chỉ, quyền và webhook do lệnh ở bước 2 điền.
 - [ ] Mở mục **Stores** ở menu trái, kiểm tra có dev store của bạn. App và cửa hàng phải nằm trong cùng một tổ chức.
-- [ ] Vào **Settings** của app, chép **Client ID** và **Client secret** vào hai dòng `SHOPIFY_CLIENT_ID=` và `SHOPIFY_CLIENT_SECRET=` trong `.env`. Ai có Client secret thì sửa được sản phẩm của bạn, nên đừng gửi cho ai và che đi khi chụp màn hình.
+- [ ] Vẫn ở Dev Dashboard: bấm **Apps** ở menu trái, bấm vào `lua-atelier-sync`, rồi bấm **Settings** trong menu của app. Khung **Credentials** nằm trên cùng. Bấm biểu tượng chép cạnh từng mã, đừng bấm **Rotate** vì nút đó đổi mã mới. Dán **Client ID** và **Client secret** vào hai dòng `SHOPIFY_CLIENT_ID=` và `SHOPIFY_CLIENT_SECRET=` trong `.env`. Ai có Client secret thì sửa được sản phẩm của bạn, nên đừng gửi cho ai và che đi khi chụp màn hình.
 
 ### 2. Bật đồng bộ
 
