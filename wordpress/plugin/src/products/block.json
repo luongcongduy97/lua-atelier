@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lua-atelier/products",
+	"title": "Sản phẩm Shopify",
+	"category": "theme",
+	"icon": "cart",
+	"description": "Hiện sản phẩm của cửa hàng trong bài viết, kèm giá và nút thêm vào giỏ.",
+	"keywords": [ "shopify", "san pham", "cua hang", "product" ],
+	"textdomain": "lua-atelier",
+	"attributes": {
+		"products": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"handle": { "type": "string" },
+					"title": { "type": "string" }
+				}
+			},
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js"
+}

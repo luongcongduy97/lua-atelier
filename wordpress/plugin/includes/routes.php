@@ -51,3 +51,27 @@ function redirect_old_guide_url(): void {
 	}
 }
 add_action( 'template_redirect', __NAMESPACE__ . '\redirect_old_guide_url' );
+
+/**
+ * Đường dẫn bài viết và chuyên mục theo sitemap.
+ */
+function set_permalinks(): void {
+	global $wp_rewrite;
+
+	$wp_rewrite->set_permalink_structure( '/bai-viet/%postname%/' );
+	$wp_rewrite->set_category_base( 'chuyen-muc' );
+}
+
+/**
+ * Lệnh `wp lua permalinks`, chạy sau mỗi lần `npm start`.
+ *
+ * Khi cấu hình đổi, wp-env đặt đường dẫn về dạng /năm/tháng/ngày/. Chỉ sửa đúng trường hợp đó:
+ * bạn tự chọn kiểu đường dẫn khác thì lệnh này không đụng tới.
+ */
+function restore_permalinks(): void {
+	if ( '/%year%/%monthnum%/%day%/%postname%/' === get_option( 'permalink_structure' ) ) {
+		set_permalinks();
+		flush_rewrite_rules();
+		\WP_CLI::success( 'Đã đặt lại đường dẫn theo sitemap.' );
+	}
+}

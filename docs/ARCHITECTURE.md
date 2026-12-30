@@ -62,7 +62,9 @@ sequenceDiagram
 ```
 
 - HTML render ở server, nên máy tìm kiếm đọc được và trang không giật khi tải.
-- Một bài có nhiều sản phẩm thì gộp vào một truy vấn GraphQL.
+- Một bài có nhiều sản phẩm thì gộp vào một truy vấn GraphQL, kể cả khi chúng nằm ở nhiều khối.
+- Shopify vừa lỗi thì nghỉ 30 giây rồi mới hỏi lại, để chỉ một lượt xem phải chờ 3 giây.
+- Phân biệt "cửa hàng không có món này" (ẩn đi) với "chưa hỏi được Shopify" (hiện tên và link đã lưu).
 - Không có cả bản cũ thì block hiện tên và link đã lưu trong bài. Bài viết không bao giờ vỡ vì Shopify.
 
 ### Giỏ hàng và thanh toán
@@ -83,7 +85,10 @@ sequenceDiagram
     K->>O: Chuyển sang Shopify
 ```
 
-- Mã giỏ của Shopify có phần `key` bí mật. Tài liệu yêu cầu coi nó như mật khẩu, nên JavaScript không được đọc.
+- Mã giỏ của Shopify có phần `key` bí mật. Tài liệu yêu cầu coi nó như mật khẩu, nên JavaScript không được đọc và REST không bao giờ trả về mã này.
+- Cookie thứ hai, `lua_cart_count`, chỉ chứa số món và JavaScript đọc được. Nhờ nó, đầu trang hiện "Giỏ (2)" mà không tốn lượt gọi nào.
+- Mã giỏ hết hạn (sau khi mua xong hoặc để lâu) thì plugin tự mở giỏ mới.
+- Giao diện dùng Interactivity API. Ngăn kéo, nút trên đầu trang và trang `/gio-hang/` chung một trạng thái.
 - `checkoutUrl` chỉ lấy khi khách bấm thanh toán, đúng khuyến nghị của Shopify.
 - "Mua trọn bộ" là một lần `cartLinesAdd` với nhiều dòng. Món hết hàng được báo tên, các món còn lại vẫn vào giỏ.
 
@@ -143,7 +148,7 @@ Chi tiết khi hiện thực ở giai đoạn 1:
 - Loại da không có trang riêng. Link của nó là từ điển đã lọc: `/thanh-phan/?loai-da=kho`. Lọc theo chữ: `?chu=đ`.
 - Cẩm nang nằm ở `/cam-nang/`, các dạng bài khác ở `/dang-bai/{slug}/`.
 
-Plugin có tám khối (block) chỉ viết bằng PHP, không cần bước build:
+Khối `lua-atelier/products` (Sản phẩm Shopify) có ô chọn sản phẩm nên cần build bằng `@wordpress/scripts`. Trong bài chỉ lưu handle và tên, giá lấy lúc xem. Mười một khối còn lại chỉ viết bằng PHP, không cần build:
 
 | Khối `lua-atelier/…` | Hiện gì |
 |---|---|
@@ -152,6 +157,18 @@ Plugin có tám khối (block) chỉ viết bằng PHP, không cần bước bui
 | `look-items` | Tên món đồ trong bộ ảnh, lấy từ `lua_hotspots` |
 | `section-nav` | Chuyên mục con |
 | `image-credit`, `image-credits-list` | Nguồn của một ảnh, và danh sách ở trang Nguồn ảnh |
+| `ingredient-products` | Sản phẩm có chứa thành phần đang xem |
+| `cart-button`, `cart` | Nút giỏ trên đầu trang, và giỏ hàng đầy đủ |
+
+REST của plugin, tất cả nằm dưới `/wp-json/lua/v1`:
+
+| Đường dẫn | Việc | Ai gọi được |
+|---|---|---|
+| `GET /cart` | Đọc giỏ, kèm nonce mới | Khách, cùng trang |
+| `POST /cart/lines` | Thêm một hoặc nhiều dòng | Khách, có nonce và Origin đúng |
+| `PATCH /cart/lines` | Đổi số lượng, 0 là bỏ | Như trên |
+| `POST /cart/checkout` | Lấy địa chỉ thanh toán | Như trên |
+| `GET /products` | Danh mục cho ô chọn sản phẩm | Người có quyền `edit_posts` |
 
 ### Shopify
 
@@ -179,6 +196,7 @@ Dữ liệu đi theo một chiều:
 
 ```
 shopify/data/catalog.json ─┬─ build-csv.mjs ──── products.csv ─── nhập tay vào Shopify
+                           ├─ build-mock.mjs ─── wordpress/plugin/data/products.json (dữ liệu giả)
                            └─ setup-store.mjs ─┬─ metaobject, metafield, bộ sưu tập, menu
 wordpress/plugin/seed/ingredients.json ────────┘
 ```
@@ -227,25 +245,27 @@ Chăm sóc da có 6 món để trắc nghiệm cho ra bốn chu trình khác nha
 
 ## 4. Dữ liệu giả và dữ liệu thật
 
-Plugin có một interface `Product_Source` với hai lớp:
+Plugin có hai interface, `Product_Source` và `Cart_Source`, với hai lớp cùng hiện thực cả hai:
 
-- `Mock_Source`: đọc file JSON trong plugin.
-- `Storefront_Source`: gọi Shopify.
+- `Mock_Source`: đọc file JSON trong plugin, giỏ hàng nằm trong transient.
+- `Storefront_Source`: gọi Shopify qua `Storefront_Client`.
 
-Phần còn lại của plugin không biết đang dùng lớp nào. `LUA_SHOPIFY_MODE=auto` tự chọn theo việc có token hay không. File JSON và `products.csv` được sinh từ **cùng một nguồn**, nên không lệch nhau.
+Phần còn lại của plugin không biết đang dùng lớp nào. Mã nằm trong `wordpress/plugin/includes/shopify`. `LUA_SHOPIFY_MODE=auto` tự chọn theo việc có token hay không. File JSON và `products.csv` được sinh từ **cùng một nguồn**, nên không lệch nhau.
 
-Ở chế độ giả, nút thanh toán mở một trang ghi rõ "Bản demo, chưa nối Shopify".
+Ở chế độ giả, nút thanh toán mở một trang ghi rõ "Bản demo, chưa nối Shopify", và menu không có mục Cửa hàng vì chưa có nơi để dẫn tới.
+
+`npm start` chạy `wordpress/scripts/env.mjs` trước: chép bốn biến từ `.env` sang `.wp-env.override.json`, và giữ ảnh tải lên cùng gói ngôn ngữ trong `.wp-data`. Lý do có `.wp-data`: mỗi khi cấu hình đổi, wp-env xóa cả thư mục WordPress rồi tải lại.
 
 ## 5. Bảo mật
 
 | Chỗ | Cách làm |
 |---|---|
 | Bí mật | Nằm trong `.env`. Một script chép sang `.wp-env.override.json`, cũng không commit. Không gửi token nào xuống trình duyệt. |
-| Storefront API | Dùng private token ở server, kèm header `Shopify-Storefront-Buyer-IP` để Shopify phân biệt từng khách. |
+| Storefront API | Dùng private token ở server, kèm header `Shopify-Storefront-Buyer-IP` để Shopify phân biệt từng khách. Token chỉ được gửi tới tên miền dạng `*.myshopify.com` và không theo chuyển hướng. |
 | Admin API | Token lấy bằng client credentials, hết hạn sau 24 giờ. Plugin tự lấy lại. App chỉ xin `read_products` và `write_products`. |
 | Webhook | HMAC-SHA256 trên nội dung gốc, so sánh bằng `hash_equals`. Thiếu secret thì trả 500, không bỏ qua bước kiểm tra. Chống xử lý trùng bằng `X-Shopify-Webhook-Id`. |
 | REST trong trang quản trị | Nonce và `current_user_can( 'edit_posts' )`. |
-| REST giỏ hàng | Nonce, kiểm tra `Origin`, cookie `HttpOnly; Secure; SameSite=Lax`. Khách chưa đăng nhập dùng chung một nonce, nên nonce một mình là chưa đủ. |
+| REST giỏ hàng | Nonce, kiểm tra `Origin`, cookie `HttpOnly; Secure; SameSite=Lax`. Khách chưa đăng nhập dùng chung một nonce, nên nonce một mình là chưa đủ. Câu trả lời có `Cache-Control: no-store`. |
 | Dữ liệu vào và ra | `sanitize_*` khi nhận, `esc_html`, `esc_url`, `esc_attr`, `wp_kses_post` khi in. |
 
 ## 6. Phiên bản

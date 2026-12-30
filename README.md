@@ -4,7 +4,7 @@ Tạp chí làm đẹp và thời trang mà mua hàng được. WordPress lo n�
 
 Dự án học tập và portfolio. Lụa Atelier là thương hiệu hư cấu, mọi sản phẩm và giá đều là dữ liệu mẫu.
 
-**Trạng thái:** xong giai đoạn 1 (WordPress). Giai đoạn 2 (Shopify) đã chạy trên dev store: 24 sản phẩm, theme đã đăng, đặt được đơn thử; đang chờ duyệt. Chưa nối hai bên, chưa có giỏ hàng trên tạp chí, trắc nghiệm da và điểm bấm Shop the look.
+**Trạng thái:** xong giai đoạn 1 (WordPress) và 2 (Shopify). Giai đoạn 3 (nối hai bên) đã viết xong: sản phẩm trong bài viết, giỏ hàng, chuyển sang thanh toán. Đã thử bằng dữ liệu giả và một cửa hàng mô phỏng, chưa thử với token thật. Chưa có trắc nghiệm da, điểm bấm Shop the look và đồng bộ bằng webhook.
 
 ## Chạy thử
 
@@ -22,7 +22,7 @@ npm start
 npm run seed
 ```
 
-Mở <http://localhost:8888>. Hướng dẫn chi tiết, cách xử lý lỗi và các bước đưa cửa hàng lên Shopify ở [docs/SETUP.md](docs/SETUP.md).
+Mở <http://localhost:8888>. Không cần tài khoản Shopify: chưa có token thì trang dùng dữ liệu giả, giỏ hàng vẫn chạy, nút Thanh toán mở một trang ghi rõ là bản demo. Hướng dẫn chi tiết, cách xử lý lỗi và các bước đưa cửa hàng lên Shopify ở [docs/SETUP.md](docs/SETUP.md).
 
 ## Tài liệu
 
@@ -35,7 +35,8 @@ Mở <http://localhost:8888>. Hướng dẫn chi tiết, cách xử lý lỗi v�
 
 ```
 wordpress/theme    block theme: theme.json, template, pattern, phông chữ
-wordpress/plugin   custom post type, từ điển, khối riêng, nội dung mẫu (seed)
+wordpress/plugin   custom post type, từ điển, nối Shopify, giỏ hàng, nội dung mẫu (seed)
+wordpress/scripts  chuẩn bị cấu hình trước khi bật WordPress
 shopify/theme      theme Liquid, dựng từ Skeleton
 shopify/data       catalog.json (nguồn của 24 sản phẩm), products.csv, ảnh giữ chỗ
 shopify/scripts    sinh CSV, chuẩn bị dev store

@@ -93,8 +93,6 @@ class Seed_Command {
 	 * Cài đặt trang: tên, múi giờ, đường dẫn theo sitemap.
 	 */
 	private function set_options(): void {
-		global $wp_rewrite;
-
 		$options = array(
 			'blogname'               => 'Lụa Atelier',
 			'blogdescription'        => 'Tạp chí làm đẹp và thời trang: cách chọn, cách dùng và những câu chuyện quanh tấm lụa.',
@@ -117,8 +115,7 @@ class Seed_Command {
 			WP_CLI::warning( 'Không tải được gói tiếng Việt. Kiểm tra mạng rồi chạy lại lệnh này.' );
 		}
 
-		$wp_rewrite->set_permalink_structure( '/bai-viet/%postname%/' );
-		$wp_rewrite->set_category_base( 'chuyen-muc' );
+		set_permalinks();
 	}
 
 	/**
@@ -200,7 +197,7 @@ class Seed_Command {
 					WP_CLI::error( "Không nạp được {$image['file']}: " . $id->get_error_message() );
 				}
 				$this->tally( 'created' );
-			} elseif ( $this->force ) {
+			} elseif ( $this->restore_file( $id, $image['file'] ) || $this->force ) {
 				$this->tally( 'updated' );
 			} else {
 				$this->tally( 'kept' );
@@ -231,6 +228,26 @@ class Seed_Command {
 		}
 
 		return $ids;
+	}
+
+	/**
+	 * Chép lại file ảnh nếu nó không còn trên đĩa, ví dụ sau khi wp-env tải lại WordPress.
+	 *
+	 * @param int    $id   ID ảnh.
+	 * @param string $file Tên file trong seed/images.
+	 * @return bool Có phải chép lại hay không.
+	 */
+	private function restore_file( int $id, string $file ): bool {
+		$target = get_attached_file( $id );
+		if ( ! $target || file_exists( $target ) ) {
+			return false;
+		}
+
+		wp_mkdir_p( dirname( $target ) );
+		copy( $this->path( 'images/' . $file ), $target );
+		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $target ) );
+
+		return true;
 	}
 
 	/**

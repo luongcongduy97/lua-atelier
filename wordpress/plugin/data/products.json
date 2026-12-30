@@ -1,0 +1,903 @@
+[
+	{
+		"handle": "sua-rua-mat-gao-nep",
+		"title": "Sữa rửa mặt gạo nếp",
+		"image": {
+			"file": "sua-rua-mat-gao-nep.webp",
+			"alt": "Ảnh giữ chỗ: Sữa rửa mặt gạo nếp"
+		},
+		"ingredients": [
+			"gao-nep",
+			"glycerin",
+			"panthenol",
+			"allantoin"
+		],
+		"skin_types": [
+			"kho",
+			"hon-hop",
+			"nhay-cam"
+		],
+		"routine_step": "lam-sach",
+		"variants": [
+			{
+				"id": "mock:SUA-RUA-MAT-GAO-NEP",
+				"title": "",
+				"price": 320000,
+				"stock": 40,
+				"image": "sua-rua-mat-gao-nep.webp"
+			}
+		]
+	},
+	{
+		"handle": "gel-rua-mat-tra-xanh",
+		"title": "Gel rửa mặt trà xanh",
+		"image": {
+			"file": "gel-rua-mat-tra-xanh.webp",
+			"alt": "Ảnh giữ chỗ: Gel rửa mặt trà xanh"
+		},
+		"ingredients": [
+			"tra-xanh",
+			"glycerin",
+			"allantoin"
+		],
+		"skin_types": [
+			"dau"
+		],
+		"routine_step": "lam-sach",
+		"variants": [
+			{
+				"id": "mock:GEL-RUA-MAT-TRA-XANH",
+				"title": "",
+				"price": 320000,
+				"stock": 40,
+				"image": "gel-rua-mat-tra-xanh.webp"
+			}
+		]
+	},
+	{
+		"handle": "tinh-chat-rau-ma-b5",
+		"title": "Tinh chất rau má B5",
+		"image": {
+			"file": "tinh-chat-rau-ma-b5.webp",
+			"alt": "Ảnh giữ chỗ: Tinh chất rau má B5"
+		},
+		"ingredients": [
+			"rau-ma",
+			"panthenol",
+			"hyaluronic-acid",
+			"glycerin"
+		],
+		"skin_types": [
+			"kho",
+			"nhay-cam"
+		],
+		"routine_step": "dac-tri",
+		"variants": [
+			{
+				"id": "mock:TINH-CHAT-RAU-MA-B5",
+				"title": "",
+				"price": 690000,
+				"stock": 30,
+				"image": "tinh-chat-rau-ma-b5.webp"
+			}
+		]
+	},
+	{
+		"handle": "tinh-chat-niacinamide-la-sen",
+		"title": "Tinh chất niacinamide lá sen",
+		"image": {
+			"file": "tinh-chat-niacinamide-la-sen.webp",
+			"alt": "Ảnh giữ chỗ: Tinh chất niacinamide lá sen"
+		},
+		"ingredients": [
+			"niacinamide",
+			"la-sen",
+			"glycerin"
+		],
+		"skin_types": [
+			"dau",
+			"hon-hop"
+		],
+		"routine_step": "dac-tri",
+		"variants": [
+			{
+				"id": "mock:TINH-CHAT-NIACINAMIDE-LA-SEN",
+				"title": "",
+				"price": 690000,
+				"stock": 30,
+				"image": "tinh-chat-niacinamide-la-sen.webp"
+			}
+		]
+	},
+	{
+		"handle": "kem-duong-ceramide-to-tam",
+		"title": "Kem dưỡng ceramide tơ tằm",
+		"image": {
+			"file": "kem-duong-ceramide-to-tam.webp",
+			"alt": "Ảnh giữ chỗ: Kem dưỡng ceramide tơ tằm"
+		},
+		"ingredients": [
+			"ceramide",
+			"to-tam",
+			"squalane",
+			"glycerin"
+		],
+		"skin_types": [
+			"kho"
+		],
+		"routine_step": "duong-am",
+		"variants": [
+			{
+				"id": "mock:KEM-DUONG-CERAMIDE-TO-TAM",
+				"title": "",
+				"price": 780000,
+				"stock": 30,
+				"image": "kem-duong-ceramide-to-tam.webp"
+			}
+		]
+	},
+	{
+		"handle": "gel-duong-bi-dao",
+		"title": "Gel dưỡng bí đao",
+		"image": {
+			"file": "gel-duong-bi-dao.webp",
+			"alt": "Ảnh giữ chỗ: Gel dưỡng bí đao"
+		},
+		"ingredients": [
+			"bi-dao",
+			"lo-hoi",
+			"hyaluronic-acid"
+		],
+		"skin_types": [
+			"dau",
+			"hon-hop",
+			"nhay-cam"
+		],
+		"routine_step": "duong-am",
+		"variants": [
+			{
+				"id": "mock:GEL-DUONG-BI-DAO",
+				"title": "",
+				"price": 560000,
+				"stock": 35,
+				"image": "gel-duong-bi-dao.webp"
+			}
+		]
+	},
+	{
+		"handle": "kem-chong-nang-nang-tong",
+		"title": "Kem chống nắng nâng tông",
+		"image": {
+			"file": "kem-chong-nang-nang-tong-sang.webp",
+			"alt": "Ảnh giữ chỗ: Kem chống nắng nâng tông, tông sáng"
+		},
+		"ingredients": [
+			"kem-oxit",
+			"niacinamide",
+			"glycerin"
+		],
+		"skin_types": [
+			"dau",
+			"kho",
+			"hon-hop",
+			"nhay-cam"
+		],
+		"routine_step": "chong-nang",
+		"variants": [
+			{
+				"id": "mock:KEM-CHONG-NANG-NANG-TONG-SANG",
+				"title": "Sáng",
+				"price": 520000,
+				"stock": 30,
+				"image": "kem-chong-nang-nang-tong-sang.webp"
+			},
+			{
+				"id": "mock:KEM-CHONG-NANG-NANG-TONG-TU-NHIEN",
+				"title": "Tự nhiên",
+				"price": 520000,
+				"stock": 30,
+				"image": "kem-chong-nang-nang-tong-tu-nhien.webp"
+			}
+		]
+	},
+	{
+		"handle": "son-li-canh-sen",
+		"title": "Son lì cánh sen",
+		"image": {
+			"file": "son-li-canh-sen-canh-sen.webp",
+			"alt": "Ảnh giữ chỗ: Son lì cánh sen, màu cánh sen"
+		},
+		"ingredients": [
+			"bo-hat-mo",
+			"squalane"
+		],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:SON-LI-CANH-SEN-CANH-SEN",
+				"title": "Cánh sen",
+				"price": 450000,
+				"stock": 25,
+				"image": "son-li-canh-sen-canh-sen.webp"
+			},
+			{
+				"id": "mock:SON-LI-CANH-SEN-DO-GACH",
+				"title": "Đỏ gạch",
+				"price": 450000,
+				"stock": 25,
+				"image": "son-li-canh-sen-do-gach.webp"
+			},
+			{
+				"id": "mock:SON-LI-CANH-SEN-MAN-CHIN",
+				"title": "Mận chín",
+				"price": 450000,
+				"stock": 0,
+				"image": "son-li-canh-sen-man-chin.webp"
+			},
+			{
+				"id": "mock:SON-LI-CANH-SEN-HONG-DAT",
+				"title": "Hồng đất",
+				"price": 450000,
+				"stock": 25,
+				"image": "son-li-canh-sen-hong-dat.webp"
+			}
+		]
+	},
+	{
+		"handle": "dau-goi-bo-ket",
+		"title": "Dầu gội bồ kết",
+		"image": {
+			"file": "dau-goi-bo-ket.webp",
+			"alt": "Ảnh giữ chỗ: Dầu gội bồ kết"
+		},
+		"ingredients": [
+			"bo-ket",
+			"glycerin",
+			"panthenol"
+		],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:DAU-GOI-BO-KET-250-ML",
+				"title": "250 ml",
+				"price": 380000,
+				"stock": 40,
+				"image": "dau-goi-bo-ket.webp"
+			},
+			{
+				"id": "mock:DAU-GOI-BO-KET-500-ML",
+				"title": "500 ml",
+				"price": 620000,
+				"stock": 40,
+				"image": "dau-goi-bo-ket.webp"
+			}
+		]
+	},
+	{
+		"handle": "dau-duong-the-hat-sen",
+		"title": "Dầu dưỡng thể hạt sen",
+		"image": {
+			"file": "dau-duong-the-hat-sen.webp",
+			"alt": "Ảnh giữ chỗ: Dầu dưỡng thể hạt sen"
+		},
+		"ingredients": [
+			"hat-sen",
+			"squalane"
+		],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:DAU-DUONG-THE-HAT-SEN",
+				"title": "",
+				"price": 490000,
+				"stock": 30,
+				"image": "dau-duong-the-hat-sen.webp"
+			}
+		]
+	},
+	{
+		"handle": "som-tay-ho",
+		"title": "Sớm Tây Hồ",
+		"image": {
+			"file": "som-tay-ho.webp",
+			"alt": "Ảnh giữ chỗ: Sớm Tây Hồ"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:SOM-TAY-HO-50-ML",
+				"title": "50 ml",
+				"price": 1850000,
+				"stock": 15,
+				"image": "som-tay-ho.webp"
+			},
+			{
+				"id": "mock:SOM-TAY-HO-100-ML",
+				"title": "100 ml",
+				"price": 2950000,
+				"stock": 15,
+				"image": "som-tay-ho.webp"
+			}
+		]
+	},
+	{
+		"handle": "gac-tra",
+		"title": "Gác Trà",
+		"image": {
+			"file": "gac-tra.webp",
+			"alt": "Ảnh giữ chỗ: Gác Trà"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:GAC-TRA-50-ML",
+				"title": "50 ml",
+				"price": 1850000,
+				"stock": 15,
+				"image": "gac-tra.webp"
+			},
+			{
+				"id": "mock:GAC-TRA-100-ML",
+				"title": "100 ml",
+				"price": 2950000,
+				"stock": 15,
+				"image": "gac-tra.webp"
+			}
+		]
+	},
+	{
+		"handle": "ao-lua-co-do",
+		"title": "Áo lụa cổ đổ",
+		"image": {
+			"file": "ao-lua-co-do-kem.webp",
+			"alt": "Ảnh giữ chỗ: Áo lụa cổ đổ, màu kem"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:AO-LUA-CO-DO-S-KEM",
+				"title": "S / Kem",
+				"price": 2450000,
+				"stock": 8,
+				"image": "ao-lua-co-do-kem.webp"
+			},
+			{
+				"id": "mock:AO-LUA-CO-DO-S-NAU-GO",
+				"title": "S / Nâu gỗ",
+				"price": 2450000,
+				"stock": 8,
+				"image": "ao-lua-co-do-nau-go.webp"
+			},
+			{
+				"id": "mock:AO-LUA-CO-DO-M-KEM",
+				"title": "M / Kem",
+				"price": 2450000,
+				"stock": 8,
+				"image": "ao-lua-co-do-kem.webp"
+			},
+			{
+				"id": "mock:AO-LUA-CO-DO-M-NAU-GO",
+				"title": "M / Nâu gỗ",
+				"price": 2450000,
+				"stock": 8,
+				"image": "ao-lua-co-do-nau-go.webp"
+			},
+			{
+				"id": "mock:AO-LUA-CO-DO-L-KEM",
+				"title": "L / Kem",
+				"price": 2450000,
+				"stock": 8,
+				"image": "ao-lua-co-do-kem.webp"
+			},
+			{
+				"id": "mock:AO-LUA-CO-DO-L-NAU-GO",
+				"title": "L / Nâu gỗ",
+				"price": 2450000,
+				"stock": 8,
+				"image": "ao-lua-co-do-nau-go.webp"
+			},
+			{
+				"id": "mock:AO-LUA-CO-DO-XL-KEM",
+				"title": "XL / Kem",
+				"price": 2450000,
+				"stock": 8,
+				"image": "ao-lua-co-do-kem.webp"
+			},
+			{
+				"id": "mock:AO-LUA-CO-DO-XL-NAU-GO",
+				"title": "XL / Nâu gỗ",
+				"price": 2450000,
+				"stock": 0,
+				"image": "ao-lua-co-do-nau-go.webp"
+			}
+		]
+	},
+	{
+		"handle": "quan-lua-ong-suong",
+		"title": "Quần lụa ống suông",
+		"image": {
+			"file": "quan-lua-ong-suong-kem.webp",
+			"alt": "Ảnh giữ chỗ: Quần lụa ống suông, màu kem"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:QUAN-LUA-ONG-SUONG-S-KEM",
+				"title": "S / Kem",
+				"price": 2650000,
+				"stock": 8,
+				"image": "quan-lua-ong-suong-kem.webp"
+			},
+			{
+				"id": "mock:QUAN-LUA-ONG-SUONG-S-NAU-GO",
+				"title": "S / Nâu gỗ",
+				"price": 2650000,
+				"stock": 8,
+				"image": "quan-lua-ong-suong-nau-go.webp"
+			},
+			{
+				"id": "mock:QUAN-LUA-ONG-SUONG-M-KEM",
+				"title": "M / Kem",
+				"price": 2650000,
+				"stock": 8,
+				"image": "quan-lua-ong-suong-kem.webp"
+			},
+			{
+				"id": "mock:QUAN-LUA-ONG-SUONG-M-NAU-GO",
+				"title": "M / Nâu gỗ",
+				"price": 2650000,
+				"stock": 8,
+				"image": "quan-lua-ong-suong-nau-go.webp"
+			},
+			{
+				"id": "mock:QUAN-LUA-ONG-SUONG-L-KEM",
+				"title": "L / Kem",
+				"price": 2650000,
+				"stock": 8,
+				"image": "quan-lua-ong-suong-kem.webp"
+			},
+			{
+				"id": "mock:QUAN-LUA-ONG-SUONG-L-NAU-GO",
+				"title": "L / Nâu gỗ",
+				"price": 2650000,
+				"stock": 8,
+				"image": "quan-lua-ong-suong-nau-go.webp"
+			},
+			{
+				"id": "mock:QUAN-LUA-ONG-SUONG-XL-KEM",
+				"title": "XL / Kem",
+				"price": 2650000,
+				"stock": 8,
+				"image": "quan-lua-ong-suong-kem.webp"
+			},
+			{
+				"id": "mock:QUAN-LUA-ONG-SUONG-XL-NAU-GO",
+				"title": "XL / Nâu gỗ",
+				"price": 2650000,
+				"stock": 8,
+				"image": "quan-lua-ong-suong-nau-go.webp"
+			}
+		]
+	},
+	{
+		"handle": "vay-lua-hai-day",
+		"title": "Váy lụa hai dây",
+		"image": {
+			"file": "vay-lua-hai-day-tra-xanh.webp",
+			"alt": "Ảnh giữ chỗ: Váy lụa hai dây, màu trà xanh"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:VAY-LUA-HAI-DAY-S-TRA-XANH",
+				"title": "S / Trà xanh",
+				"price": 3200000,
+				"stock": 6,
+				"image": "vay-lua-hai-day-tra-xanh.webp"
+			},
+			{
+				"id": "mock:VAY-LUA-HAI-DAY-S-DAT-NUNG",
+				"title": "S / Đất nung",
+				"price": 3200000,
+				"stock": 6,
+				"image": "vay-lua-hai-day-dat-nung.webp"
+			},
+			{
+				"id": "mock:VAY-LUA-HAI-DAY-M-TRA-XANH",
+				"title": "M / Trà xanh",
+				"price": 3200000,
+				"stock": 6,
+				"image": "vay-lua-hai-day-tra-xanh.webp"
+			},
+			{
+				"id": "mock:VAY-LUA-HAI-DAY-M-DAT-NUNG",
+				"title": "M / Đất nung",
+				"price": 3200000,
+				"stock": 6,
+				"image": "vay-lua-hai-day-dat-nung.webp"
+			},
+			{
+				"id": "mock:VAY-LUA-HAI-DAY-L-TRA-XANH",
+				"title": "L / Trà xanh",
+				"price": 3200000,
+				"stock": 6,
+				"image": "vay-lua-hai-day-tra-xanh.webp"
+			},
+			{
+				"id": "mock:VAY-LUA-HAI-DAY-L-DAT-NUNG",
+				"title": "L / Đất nung",
+				"price": 3200000,
+				"stock": 6,
+				"image": "vay-lua-hai-day-dat-nung.webp"
+			},
+			{
+				"id": "mock:VAY-LUA-HAI-DAY-XL-TRA-XANH",
+				"title": "XL / Trà xanh",
+				"price": 3200000,
+				"stock": 6,
+				"image": "vay-lua-hai-day-tra-xanh.webp"
+			},
+			{
+				"id": "mock:VAY-LUA-HAI-DAY-XL-DAT-NUNG",
+				"title": "XL / Đất nung",
+				"price": 3200000,
+				"stock": 0,
+				"image": "vay-lua-hai-day-dat-nung.webp"
+			}
+		]
+	},
+	{
+		"handle": "ao-khoac-linen-dang-dai",
+		"title": "Áo khoác linen dáng dài",
+		"image": {
+			"file": "ao-khoac-linen-dang-dai.webp",
+			"alt": "Ảnh giữ chỗ: Áo khoác linen dáng dài"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:AO-KHOAC-LINEN-DANG-DAI-S",
+				"title": "S",
+				"price": 3850000,
+				"stock": 6,
+				"image": "ao-khoac-linen-dang-dai.webp"
+			},
+			{
+				"id": "mock:AO-KHOAC-LINEN-DANG-DAI-M",
+				"title": "M",
+				"price": 3850000,
+				"stock": 6,
+				"image": "ao-khoac-linen-dang-dai.webp"
+			},
+			{
+				"id": "mock:AO-KHOAC-LINEN-DANG-DAI-L",
+				"title": "L",
+				"price": 3850000,
+				"stock": 6,
+				"image": "ao-khoac-linen-dang-dai.webp"
+			},
+			{
+				"id": "mock:AO-KHOAC-LINEN-DANG-DAI-XL",
+				"title": "XL",
+				"price": 3850000,
+				"stock": 6,
+				"image": "ao-khoac-linen-dang-dai.webp"
+			}
+		]
+	},
+	{
+		"handle": "tui-da-nep-gap",
+		"title": "Túi da nếp gấp",
+		"image": {
+			"file": "tui-da-nep-gap-nau-go.webp",
+			"alt": "Ảnh giữ chỗ: Túi da nếp gấp, màu nâu gỗ"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:TUI-DA-NEP-GAP-NAU-GO",
+				"title": "Nâu gỗ",
+				"price": 4200000,
+				"stock": 6,
+				"image": "tui-da-nep-gap-nau-go.webp"
+			},
+			{
+				"id": "mock:TUI-DA-NEP-GAP-DO-MAN",
+				"title": "Đỏ mận",
+				"price": 4200000,
+				"stock": 6,
+				"image": "tui-da-nep-gap-do-man.webp"
+			}
+		]
+	},
+	{
+		"handle": "tui-coi-dan-tay",
+		"title": "Túi cói đan tay",
+		"image": {
+			"file": "tui-coi-dan-tay.webp",
+			"alt": "Ảnh giữ chỗ: Túi cói đan tay"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:TUI-COI-DAN-TAY",
+				"title": "",
+				"price": 1450000,
+				"stock": 10,
+				"image": "tui-coi-dan-tay.webp"
+			}
+		]
+	},
+	{
+		"handle": "sandal-quai-manh",
+		"title": "Sandal quai mảnh",
+		"image": {
+			"file": "sandal-quai-manh.webp",
+			"alt": "Ảnh giữ chỗ: Sandal quai mảnh"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:SANDAL-QUAI-MANH-35",
+				"title": "35",
+				"price": 1950000,
+				"stock": 5,
+				"image": "sandal-quai-manh.webp"
+			},
+			{
+				"id": "mock:SANDAL-QUAI-MANH-36",
+				"title": "36",
+				"price": 1950000,
+				"stock": 5,
+				"image": "sandal-quai-manh.webp"
+			},
+			{
+				"id": "mock:SANDAL-QUAI-MANH-37",
+				"title": "37",
+				"price": 1950000,
+				"stock": 5,
+				"image": "sandal-quai-manh.webp"
+			},
+			{
+				"id": "mock:SANDAL-QUAI-MANH-38",
+				"title": "38",
+				"price": 1950000,
+				"stock": 5,
+				"image": "sandal-quai-manh.webp"
+			},
+			{
+				"id": "mock:SANDAL-QUAI-MANH-39",
+				"title": "39",
+				"price": 1950000,
+				"stock": 5,
+				"image": "sandal-quai-manh.webp"
+			},
+			{
+				"id": "mock:SANDAL-QUAI-MANH-40",
+				"title": "40",
+				"price": 1950000,
+				"stock": 0,
+				"image": "sandal-quai-manh.webp"
+			}
+		]
+	},
+	{
+		"handle": "giay-bet-mui-vuong",
+		"title": "Giày bệt mũi vuông",
+		"image": {
+			"file": "giay-bet-mui-vuong.webp",
+			"alt": "Ảnh giữ chỗ: Giày bệt mũi vuông"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:GIAY-BET-MUI-VUONG-35",
+				"title": "35",
+				"price": 2150000,
+				"stock": 5,
+				"image": "giay-bet-mui-vuong.webp"
+			},
+			{
+				"id": "mock:GIAY-BET-MUI-VUONG-36",
+				"title": "36",
+				"price": 2150000,
+				"stock": 5,
+				"image": "giay-bet-mui-vuong.webp"
+			},
+			{
+				"id": "mock:GIAY-BET-MUI-VUONG-37",
+				"title": "37",
+				"price": 2150000,
+				"stock": 5,
+				"image": "giay-bet-mui-vuong.webp"
+			},
+			{
+				"id": "mock:GIAY-BET-MUI-VUONG-38",
+				"title": "38",
+				"price": 2150000,
+				"stock": 5,
+				"image": "giay-bet-mui-vuong.webp"
+			},
+			{
+				"id": "mock:GIAY-BET-MUI-VUONG-39",
+				"title": "39",
+				"price": 2150000,
+				"stock": 5,
+				"image": "giay-bet-mui-vuong.webp"
+			},
+			{
+				"id": "mock:GIAY-BET-MUI-VUONG-40",
+				"title": "40",
+				"price": 2150000,
+				"stock": 5,
+				"image": "giay-bet-mui-vuong.webp"
+			}
+		]
+	},
+	{
+		"handle": "guoc-go-quai-lua",
+		"title": "Guốc gỗ quai lụa",
+		"image": {
+			"file": "guoc-go-quai-lua.webp",
+			"alt": "Ảnh giữ chỗ: Guốc gỗ quai lụa"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:GUOC-GO-QUAI-LUA-35",
+				"title": "35",
+				"price": 1750000,
+				"stock": 0,
+				"image": "guoc-go-quai-lua.webp"
+			},
+			{
+				"id": "mock:GUOC-GO-QUAI-LUA-36",
+				"title": "36",
+				"price": 1750000,
+				"stock": 5,
+				"image": "guoc-go-quai-lua.webp"
+			},
+			{
+				"id": "mock:GUOC-GO-QUAI-LUA-37",
+				"title": "37",
+				"price": 1750000,
+				"stock": 5,
+				"image": "guoc-go-quai-lua.webp"
+			},
+			{
+				"id": "mock:GUOC-GO-QUAI-LUA-38",
+				"title": "38",
+				"price": 1750000,
+				"stock": 5,
+				"image": "guoc-go-quai-lua.webp"
+			},
+			{
+				"id": "mock:GUOC-GO-QUAI-LUA-39",
+				"title": "39",
+				"price": 1750000,
+				"stock": 5,
+				"image": "guoc-go-quai-lua.webp"
+			},
+			{
+				"id": "mock:GUOC-GO-QUAI-LUA-40",
+				"title": "40",
+				"price": 1750000,
+				"stock": 5,
+				"image": "guoc-go-quai-lua.webp"
+			}
+		]
+	},
+	{
+		"handle": "khan-lua-vuong",
+		"title": "Khăn lụa vuông",
+		"image": {
+			"file": "khan-lua-vuong-canh-sen.webp",
+			"alt": "Ảnh giữ chỗ: Khăn lụa vuông, màu cánh sen"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:KHAN-LUA-VUONG-CANH-SEN",
+				"title": "Cánh sen",
+				"price": 890000,
+				"stock": 15,
+				"image": "khan-lua-vuong-canh-sen.webp"
+			},
+			{
+				"id": "mock:KHAN-LUA-VUONG-KEM",
+				"title": "Kem",
+				"price": 890000,
+				"stock": 15,
+				"image": "khan-lua-vuong-kem.webp"
+			},
+			{
+				"id": "mock:KHAN-LUA-VUONG-TRA-XANH",
+				"title": "Trà xanh",
+				"price": 890000,
+				"stock": 15,
+				"image": "khan-lua-vuong-tra-xanh.webp"
+			}
+		]
+	},
+	{
+		"handle": "khuyen-tai-ngoc-trai",
+		"title": "Khuyên tai ngọc trai",
+		"image": {
+			"file": "khuyen-tai-ngoc-trai.webp",
+			"alt": "Ảnh giữ chỗ: Khuyên tai ngọc trai"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:KHUYEN-TAI-NGOC-TRAI",
+				"title": "",
+				"price": 1250000,
+				"stock": 12,
+				"image": "khuyen-tai-ngoc-trai.webp"
+			}
+		]
+	},
+	{
+		"handle": "that-lung-da-ban-nho",
+		"title": "Thắt lưng da bản nhỏ",
+		"image": {
+			"file": "that-lung-da-ban-nho.webp",
+			"alt": "Ảnh giữ chỗ: Thắt lưng da bản nhỏ"
+		},
+		"ingredients": [],
+		"skin_types": [],
+		"routine_step": "",
+		"variants": [
+			{
+				"id": "mock:THAT-LUNG-DA-BAN-NHO-S",
+				"title": "S",
+				"price": 980000,
+				"stock": 10,
+				"image": "that-lung-da-ban-nho.webp"
+			},
+			{
+				"id": "mock:THAT-LUNG-DA-BAN-NHO-M",
+				"title": "M",
+				"price": 980000,
+				"stock": 10,
+				"image": "that-lung-da-ban-nho.webp"
+			},
+			{
+				"id": "mock:THAT-LUNG-DA-BAN-NHO-L",
+				"title": "L",
+				"price": 980000,
+				"stock": 10,
+				"image": "that-lung-da-ban-nho.webp"
+			}
+		]
+	}
+]

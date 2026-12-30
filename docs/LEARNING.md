@@ -274,3 +274,101 @@ Liquid trả giá theo đơn vị nhỏ nhất nhân 100, kể cả VND vốn kh
 1. Trong `catalog.json`, đổi giá Khăn lụa vuông, chạy `npm run shopify:csv`, rồi xem `git diff`. Bao nhiêu dòng đổi, vì sao?
 2. Gõ sai một handle trong `ingredients` của một sản phẩm rồi chạy lại lệnh trên. Thông báo lỗi đến từ hàm nào?
 3. Chạy `npm run shopify:setup -- --dry-run` và tìm yêu cầu tạo bộ sưu tập Làm đẹp. Vì sao nó phải chạy sau tám bộ kia?
+
+## Giai đoạn 3: Kết nối
+
+Trạng thái: đã chạy bằng dữ liệu giả, và với một cửa hàng mô phỏng dựng theo lược đồ Storefront API 2026-10. **Chưa thử với token thật.**
+
+### Đã làm gì
+
+- Khối **Sản phẩm Shopify**: gõ tên để tìm, chọn tối đa sáu món. 16 trong 17 bài mẫu có sản phẩm.
+- Trang thành phần hiện các sản phẩm có chứa thành phần đó.
+- Giỏ hàng: ngăn kéo ở mọi trang, trang `/gio-hang/`, chuyển sang thanh toán của Shopify.
+- Hai nguồn dữ liệu thay nhau được, cache, và cách cư xử khi Shopify không trả lời.
+- 24 test tự động mới, và lệnh `npm run shop:check`.
+
+Bài "Đọc bảng thành phần trong năm phút" cố ý không có sản phẩm. Bài dạy người ta đọc nhãn mà chèn hàng để bán thì mất tin cậy.
+
+### Nên đọc mã theo thứ tự này
+
+Tất cả nằm trong `wordpress/plugin`:
+
+1. `includes/shopify/interfaces.php`: hợp đồng giữa trang và nguồn dữ liệu.
+2. `includes/shopify/class-mock-source.php`: cách làm đơn giản nhất thỏa hợp đồng đó.
+3. `includes/shopify/products.php`: hàm `remember()`, trái tim của phần cache.
+4. `includes/shopify/cart.php`: cookie, REST, kiểm tra quyền.
+5. `assets/cart.js`: giao diện giỏ hàng.
+6. `includes/shopify/class-storefront-source.php`: GraphQL, đọc sau cùng vì dài nhất.
+
+### Vì sao
+
+**Vì sao không gọi Shopify thẳng từ trình duyệt?** Shopify cho phép, bằng public token. Nhưng khi đó HTML không có sẵn sản phẩm (máy tìm kiếm không thấy, trang giật khi tải), và mã giỏ phải nằm trong JavaScript. Gọi từ server thì giấu được token và cache được cho mọi người đọc. Cái giá là WordPress phải làm người đưa tin.
+
+**Vì sao chỉ lưu handle trong bài, không lưu giá?** Giá thay đổi, bài viết thì không. Lưu giá vào bài là có 16 chỗ phải sửa mỗi lần đổi giá. Tên thì có lưu, làm bản dự phòng lúc Shopify không trả lời.
+
+**Vì sao bản cũ giữ tới 24 giờ mà chỉ coi là mới trong 10 phút?** Hai câu hỏi khác nhau. "Khi nào nên hỏi lại?" là chuyện giá đúng. "Khi nào thà không hiện còn hơn hiện sai?" là chuyện Shopify sập. Giá trên bài có thể chậm 10 phút, nhưng giá trong giỏ và lúc thanh toán luôn lấy trực tiếp, nên khách không bao giờ trả nhầm tiền.
+
+**Vì sao cần hai cookie?** Mã giỏ là bí mật nên phải `HttpOnly`, tức là JavaScript không đọc được. Nhưng đầu trang cần hiện "Giỏ (2)". Cookie thứ hai chỉ chứa con số, lộ ra cũng không sao.
+
+**Vì sao nonce chưa đủ?** Nonce của WordPress gắn với người dùng. Mọi khách chưa đăng nhập đều là "người dùng số 0", nên cùng một nonce. Kẻ xấu mở trang của ta là có nonce hợp lệ. Vì vậy plugin kiểm tra thêm header `Origin`: trình duyệt tự ghi, trang khác không giả được.
+
+### Lỗi đã gặp
+
+| Hiện tượng | Nguyên nhân | Bài học |
+|---|---|---|
+| **Mất toàn bộ ảnh tải lên** sau khi đổi cấu hình | `wp-env` xóa cả thư mục WordPress rồi tải lại | Dữ liệu người dùng phải nằm ngoài phần có thể dựng lại. Trong Docker, đó là lý do có volume |
+| Mọi link bài viết đổi thành `/2026/12/22/…` | Cũng `wp-env`, đặt lại kiểu đường dẫn | Sửa xong một hậu quả thì tìm tiếp hậu quả khác của cùng nguyên nhân |
+| Chữ hiện chậm hơn trước | CSS vượt 40KB nên WordPress tách thành file riêng | Tối ưu có ngưỡng. Thêm tính năng xong phải đo lại |
+| Khối ba sản phẩm không nới rộng được | Khung bài viết bị giới hạn 660px, con không rộng hơn cha | Xem từ phần tử cha xuống, đừng chỉ sửa phần tử thấy lỗi |
+| Gõ 90 vào ô số lượng, ô vẫn ghi 90 dù giỏ chỉ có 8 | Số cũ và số mới đều là 8 nên giao diện không vẽ lại | Thư viện chỉ vẽ lại khi dữ liệu đổi, không biết khách đã gõ gì |
+| ESLint báo hook gọi trong nhánh điều kiện | `useBlockProps()` nằm sau một lệnh `return` | React nhớ hook theo thứ tự gọi, nên hook luôn đặt ở đầu hàm |
+
+### Câu hỏi phỏng vấn
+
+<details>
+<summary>1. Shopify sập thì trang của bạn ra sao?</summary>
+
+Bài viết vẫn hiện. Còn bản cache trong 24 giờ thì hiện giá đó. Không còn thì hiện tên món và link. Lượt xem đầu tiên chờ tối đa 3 giây, sau đó trang nghỉ hỏi 30 giây nên các lượt sau không phải chờ. Giỏ hàng thì báo khách thử lại, vì không có gì thay được. Tôi đã thử năm kiểu hỏng: trả mã 503, bị giới hạn tốc độ, trả về HTML, chậm quá hạn và sai token.
+</details>
+
+<details>
+<summary>2. Interface trong PHP giúp gì ở đây?</summary>
+
+Khối và giỏ hàng chỉ gọi `source()->products()`, không biết dữ liệu đến từ file JSON hay từ Shopify. Nhờ vậy ai cũng chạy được dự án mà không cần tài khoản, test không cần mạng, và không có câu `if` hỏi chế độ rải khắp nơi. Nếu sau này đổi sang nền tảng bán hàng khác, chỉ viết thêm một lớp.
+</details>
+
+<details>
+<summary>3. GraphQL trả mã 200, vậy là thành công?</summary>
+
+Chưa chắc. Có ba tầng lỗi. Mã HTTP cho biết yêu cầu có tới nơi không. Mục `errors` cho biết truy vấn có chạy được không, và vẫn đi kèm mã 200. Mục `userErrors` cho biết thao tác có được chấp nhận không, ví dụ món không tồn tại. Giỏ hàng còn tầng thứ tư là `warnings`: thao tác thành công nhưng Shopify tự giảm số lượng vì thiếu hàng.
+</details>
+
+<details>
+<summary>4. CSRF là gì và bạn chặn thế nào?</summary>
+
+Một trang khác lừa trình duyệt của khách gửi yêu cầu tới trang của ta, kèm sẵn cookie. Có ba lớp chặn: cookie `SameSite=Lax` không đi theo yêu cầu POST từ trang khác, header `Origin` phải trùng địa chỉ của ta, và nonce phải hợp lệ. Mỗi lớp chặn được một phần, nên dùng cả ba.
+</details>
+
+<details>
+<summary>5. Trang được cache một ngày, nonce trong đó đã hết hạn. Khách bấm mua thì sao?</summary>
+
+Yêu cầu đầu bị từ chối với mã `rest_cookie_invalid_nonce`. JavaScript xin nonce mới qua `GET /cart` rồi thử lại đúng một lần, khách không nhận ra. Chỉ thử lại một lần, vì lặp mãi thì một lỗi thật sẽ thành vòng lặp vô tận.
+</details>
+
+<details>
+<summary>6. Vì sao dùng thẻ dialog cho ngăn kéo?</summary>
+
+`showModal()` lo sẵn bốn việc hay làm sai: giữ phím Tab ở bên trong, đóng bằng Esc, trả con trỏ về nút đã mở, và báo cho trình đọc màn hình rằng phần phía sau tạm không dùng được. Tôi chỉ tự lo thêm một chỗ: bấm "Bỏ" thì nút đó biến mất, nên phải đưa con trỏ về tiêu đề giỏ.
+</details>
+
+<details>
+<summary>7. Khi nào khối cần bước build, khi nào không?</summary>
+
+Khối chỉ đọc dữ liệu rồi in HTML thì viết bằng PHP là đủ. Khối Sản phẩm có ô tìm kiếm trong trình soạn thảo, viết bằng JSX, mà trình duyệt không hiểu JSX nên phải build. Script giỏ hàng dùng JavaScript thường nên cũng không cần build. Ít bước build thì ít thứ hỏng.
+</details>
+
+### Tự luyện
+
+1. Trong `.env` đặt `LUA_SHOPIFY_MODE=live` nhưng bỏ trống token, chạy lại `npm start`, rồi mở một bài. Trang hiện gì? Xem lý do trong nhật ký bằng `npx wp-env run cli tail wp-content/debug.log`. Xong nhớ đặt lại.
+2. Trong `CacheTest.php`, đổi `601` thành `599`. Test nào hỏng, và vì sao?
+3. Mở DevTools, tab Application, xóa cookie `lua_cart` nhưng giữ `lua_cart_count`. Đầu trang ghi gì, và mở ngăn kéo ra thì sao?

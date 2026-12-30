@@ -51,7 +51,7 @@ a {
 	text-underline-offset: 0.25em;
 }
 
-:where(a, button, input, [tabindex]):focus-visible {
+:where(a, button, input, select, [tabindex]):focus-visible {
 	outline: 2px solid var(--wp--preset--color--canh-sen);
 	outline-offset: 3px;
 }
@@ -120,7 +120,6 @@ a {
 }
 
 .lua-nav {
-	--wp--style--block-gap: 26px;
 	grid-column: 1;
 	grid-row: 1;
 }
@@ -131,19 +130,32 @@ a {
 
 .lua-nav .wp-block-navigation-item__content:hover,
 .lua-nav .current-menu-item > .wp-block-navigation-item__content,
-.lua-header-search a:hover {
+.lua-header-tools a:hover {
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.4em;
 }
 
-.lua-header-search {
+.lua-header-tools {
+	display: flex;
 	font-size: 16px;
 	font-weight: 500;
+	gap: 26px;
+	grid-column: 3;
 	justify-self: end;
+	white-space: nowrap;
 }
 
-.lua-header-search a {
+.lua-header-tools > * {
+	margin: 0;
+}
+
+/* Màn hình hẹp: Tìm kiếm nằm trong menu, nhường chỗ cho giỏ hàng. */
+.lua-header-search {
+	display: none;
+}
+
+.lua-header-tools a {
 	color: inherit;
 	display: block;
 	padding-block: 10px;
@@ -163,14 +175,30 @@ a {
 	padding: 0;
 }
 
-/* WordPress mở menu ngang từ 600px, nhưng bốn mục tiếng Việt cùng tên trang nằm giữa cần khoảng 1100px. */
-@media (max-width: 1099px) {
+/* WordPress mở menu ngang từ 600px, nhưng năm mục tiếng Việt cùng tên trang nằm giữa cần khoảng 1260px. */
+@media (max-width: 1259px) {
 	.lua-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
 		display: flex;
 	}
 
 	.lua-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
 		display: none;
+	}
+}
+
+@media (min-width: 1260px) {
+	.lua-header-search {
+		display: block;
+	}
+
+	.lua-nav .wp-block-navigation__container {
+		gap: 18px;
+	}
+}
+
+@media (min-width: 1400px) {
+	.lua-nav .wp-block-navigation__container {
+		gap: 26px;
 	}
 }
 
@@ -820,6 +848,285 @@ nav.lua-overlay-more {
 	margin-top: 8px;
 }
 
+/* ---------- Sản phẩm trong bài ---------- */
+
+.lua-products {
+	border-block: var(--lua-line);
+	display: grid;
+	gap: 32px 20px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	list-style: none;
+	margin: var(--wp--preset--spacing--50) 0;
+	padding: 28px 0;
+}
+
+.lua-related .lua-products {
+	border: 0;
+	margin-block: 0;
+	padding: 0;
+}
+
+.lua-products .lua-product {
+	display: grid;
+	gap: 14px;
+	grid-template-rows: auto 1fr;
+	margin: 0;
+}
+
+.lua-product-image {
+	background: var(--wp--preset--color--kem-dam);
+}
+
+.lua-product-image img {
+	aspect-ratio: 4 / 5;
+	display: block;
+	height: auto;
+	object-fit: cover;
+	width: 100%;
+}
+
+.lua-product-text {
+	display: flex;
+	flex-direction: column;
+	font-size: 16px;
+	gap: 4px;
+	line-height: 1.45;
+}
+
+.lua-product-text > p,
+.lua-product > p {
+	margin: 0;
+}
+
+.lua-product-title {
+	font-weight: 500;
+}
+
+/* Đẩy ô chọn và nút xuống đáy thẻ, để tên dài hai dòng không làm nút lệch hàng. */
+.lua-product-price + * {
+	margin-top: auto !important;
+}
+
+.lua-product-text > .lua-product-price {
+	margin-bottom: 10px;
+}
+
+.lua-product-title a,
+.lua-cart-title a[href] {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lua-product-title a:hover,
+.lua-cart-title a[href]:hover {
+	text-decoration: underline;
+}
+
+.lua-product-note {
+	color: var(--lua-quiet);
+}
+
+.lua-product select,
+.lua-cart-quantity input {
+	appearance: none;
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--vien-dam);
+	border-radius: 0;
+	color: inherit;
+	font: inherit;
+	min-height: 46px;
+}
+
+.lua-product select {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%232A1D17'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") right 14px center / 12px no-repeat;
+	padding: 0 34px 0 12px;
+	text-overflow: ellipsis;
+	width: 100%;
+}
+
+.lua-product-add {
+	cursor: pointer;
+	padding-inline: 12px !important;
+	width: 100%;
+}
+
+.lua-related .lua-product-add,
+.lua-products:not(.is-single) .lua-product-add {
+	font-size: 15px;
+}
+
+[aria-disabled="true"] {
+	cursor: progress;
+}
+
+.lua-product-options + .lua-product-add {
+	margin-top: 10px;
+}
+
+/* Một món thì ảnh và chữ nằm ngang, như chú thích ảnh trong tạp chí. */
+.lua-products.is-single {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.lua-products.is-single .lua-product {
+	align-items: center;
+	gap: 20px;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	grid-template-rows: auto;
+}
+
+/* ---------- Giỏ hàng ---------- */
+
+.lua-cart [hidden] {
+	display: none !important;
+}
+
+.lua-cart-message:empty {
+	display: none;
+}
+
+.lua-cart-message {
+	border-left: 2px solid var(--wp--preset--color--canh-sen);
+	margin: 0 0 20px;
+	padding-left: 12px;
+}
+
+.lua-cart-lines {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lua-cart-line {
+	border-top: var(--lua-line);
+	display: grid;
+	font-size: 16px;
+	gap: 8px 16px;
+	grid-template-columns: 80px minmax(0, 1fr) auto;
+	line-height: 1.45;
+	padding-block: 20px;
+}
+
+.lua-cart-line p,
+.lua-cart-summary p {
+	margin: 0;
+}
+
+.lua-cart-line img {
+	align-self: start;
+	background: var(--wp--preset--color--kem-dam);
+	grid-row: span 2;
+	height: 100px;
+	object-fit: cover;
+	width: 80px;
+}
+
+.lua-cart-title,
+.lua-cart-total strong {
+	font-weight: 500;
+}
+
+.lua-cart-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lua-cart-quiet {
+	color: var(--lua-quiet);
+	font-size: 15px;
+}
+
+.lua-cart-quantity {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+	grid-column: 2 / -1;
+}
+
+.lua-cart-quantity input {
+	appearance: textfield;
+	text-align: center;
+	width: 76px;
+}
+
+.lua-link-button {
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	font: 500 16px/1.4 var(--wp--preset--font-family--sans);
+	min-height: 44px;
+	padding: 0 4px;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+.lua-cart-summary {
+	align-content: start;
+	background: var(--wp--preset--color--kem-dam);
+	display: grid;
+	gap: 14px;
+	padding: 24px;
+}
+
+.lua-cart-summary .wp-element-button {
+	cursor: pointer;
+}
+
+.lua-cart-total {
+	display: flex;
+	font-size: 20px;
+	justify-content: space-between;
+}
+
+.lua-cart-shop {
+	font-size: 16px;
+	justify-self: center;
+	padding-block: 8px;
+	text-align: center;
+}
+
+/* Ngăn kéo. Trình duyệt tự lo phần mở, đóng và giữ phím Tab. */
+.lua-cart-drawer {
+	background: var(--wp--preset--color--kem);
+	border: 0;
+	color: inherit;
+	height: 100dvh;
+	margin: 0 0 0 auto;
+	max-height: none;
+	max-width: none;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0;
+	width: min(460px, 100vw);
+}
+
+.lua-cart-drawer::backdrop {
+	background: rgb(42 29 23 / 0.5);
+}
+
+html:has(.lua-cart-drawer[open]) {
+	overflow: hidden;
+}
+
+.lua-cart-drawer .lua-cart {
+	min-height: 100%;
+	padding: 12px 20px 24px;
+}
+
+.lua-cart-head {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.lua-cart-head h2 {
+	font-size: 32px;
+	margin: 0;
+}
+
 /* ---------- Nguồn ảnh ---------- */
 
 .wp-block-lua-atelier-image-credits-list {
@@ -1056,6 +1363,25 @@ nav.lua-overlay-more {
 		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 	}
 
+	.lua-products:not(.is-single) {
+		gap: 32px 24px;
+	}
+
+	.alignwide > .lua-products:not(.is-single) {
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	}
+
+	.lua-related > .lua-products {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	}
+
+	.wp-block-lua-atelier-cart .lua-cart-body {
+		align-items: start;
+		display: grid;
+		gap: 80px;
+		grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+	}
+
 	.lua-footer-grid {
 		gap: 48px;
 		grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -1083,5 +1409,16 @@ nav.lua-overlay-more {
 
 	.lua-card:hover .wp-block-post-featured-image img {
 		opacity: 0.9;
+	}
+
+	.lua-cart-drawer[open] {
+		animation: lua-slide-in 220ms ease-out;
+	}
+
+	@keyframes lua-slide-in {
+		from {
+			transform: translateX(40px);
+			opacity: 0;
+		}
 	}
 }

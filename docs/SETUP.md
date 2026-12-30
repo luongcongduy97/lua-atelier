@@ -49,11 +49,14 @@ Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost
 
 | Lệnh | Việc |
 |---|---|
-| `npm start` | Bật WordPress, tự bật plugin và theme |
+| `npm start` | Đọc `.env`, build khối, bật WordPress, tự bật plugin và theme |
 | `npm stop` | Tắt, dữ liệu vẫn còn |
 | `npm run seed` | Nạp nội dung mẫu, giữ nguyên thứ đã có |
 | `npm run seed:force` | Đưa các mục mẫu về nội dung gốc, **mất sửa đổi của bạn trên các mục đó** |
 | `npm test` | Chạy test PHP |
+| `npm run lint` | Kiểm tra JavaScript |
+| `npm run build:watch` | Tự build lại khi sửa `wordpress/plugin/src` |
+| `npm run shop:check` | Kiểm tra kết nối với Shopify |
 | `npm run wp -- <lệnh>` | Chạy WP-CLI, ví dụ `npm run wp -- post list` |
 
 ### Khi gặp lỗi
@@ -62,11 +65,14 @@ Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost
 |---|---|
 | `Cannot connect to the Docker daemon` hoặc `failed to connect to the docker API` | Docker Desktop chưa mở |
 | Cổng 8888 đang bận | `WP_ENV_PORT=8890 npm start` rồi mở `localhost:8890` |
+| Ảnh trong bài bị mất | Chạy lại `npm run seed`, lệnh tự chép lại ảnh mẫu còn thiếu |
 | `/lookbook/` báo 404 | `npm run wp -- rewrite flush` |
 | Trang tiếng Anh | Chạy lại `npm run seed` khi có mạng để tải gói tiếng Việt |
 | Muốn làm lại từ đầu | `npx wp-env destroy` (xóa hết dữ liệu WordPress của dự án), rồi `npm start` và `npm run seed` |
 
 Đừng chạy bằng `sudo`: Apache trong Docker từ chối chạy với user root.
+
+Ảnh bạn tải lên và gói ngôn ngữ nằm trong `.wp-data`, không nằm trong thư mục WordPress. Đừng xóa thư mục này: `wp-env` tải lại WordPress mỗi khi cấu hình đổi, và chỉ những gì ở ngoài mới còn.
 
 ## Giai đoạn 2: đưa cửa hàng lên dev store
 
@@ -144,12 +150,80 @@ npm run shopify:push -- --theme "Lua Atelier" --allow-live
 | `npm run shopify:csv` | Sinh lại `products.csv` sau khi sửa `shopify/data/catalog.json` |
 | `npm run shopify -- <lệnh>` | Chạy lệnh Shopify CLI bất kỳ, ví dụ `npm run shopify -- theme list` |
 
-## Trước giai đoạn 3: token Storefront API
+## Giai đoạn 3: nối tạp chí với cửa hàng
 
-- [ ] Cài kênh [Headless](https://apps.shopify.com/headless) vào store, tạo một storefront.
-- [ ] Bật quyền đọc sản phẩm, đọc metaobject, đọc và ghi giỏ hàng.
-- [ ] **Đưa 24 sản phẩm lên kênh Headless**: chọn tất cả ở trang Products rồi thêm kênh bán. Quên bước này thì API trả về rỗng dù token đúng.
-- [ ] Chép `.env.example` thành `.env`, điền `SHOPIFY_STORE_DOMAIN` và `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` (lấy **private** token, không phải public).
+### 1. Cập nhật mã và chạy bằng dữ liệu giả
+
+```bash
+git pull
+```
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+Nạp lại bài mẫu để có sản phẩm trong bài. Lệnh này đưa **các bài mẫu** về nội dung gốc, bạn đã sửa bài mẫu nào thì chép ra trước. Bài bạn tự viết không bị đụng tới:
+
+```bash
+npm run seed:force
+```
+
+Mở [Mặc lụa giữa mùa nồm](http://localhost:8888/bai-viet/mac-lua-giua-mua-nom/): phải thấy hai món đồ và nút **Thêm vào giỏ**.
+
+### 2. Lấy token
+
+- [ ] Cài kênh [Headless](https://apps.shopify.com/headless) vào store, bấm **Create storefront**.
+- [ ] Ở mục **Manage API access**, cạnh **Storefront API**, bấm **Manage**.
+- [ ] Ở thẻ **Storefront API permissions**, bấm biểu tượng bút chì và bật bốn quyền:
+
+  | Quyền | Để làm gì |
+  |---|---|
+  | `unauthenticated_read_product_listings` | Đọc sản phẩm và giá |
+  | `unauthenticated_read_metaobjects` | Biết sản phẩm có thành phần nào |
+  | `unauthenticated_read_checkouts` | Đọc giỏ hàng |
+  | `unauthenticated_write_checkouts` | Thêm, bớt trong giỏ hàng |
+
+- [ ] **Đưa 24 sản phẩm lên kênh Headless**: ở trang **Products**, chọn tất cả, bấm dấu ba chấm rồi thêm vào kênh bán. Quên bước này thì API trả về rỗng dù token đúng.
+- [ ] Ở thẻ **Credentials**, chép **Private access token** (không phải Public) vào dòng `SHOPIFY_STOREFRONT_PRIVATE_TOKEN=` trong `.env`. Dòng `SHOPIFY_STORE_DOMAIN=` đã điền từ giai đoạn 2.
+
+### 3. Bật dữ liệu thật
+
+Chạy lại để WordPress nhận token. Màn hình phải in "Shopify: dữ liệu thật từ …":
+
+```bash
+npm start
+```
+
+Kiểm tra kết nối. Lệnh nói rõ thiếu gì và không bao giờ in token:
+
+```bash
+npm run shop:check
+```
+
+| Lệnh báo | Cách xử lý |
+|---|---|
+| Đang chạy dữ liệu giả | Chưa điền đủ hai dòng trong `.env`, hoặc chưa chạy lại `npm start` |
+| Shopify trả mã 401 hoặc 403 | Chép nhầm public token, hoặc token đã bị thu hồi |
+| Không thấy sản phẩm nào | Chưa đưa sản phẩm lên kênh Headless |
+| Không đọc được thành phần | Chưa bật quyền `unauthenticated_read_metaobjects` |
+
+Giá trên tạp chí được nhớ 10 phút. Vừa đổi giá trên Shopify mà muốn thấy ngay:
+
+```bash
+npm run shop:check -- --flush
+```
+
+Muốn quay về dữ liệu giả: đặt `LUA_SHOPIFY_MODE=mock` trong `.env` rồi chạy lại `npm start`.
+
+### 4. Thử trên cửa hàng thật
+
+- [ ] Bài viết hiện đúng giá của Shopify, tên sản phẩm bấm vào thì sang cửa hàng.
+- [ ] Thêm hai món, đổi số lượng, bấm **Thanh toán**: sang trang của Shopify với đúng món và đúng tổng tiền. Cửa hàng hỏi mật khẩu thì nhập mật khẩu xem cửa hàng.
+- [ ] Để sẵn một món trong giỏ của **cửa hàng**, rồi từ tạp chí bấm **Mang giỏ sang cửa hàng để xem tiếp**. Ghi lại: món cũ còn hay mất?
 
 ## Trước giai đoạn 5: app và webhook
 

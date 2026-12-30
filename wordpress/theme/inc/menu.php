@@ -2,7 +2,7 @@
 /**
  * Các mục của menu chính, dùng chung cho đầu trang và menu điện thoại.
  *
- * Mục "Cửa hàng" và giỏ hàng sẽ thêm khi Shopify được nối ở giai đoạn 3.
+ * Mục "Cửa hàng" dẫn sang Shopify nên chỉ có khi plugin đang nối với cửa hàng thật.
  *
  * @package LuaAtelierTheme
  */
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Tạo mã khối cho một mục menu. ID giúp WordPress đánh dấu mục đang xem.
  *
  * @param string               $label Chữ hiển thị.
- * @param string               $path  Đường dẫn tính từ gốc trang.
+ * @param string               $path  Đường dẫn tính từ gốc trang, hoặc địa chỉ đầy đủ.
  * @param array<string, mixed> $extra Thuộc tính thêm của khối.
  */
 function menu_link( string $label, string $path, array $extra = array() ): string {
@@ -23,7 +23,7 @@ function menu_link( string $label, string $path, array $extra = array() ): strin
 		'core/navigation-link',
 		array(
 			'label' => $label,
-			'url'   => home_url( $path ),
+			'url'   => str_starts_with( $path, '/' ) ? home_url( $path ) : $path,
 		) + $extra,
 		''
 	);
@@ -51,13 +51,16 @@ function category_menu_link( string $slug ): string {
 }
 
 /**
- * Bốn mục chính.
+ * Bốn mục chính, và Cửa hàng khi đã nối Shopify.
  */
 function main_menu(): string {
+	$shop = function_exists( 'LuaAtelier\Shopify\shop_url' ) ? \LuaAtelier\Shopify\shop_url() : '';
+
 	return category_menu_link( 'lam-dep' )
 		. category_menu_link( 'thoi-trang' )
 		. menu_link( __( 'Lookbook', 'lua-atelier' ), '/lookbook/', array( 'kind' => 'post-type-archive' ) )
-		. menu_link( __( 'Thành phần', 'lua-atelier' ), '/thanh-phan/', array( 'kind' => 'post-type-archive' ) );
+		. menu_link( __( 'Thành phần', 'lua-atelier' ), '/thanh-phan/', array( 'kind' => 'post-type-archive' ) )
+		. ( $shop ? menu_link( __( 'Cửa hàng', 'lua-atelier' ), $shop ) : '' );
 }
 
 /**

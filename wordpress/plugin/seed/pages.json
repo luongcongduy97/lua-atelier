@@ -8,5 +8,15 @@
     "slug": "nguon-anh",
     "title": "Nguồn ảnh",
     "excerpt": "Mọi ảnh trên trang đều có quyền sử dụng rõ ràng. Đây là danh sách đầy đủ."
+  },
+  {
+    "slug": "gio-hang",
+    "title": "Giỏ hàng",
+    "excerpt": ""
+  },
+  {
+    "slug": "thanh-toan-demo",
+    "title": "Bản demo, chưa nối Shopify",
+    "excerpt": ""
   }
 ]

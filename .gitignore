@@ -4,6 +4,9 @@
 !.env.example
 .wp-env.override.json
 
+# Ảnh tải lên và gói ngôn ngữ của WordPress trên máy này
+.wp-data/
+
 # Phụ thuộc và bản build
 node_modules/
 vendor/

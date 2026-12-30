@@ -2,7 +2,7 @@
  * Đọc catalog.json và kiểm tra trước khi dùng.
  *
  * catalog.json là nguồn duy nhất của 24 sản phẩm. products.csv (cho Shopify) và dữ liệu giả
- * (cho WordPress, giai đoạn 3) đều sinh từ file này nên không thể lệch nhau.
+ * (wordpress/plugin/data/products.json) đều sinh từ file này nên không thể lệch nhau.
  * Danh sách thành phần lấy thẳng từ nội dung mẫu của WordPress, vì slug bên đó là handle bên này.
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -15,6 +15,8 @@ export const paths = {
 	csv: new URL( 'shopify/data/products.csv', root ),
 	images: new URL( 'shopify/data/images/', root ),
 	ingredients: new URL( 'wordpress/plugin/seed/ingredients.json', root ),
+	mock: new URL( 'wordpress/plugin/data/products.json', root ),
+	mockImages: new URL( 'wordpress/plugin/data/images/', root ),
 	env: new URL( '.env', root ),
 };
 

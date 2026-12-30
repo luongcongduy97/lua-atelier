@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<phpunit colors="true" cacheResult="false" failOnWarning="true">
+<phpunit bootstrap="tests/bootstrap.php" colors="true" cacheResult="false" failOnWarning="true">
 	<testsuites>
 		<testsuite name="lua-atelier">
 			<directory>tests</directory>

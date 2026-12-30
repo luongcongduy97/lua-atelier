@@ -20,8 +20,14 @@ use function LuaAtelier\Theme\main_menu;
 
 <!-- wp:site-title {"level":0} /-->
 
+<!-- wp:group {"className":"lua-header-tools","layout":{"type":"default"}} -->
+<div class="wp-block-group lua-header-tools">
 <!-- wp:paragraph {"className":"lua-header-search"} -->
 <p class="lua-header-search"><a href="<?php echo esc_url( home_url( '/?s=' ) ); ?>"><?php esc_html_e( 'Tìm kiếm', 'lua-atelier' ); ?></a></p>
 <!-- /wp:paragraph -->
+
+<!-- wp:lua-atelier/cart-button /-->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

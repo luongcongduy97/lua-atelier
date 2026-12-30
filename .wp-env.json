@@ -6,7 +6,9 @@
   "port": 8888,
   "mappings": {
     "wp-content/plugins/lua-atelier": "./wordpress/plugin",
-    "wp-content/themes/lua-atelier": "./wordpress/theme"
+    "wp-content/themes/lua-atelier": "./wordpress/theme",
+    "wp-content/uploads": "./.wp-data/uploads",
+    "wp-content/languages": "./.wp-data/languages"
   },
   "config": {
     "WP_DEBUG": true,

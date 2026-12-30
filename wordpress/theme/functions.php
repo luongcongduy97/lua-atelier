@@ -32,6 +32,12 @@ function enqueue_styles(): void {
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_styles' );
 
 /**
+ * Nới mức nhúng CSS từ 40KB lên 80KB. Từ khi có giỏ hàng, tổng CSS vượt mức cũ, WordPress tách nó
+ * thành file riêng và trang phải chờ thêm một lượt tải mới hiện chữ.
+ */
+add_filter( 'styles_inline_size_limit', static fn(): int => 80000 );
+
+/**
  * Tải sớm hai file chữ dùng cho tiêu đề và hai file cho nội dung, để chữ không đổi phông giữa chừng.
  */
 function preload_fonts(): void {
