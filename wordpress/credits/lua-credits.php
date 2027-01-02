@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lua Credits
  * Description:       Sell credit packs with WooCommerce. Customers keep a credit balance and spend it on digital downloads.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -22,10 +22,12 @@ namespace LuaCredits;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 require_once __DIR__ . '/includes/schema.php';
 require_once __DIR__ . '/includes/ledger.php';
+require_once __DIR__ . '/includes/unlocks.php';
+require_once __DIR__ . '/includes/storage.php';
 
 /**
  * Đơn hàng của WooCommerce nằm ở bảng riêng (HPOS). Plugin đọc đơn bằng wc_get_order() nên chạy được
@@ -52,12 +54,20 @@ function load(): void {
 	require_once __DIR__ . '/includes/orders.php';
 	require_once __DIR__ . '/includes/checkout.php';
 	require_once __DIR__ . '/includes/account.php';
+	require_once __DIR__ . '/includes/drawings.php';
+	require_once __DIR__ . '/includes/downloads.php';
+	require_once __DIR__ . '/includes/return-to.php';
 	require_once __DIR__ . '/includes/registration.php';
 	require_once __DIR__ . '/includes/demo.php';
 	require_once __DIR__ . '/includes/blocks.php';
 
 	if ( is_admin() ) {
 		require_once __DIR__ . '/includes/admin.php';
+		require_once __DIR__ . '/includes/drawing-editor.php';
+	}
+
+	if ( is_admin() || ( defined( 'WP_CLI' ) && \WP_CLI ) ) {
+		require_once __DIR__ . '/includes/preview.php';
 	}
 
 	if ( defined( 'WP_CLI' ) && \WP_CLI ) {

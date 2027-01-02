@@ -1,6 +1,6 @@
 <?php
 /**
- * Mục Tín dụng trong trang tài khoản của WooCommerce.
+ * Mục Tín dụng và mục Bản vẽ của tôi trong trang tài khoản của WooCommerce.
  *
  * @package LuaCredits
  */
@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /** Tên trong mã. Phần hiện trên địa chỉ đổi được, xem credits_slug(). */
 const CREDITS_ENDPOINT = 'lua-credits';
 
+const DRAWINGS_ENDPOINT = 'lua-drawings';
+
 const HISTORY_PER_PAGE = 20;
 
 /**
@@ -22,9 +24,23 @@ function credits_slug(): string {
 }
 
 /**
+ * Phần cuối địa chỉ của mục Bản vẽ của tôi.
+ */
+function my_drawings_slug(): string {
+	return sanitize_title( get_option( 'lua_credits_my_drawings_endpoint', 'my-drawings' ) );
+}
+
+/**
  * Khai báo mục mới với WooCommerce. WooCommerce tự tạo luật đường dẫn từ danh sách này.
  */
-add_filter( 'woocommerce_get_query_vars', static fn( array $vars ): array => $vars + array( CREDITS_ENDPOINT => credits_slug() ) );
+add_filter(
+	'woocommerce_get_query_vars',
+	static fn( array $vars ): array => $vars + array(
+		CREDITS_ENDPOINT  => credits_slug(),
+		DRAWINGS_ENDPOINT => my_drawings_slug(),
+	)
+);
+add_filter( 'woocommerce_endpoint_' . DRAWINGS_ENDPOINT . '_title', static fn(): string => __( 'My drawings', 'lua-credits' ) );
 add_filter( 'woocommerce_endpoint_' . CREDITS_ENDPOINT . '_title', static fn(): string => __( 'Credits', 'lua-credits' ) );
 
 /**
@@ -41,7 +57,10 @@ function is_simple_account(): bool {
  * @param array<string, string> $items Các mục.
  */
 function account_menu( $items ) {
-	$credits = array( CREDITS_ENDPOINT => __( 'Credits', 'lua-credits' ) );
+	$credits = array(
+		CREDITS_ENDPOINT  => __( 'Credits', 'lua-credits' ),
+		DRAWINGS_ENDPOINT => __( 'My drawings', 'lua-credits' ),
+	);
 	if ( ! is_simple_account() ) {
 		return array_slice( $items, 0, 1, true ) + $credits + array_slice( $items, 1, null, true );
 	}
@@ -90,6 +109,8 @@ function reason_text( object $entry ): string {
 		'purchase' => sprintf( __( 'Bought a pack, order #%d', 'lua-credits' ), $order ),
 		/* translators: %d: order number. */
 		'refund'   => sprintf( __( 'Refund of order #%d', 'lua-credits' ), $order ),
+		/* translators: %s: drawing title. */
+		'unlock'   => sprintf( __( 'Unlocked “%s”', 'lua-credits' ), $entry->note ),
 		'adjust'   => '' === $entry->note ? __( 'Adjusted by the shop', 'lua-credits' ) : $entry->note,
 		default    => $entry->note,
 	};
@@ -185,3 +206,51 @@ function render_credits_tab( $page ): void {
 	endif;
 }
 add_action( 'woocommerce_account_' . CREDITS_ENDPOINT . '_endpoint', __NAMESPACE__ . '\render_credits_tab' );
+
+/**
+ * Mục Bản vẽ của tôi: những file đã mở khóa, tải lại lúc nào cũng được.
+ */
+function render_my_drawings(): void {
+	$files  = unlocked_files( get_current_user_id() );
+	$notice = current_notice();
+	?>
+	<section id="files" class="lua-files">
+		<?php if ( $notice ) : ?>
+			<p class="lua-files-notice is-<?php echo esc_attr( $notice['type'] ); ?>" role="<?php echo 'error' === $notice['type'] ? 'alert' : 'status'; ?>"><?php echo esc_html( $notice['text'] ); ?></p>
+		<?php endif; ?>
+
+		<?php if ( ! $files ) : ?>
+			<p><?php esc_html_e( 'You have not unlocked any drawings yet. Free files do not show up here.', 'lua-credits' ); ?></p>
+		<?php else : ?>
+			<ul>
+				<?php foreach ( $files as $file ) : ?>
+					<?php
+					$drawing_id = (int) $file->drawing_id;
+					$title      = get_the_title( $drawing_id );
+					?>
+					<li>
+						<div>
+							<h2>
+								<?php if ( is_open_drawing( $drawing_id ) ) : ?>
+									<a href="<?php echo esc_url( get_permalink( $drawing_id ) ); ?>"><?php echo esc_html( $title ); ?></a>
+								<?php else : ?>
+									<?php echo esc_html( '' === $title ? __( 'Deleted drawing', 'lua-credits' ) : $title ); ?>
+								<?php endif; ?>
+							</h2>
+							<p class="lua-file-note">
+								<?php
+								/* translators: 1: file name, for example "Full version", 2: price, 3: date. */
+								echo esc_html( sprintf( __( '%1$s, %2$s, unlocked on %3$s', 'lua-credits' ), kind_label( $file->kind ), credits_text( (int) $file->credits ), local_time( $file->created_at ) ) );
+								?>
+							</p>
+						</div>
+						<div class="lua-file-action"><?php render_file_action( $drawing_id, $file->kind, true ); ?></div>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+		<p><a href="<?php echo esc_url( drawings_url() ); ?>"><?php esc_html_e( 'Browse drawings', 'lua-credits' ); ?></a></p>
+	</section>
+	<?php
+}
+add_action( 'woocommerce_account_' . DRAWINGS_ENDPOINT . '_endpoint', __NAMESPACE__ . '\render_my_drawings' );

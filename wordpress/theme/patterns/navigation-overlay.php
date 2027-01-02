@@ -10,6 +10,7 @@
  */
 
 use function LuaAtelier\Theme\account_menu;
+use function LuaAtelier\Theme\drawings_link;
 use function LuaAtelier\Theme\main_menu;
 use function LuaAtelier\Theme\menu_link;
 
@@ -28,6 +29,7 @@ use function LuaAtelier\Theme\menu_link;
 echo menu_link( __( 'Cẩm nang', 'lua-atelier' ), '/cam-nang/' )
 	. menu_link( __( 'Trắc nghiệm da', 'lua-atelier' ), '/trac-nghiem-da/' )
 	. menu_link( __( 'Câu chuyện của Lụa', 'lua-atelier' ), '/cau-chuyen/' )
+	. ( drawings_link() ? menu_link( __( 'Bản vẽ', 'lua-atelier' ), drawings_link() ) : '' )
 	. account_menu()
 	. menu_link( __( 'Tìm kiếm', 'lua-atelier' ), '/?s=' );
 // phpcs:enable

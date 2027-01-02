@@ -70,10 +70,11 @@ add_action( 'init', __NAMESPACE__ . '\register_pattern_category' );
  */
 function set_image_sizes( string $html, array $block ): string {
 	$sizes = array(
-		'is-cover' => '(min-width: 900px) 52vw, 100vw',
-		'is-strip' => '(min-width: 900px) 25vw, 50vw',
-		'is-half'  => '(min-width: 900px) 46vw, 100vw',
-		'is-card'  => '(min-width: 1280px) 400px, (min-width: 900px) 30vw, (min-width: 600px) 45vw, 100vw',
+		'is-cover'   => '(min-width: 900px) 52vw, 100vw',
+		'is-strip'   => '(min-width: 900px) 25vw, 50vw',
+		'is-half'    => '(min-width: 900px) 46vw, 100vw',
+		'is-card'    => '(min-width: 1280px) 400px, (min-width: 900px) 30vw, (min-width: 600px) 45vw, 100vw',
+		'is-drawing' => '(min-width: 900px) 52vw, 100vw',
 	);
 
 	foreach ( $sizes as $class => $value ) {
@@ -85,7 +86,7 @@ function set_image_sizes( string $html, array $block ): string {
 		if ( $tags->next_tag( 'img' ) ) {
 			$is_lazy = 'lazy' === $tags->get_attribute( 'loading' );
 			$tags->set_attribute( 'sizes', $is_lazy ? "auto, $value" : $value );
-			if ( 'is-cover' === $class ) {
+			if ( in_array( $class, array( 'is-cover', 'is-drawing' ), true ) ) {
 				$tags->set_attribute( 'fetchpriority', 'high' );
 				$tags->remove_attribute( 'loading' );
 				$tags->set_attribute( 'sizes', $value );

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-02T10:33:21+00:00\n"
-"Project-Id-Version: Lua Credits 0.1.0\n"
+"POT-Creation-Date: 2027-01-02T12:52:49+00:00\n"
+"Project-Id-Version: Lua Credits 0.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lua-credits\n"
 "X-Domain: lua-credits\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -29,10 +29,15 @@ msgstr ""
 msgid "Lụa Atelier"
 msgstr ""
 
-#: includes/account.php:28
+#: includes/account.php:43
+#: includes/account.php:62
+msgid "My drawings"
+msgstr ""
+
 #: includes/account.php:44
-#: includes/account.php:160
-#: includes/account.php:169
+#: includes/account.php:61
+#: includes/account.php:181
+#: includes/account.php:190
 #: includes/admin.php:24
 #: includes/admin.php:88
 #: includes/admin.php:161
@@ -41,13 +46,13 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
-#: includes/account.php:51
-#: includes/account.php:57
+#: includes/account.php:70
+#: includes/account.php:76
 msgid "Name and password"
 msgstr ""
 
 #. translators: %s: number of credits.
-#: includes/account.php:77
+#: includes/account.php:96
 #, php-format
 msgid "%s credit"
 msgid_plural "%s credits"
@@ -55,74 +60,100 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: order number.
-#: includes/account.php:90
+#: includes/account.php:109
 #, php-format
 msgid "Bought a pack, order #%d"
 msgstr ""
 
 #. translators: %d: order number.
-#: includes/account.php:92
+#: includes/account.php:111
 #, php-format
 msgid "Refund of order #%d"
 msgstr ""
 
-#: includes/account.php:93
+#. translators: %s: drawing title.
+#: includes/account.php:113
+#, php-format
+msgid "Unlocked “%s”"
+msgstr ""
+
+#: includes/account.php:114
 msgid "Adjusted by the shop"
 msgstr ""
 
-#: includes/account.php:139
+#: includes/account.php:160
 msgid "credit left"
 msgid_plural "credits left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/account.php:141
+#: includes/account.php:162
+#: includes/downloads.php:222
 msgid "Buy credits"
 msgstr ""
 
-#: includes/account.php:143
+#: includes/account.php:164
 #: includes/admin.php:102
 msgid "Account code"
 msgstr ""
 
-#: includes/account.php:148
+#: includes/account.php:169
 #: includes/admin.php:178
 msgid "History"
 msgstr ""
 
-#: includes/account.php:150
+#: includes/account.php:171
 msgid "Nothing here yet. Credits you buy or spend will show up in this list."
 msgstr ""
 
-#: includes/account.php:158
-#: includes/account.php:167
+#: includes/account.php:179
+#: includes/account.php:188
 #: includes/admin.php:182
 msgid "Date"
 msgstr ""
 
-#: includes/account.php:159
-#: includes/account.php:168
+#: includes/account.php:180
+#: includes/account.php:189
 #: includes/admin.php:183
 msgid "What happened"
 msgstr ""
 
-#: includes/account.php:161
-#: includes/account.php:170
+#: includes/account.php:182
+#: includes/account.php:191
 #: includes/admin.php:103
 #: includes/admin.php:185
 msgid "Balance"
 msgstr ""
 
-#: includes/account.php:176
+#: includes/account.php:197
 msgid "History pages"
 msgstr ""
 
-#: includes/account.php:178
+#: includes/account.php:199
 msgid "Newer"
 msgstr ""
 
-#: includes/account.php:181
+#: includes/account.php:202
 msgid "Older"
+msgstr ""
+
+#: includes/account.php:223
+msgid "You have not unlocked any drawings yet. Free files do not show up here."
+msgstr ""
+
+#: includes/account.php:237
+msgid "Deleted drawing"
+msgstr ""
+
+#. translators: 1: file name, for example "Full version", 2: price, 3: date.
+#: includes/account.php:243
+#, php-format
+msgid "%1$s, %2$s, unlocked on %3$s"
+msgstr ""
+
+#: includes/account.php:252
+#: includes/checkout.php:156
+msgid "Browse drawings"
 msgstr ""
 
 #: includes/admin.php:92
@@ -197,20 +228,36 @@ msgstr ""
 msgid "You are not allowed to change credits."
 msgstr ""
 
-#: includes/blocks.php:30
+#: includes/blocks.php:31
 msgid "Credit packs"
 msgstr ""
 
-#: includes/blocks.php:31
+#: includes/blocks.php:32
 msgid "All credit packs on sale, each with a buy button."
 msgstr ""
 
-#: includes/blocks.php:39
+#: includes/blocks.php:40
 msgid "Account link"
 msgstr ""
 
-#: includes/blocks.php:40
+#: includes/blocks.php:41
 msgid "Link to the account page, with the credit balance when logged in."
+msgstr ""
+
+#: includes/blocks.php:49
+msgid "Drawing downloads"
+msgstr ""
+
+#: includes/blocks.php:50
+msgid "The files of a drawing, with their prices and buttons."
+msgstr ""
+
+#: includes/blocks.php:59
+msgid "Drawing price"
+msgstr ""
+
+#: includes/blocks.php:60
+msgid "One line with the price of each file, for lists of drawings."
 msgstr ""
 
 #: includes/blocks/account-link.php:14
@@ -221,18 +268,55 @@ msgstr ""
 msgid "Your account:"
 msgstr ""
 
-#: includes/blocks/packs.php:19
+#. translators: %s: price, for example "2 credits".
+#: includes/blocks/drawing-files.php:22
+#: includes/downloads.php:235
+msgid "Download"
+msgstr ""
+
+#: includes/blocks/drawing-files.php:29
+msgid "The files are not ready yet."
+msgstr ""
+
+#: includes/blocks/drawing-files.php:40
+#: includes/drawing-editor.php:158
+msgid "Unlocked"
+msgstr ""
+
+#: includes/blocks/drawing-files.php:42
+msgid "Free"
+msgstr ""
+
+#. translators: 1: file type, 2: width in pixels, 3: height in pixels, 4: file size.
+#: includes/blocks/drawing-files.php:49
+#, php-format
+msgid "%1$s, %2$s × %3$s pixels, %4$s"
+msgstr ""
+
+#. translators: %s: balance, for example "12 credits".
+#: includes/blocks/drawing-files.php:61
+#, php-format
+msgid "You have %s."
+msgstr ""
+
+#. translators: %s: drawing title.
+#: includes/blocks/packs.php:23
+#, php-format
+msgid "After paying, you can go straight back to “%s”."
+msgstr ""
+
+#: includes/blocks/packs.php:28
 msgid "No packs are on sale right now."
 msgstr ""
 
 #. translators: %s: price of one credit.
-#: includes/blocks/packs.php:34
+#: includes/blocks/packs.php:43
 #, php-format
 msgid "%s per credit"
 msgstr ""
 
 #. translators: %s: pack size, for example "12 credits".
-#: includes/blocks/packs.php:43
+#: includes/blocks/packs.php:52
 #, php-format
 msgid "Buy %s"
 msgstr ""
@@ -242,7 +326,7 @@ msgid "Create an account or log in first, so your credits have a place to go. Yo
 msgstr ""
 
 #. translators: %s: number of credits.
-#: includes/checkout.php:131
+#: includes/checkout.php:133
 #, php-format
 msgid "%s credit added"
 msgid_plural "%s credits added"
@@ -250,16 +334,22 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: balance.
-#: includes/checkout.php:137
+#: includes/checkout.php:139
 #, php-format
 msgid "You now have %s."
 msgstr ""
 
-#: includes/checkout.php:141
+#: includes/checkout.php:143
 msgid "Your credits will be added as soon as the payment is confirmed."
 msgstr ""
 
-#: includes/checkout.php:143
+#. translators: %s: drawing title.
+#: includes/checkout.php:150
+#, php-format
+msgid "Back to “%s”"
+msgstr ""
+
+#: includes/checkout.php:157
 msgid "See your credits"
 msgstr ""
 
@@ -306,6 +396,164 @@ msgstr ""
 msgid "Demo only. No real money is charged, and no card number is asked for."
 msgstr ""
 
+#: includes/downloads.php:44
+msgid "Unlocked. You can download it now, and again whenever you need it."
+msgstr ""
+
+#: includes/downloads.php:48
+msgid "You do not have enough credits. Nothing was taken from your balance."
+msgstr ""
+
+#: includes/downloads.php:52
+msgid "The price has just changed, so nothing was taken from your balance. Check the new price below."
+msgstr ""
+
+#. translators: %s: number of downloads.
+#: includes/downloads.php:57
+#, php-format
+msgid "You have reached the limit of %s downloads in 24 hours. Please come back later."
+msgstr ""
+
+#: includes/downloads.php:61
+msgid "Something went wrong on our side. Your credits are safe. Please try again."
+msgstr ""
+
+#: includes/downloads.php:95
+msgid "This file is no longer available."
+msgstr ""
+
+#: includes/downloads.php:214
+msgid "Sign up to unlock"
+msgstr ""
+
+#: includes/downloads.php:214
+msgid "Sign up to download"
+msgstr ""
+
+#. translators: %s: number of credits, for example "2 credits".
+#: includes/downloads.php:224
+#, php-format
+msgid "You need %s more."
+msgstr ""
+
+#: includes/downloads.php:229
+msgid "No longer available"
+msgstr ""
+
+#: includes/downloads.php:235
+#, php-format
+msgid "Unlock for %s"
+msgstr ""
+
+#: includes/drawing-editor.php:35
+msgid "Files and prices"
+msgstr ""
+
+#: includes/drawing-editor.php:46
+msgid "The files are kept in a private folder. Customers only get them through this site."
+msgstr ""
+
+#. translators: 1: width in pixels, 2: height in pixels, 3: file size.
+#: includes/drawing-editor.php:57
+#, php-format
+msgid "Current file: %1$d × %2$d pixels, %3$s"
+msgstr ""
+
+#: includes/drawing-editor.php:59
+msgid "No file yet."
+msgstr ""
+
+#: includes/drawing-editor.php:64
+msgid "Replace with"
+msgstr ""
+
+#: includes/drawing-editor.php:64
+msgid "Choose a file"
+msgstr ""
+
+#: includes/drawing-editor.php:68
+msgid "Price in credits"
+msgstr ""
+
+#: includes/drawing-editor.php:70
+msgid "0 means free for anyone with an account."
+msgstr ""
+
+#. translators: 1: number of pixels, 2: file size.
+#: includes/drawing-editor.php:79
+#, php-format
+msgid "PNG, JPG or WebP, up to %1$s pixels on the longest side and %2$s. If you do not choose a preview image, one is made from the full version."
+msgstr ""
+
+#: includes/drawing-editor.php:107
+msgid "The upload did not finish. The file may be larger than the server allows."
+msgstr ""
+
+#: includes/drawing-editor.php:157
+msgid "Prices"
+msgstr ""
+
+#: includes/drawing-editor.php:167
+msgid "No files yet"
+msgstr ""
+
+#: includes/drawings.php:52
+msgid "Drawings"
+msgstr ""
+
+#: includes/drawings.php:53
+msgid "Drawing"
+msgstr ""
+
+#: includes/drawings.php:54
+#: includes/drawings.php:55
+msgid "Add drawing"
+msgstr ""
+
+#: includes/drawings.php:56
+msgid "Edit drawing"
+msgstr ""
+
+#: includes/drawings.php:57
+msgid "View drawing"
+msgstr ""
+
+#: includes/drawings.php:58
+msgid "Search drawings"
+msgstr ""
+
+#: includes/drawings.php:59
+msgid "No drawings yet."
+msgstr ""
+
+#: includes/drawings.php:60
+msgid "All drawings"
+msgstr ""
+
+#: includes/drawings.php:61
+msgid "Preview image"
+msgstr ""
+
+#: includes/drawings.php:62
+msgid "Choose a preview image"
+msgstr ""
+
+#: includes/drawings.php:64
+msgid "Drawings to download. Some files are free, others are unlocked with credits."
+msgstr ""
+
+#: includes/drawings.php:102
+msgid "Full version"
+msgstr ""
+
+#: includes/drawings.php:102
+msgid "Basic version"
+msgstr ""
+
+#: includes/drawings.php:206
+msgid "free"
+msgstr ""
+
 #: includes/orders.php:94
 msgid "No credits were added: this order is not linked to an account. Choose the customer, then run the order action “Add purchased credits”."
 msgstr ""
@@ -336,12 +584,26 @@ msgstr ""
 msgid "Add purchased credits (safe to repeat)"
 msgstr ""
 
-#: includes/packs.php:159
+#: includes/packs.php:160
 msgid "Credits in this pack"
 msgstr ""
 
-#: includes/packs.php:160
+#: includes/packs.php:161
 msgid "Leave at 0 if this product is not a credit pack."
+msgstr ""
+
+#: includes/preview.php:34
+msgid "This server cannot draw text on images, so the preview could not be made. Please choose a preview image by hand."
+msgstr ""
+
+#: includes/preview.php:50
+msgid "Preview"
+msgstr ""
+
+#. translators: %s: drawing title.
+#: includes/preview.php:79
+#, php-format
+msgid "Small preview of the drawing “%s”"
 msgstr ""
 
 #. translators: %d: number of characters.
@@ -366,4 +628,56 @@ msgstr ""
 
 #: includes/registration.php:88
 msgid "Too many accounts were created from this network. Please try again in an hour."
+msgstr ""
+
+#. translators: %s: drawing title.
+#: includes/return-to.php:69
+#, php-format
+msgid "Log in or create an account, then you go straight back to “%s”."
+msgstr ""
+
+#: includes/storage.php:43
+msgid "The private folder cannot be written to. Check its permissions."
+msgstr ""
+
+#: includes/storage.php:70
+msgid "Use a PNG, JPG or WebP image."
+msgstr ""
+
+#. translators: %s: number of pixels.
+#: includes/storage.php:74
+#, php-format
+msgid "The image is too large. The longest side can be %s pixels at most."
+msgstr ""
+
+#: includes/storage.php:86
+msgid "The file could not be saved."
+msgstr ""
+
+#: includes/storage.php:149
+msgid "Paid files cannot be opened with a direct link"
+msgstr ""
+
+#: includes/storage.php:152
+msgid "Security"
+msgstr ""
+
+#: includes/storage.php:155
+msgid "The private folder is outside the public part of the site, or the server refuses to open it."
+msgstr ""
+
+#: includes/storage.php:170
+msgid "Anyone can open paid files with a direct link"
+msgstr ""
+
+#: includes/storage.php:172
+msgid "The server ignores the .htaccess file in the private folder. This is normal on Nginx. Move the folder outside the public part of the site and set LUA_PRIVATE_DIR in wp-config.php."
+msgstr ""
+
+#: includes/storage.php:174
+msgid "Could not check whether paid files are private"
+msgstr ""
+
+#: includes/storage.php:186
+msgid "Private files"
 msgstr ""

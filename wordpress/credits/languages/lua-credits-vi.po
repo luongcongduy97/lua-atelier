@@ -1,16 +1,12 @@
+# Bản dịch tiếng Việt của Lua Credits.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: vi\n"
-"Language-Team: \n"
-"Last-Translator: \n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-02T10:33:21+00:00\n"
-"POT-Creation-Date: 2027-01-02T10:27:16+00:00\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Project-Id-Version: Lua Credits\n"
-"Report-Msgid-Bugs-To: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: lua-credits\n"
 
 #. Plugin Name of the plugin
@@ -28,10 +24,15 @@ msgstr "Bán gói tín dụng bằng WooCommerce. Khách giữ số dư tín d�
 msgid "Lụa Atelier"
 msgstr "Lụa Atelier"
 
-#: includes/account.php:28
+#: includes/account.php:43
+#: includes/account.php:62
+msgid "My drawings"
+msgstr "Bản vẽ của tôi"
+
 #: includes/account.php:44
-#: includes/account.php:160
-#: includes/account.php:169
+#: includes/account.php:61
+#: includes/account.php:181
+#: includes/account.php:190
 #: includes/admin.php:24
 #: includes/admin.php:88
 #: includes/admin.php:161
@@ -40,87 +41,113 @@ msgstr "Lụa Atelier"
 msgid "Credits"
 msgstr "Tín dụng"
 
-#: includes/account.php:51
-#: includes/account.php:57
+#: includes/account.php:70
+#: includes/account.php:76
 msgid "Name and password"
 msgstr "Tên và mật khẩu"
 
 #. translators: %s: number of credits.
-#: includes/account.php:77
+#: includes/account.php:96
 #, php-format
 msgid "%s credit"
 msgid_plural "%s credits"
 msgstr[0] "%s tín dụng"
 
 #. translators: %d: order number.
-#: includes/account.php:90
+#: includes/account.php:109
 #, php-format
 msgid "Bought a pack, order #%d"
 msgstr "Mua gói, đơn hàng #%d"
 
 #. translators: %d: order number.
-#: includes/account.php:92
+#: includes/account.php:111
 #, php-format
 msgid "Refund of order #%d"
 msgstr "Hoàn tiền đơn hàng #%d"
 
-#: includes/account.php:93
+#. translators: %s: drawing title.
+#: includes/account.php:113
+#, php-format
+msgid "Unlocked “%s”"
+msgstr "Mở khóa “%s”"
+
+#: includes/account.php:114
 msgid "Adjusted by the shop"
 msgstr "Cửa hàng điều chỉnh"
 
-#: includes/account.php:139
+#: includes/account.php:160
 msgid "credit left"
 msgid_plural "credits left"
 msgstr[0] "tín dụng còn lại"
 
-#: includes/account.php:141
+#: includes/account.php:162
+#: includes/downloads.php:222
 msgid "Buy credits"
 msgstr "Mua tín dụng"
 
-#: includes/account.php:143
+#: includes/account.php:164
 #: includes/admin.php:102
 msgid "Account code"
 msgstr "Mã tài khoản"
 
-#: includes/account.php:148
+#: includes/account.php:169
 #: includes/admin.php:178
 msgid "History"
 msgstr "Lịch sử"
 
-#: includes/account.php:150
+#: includes/account.php:171
 msgid "Nothing here yet. Credits you buy or spend will show up in this list."
 msgstr "Chưa có gì. Tín dụng bạn mua hoặc dùng sẽ hiện ở đây."
 
-#: includes/account.php:158
-#: includes/account.php:167
+#: includes/account.php:179
+#: includes/account.php:188
 #: includes/admin.php:182
 msgid "Date"
 msgstr "Ngày"
 
-#: includes/account.php:159
-#: includes/account.php:168
+#: includes/account.php:180
+#: includes/account.php:189
 #: includes/admin.php:183
 msgid "What happened"
 msgstr "Nội dung"
 
-#: includes/account.php:161
-#: includes/account.php:170
+#: includes/account.php:182
+#: includes/account.php:191
 #: includes/admin.php:103
 #: includes/admin.php:185
 msgid "Balance"
 msgstr "Số dư"
 
-#: includes/account.php:176
+#: includes/account.php:197
 msgid "History pages"
 msgstr "Các trang lịch sử"
 
-#: includes/account.php:178
+#: includes/account.php:199
 msgid "Newer"
 msgstr "Mới hơn"
 
-#: includes/account.php:181
+#: includes/account.php:202
 msgid "Older"
 msgstr "Cũ hơn"
+
+#: includes/account.php:223
+msgid "You have not unlocked any drawings yet. Free files do not show up here."
+msgstr "Bạn chưa mở khóa bản vẽ nào. File miễn phí không hiện ở đây."
+
+#: includes/account.php:237
+msgid "Deleted drawing"
+msgstr "Bản vẽ đã xóa"
+
+#. translators: 1: file name, for example "Full version", 2: price, 3: date.
+#: includes/account.php:243
+#, php-format
+msgid "%1$s, %2$s, unlocked on %3$s"
+msgstr "%1$s, %2$s, mở khóa %3$s"
+
+#: includes/account.php:252
+#: includes/checkout.php:156
+msgid "Browse drawings"
+msgstr "Xem các bản vẽ"
 
 #: includes/admin.php:92
 msgid "Account code, email or name"
@@ -194,21 +221,37 @@ msgstr "Người làm"
 msgid "You are not allowed to change credits."
 msgstr "Bạn không có quyền thay đổi tín dụng."
 
-#: includes/blocks.php:30
+#: includes/blocks.php:31
 msgid "Credit packs"
 msgstr "Gói tín dụng"
 
-#: includes/blocks.php:31
+#: includes/blocks.php:32
 msgid "All credit packs on sale, each with a buy button."
 msgstr "Các gói đang bán, mỗi gói có nút mua."
 
-#: includes/blocks.php:39
+#: includes/blocks.php:40
 msgid "Account link"
 msgstr "Link tài khoản"
 
-#: includes/blocks.php:40
+#: includes/blocks.php:41
 msgid "Link to the account page, with the credit balance when logged in."
 msgstr "Link tới trang tài khoản, kèm số dư khi đã đăng nhập."
+
+#: includes/blocks.php:49
+msgid "Drawing downloads"
+msgstr "Khung tải bản vẽ"
+
+#: includes/blocks.php:50
+msgid "The files of a drawing, with their prices and buttons."
+msgstr "Các file của một bản vẽ, kèm giá và nút bấm."
+
+#: includes/blocks.php:59
+msgid "Drawing price"
+msgstr "Giá bản vẽ"
+
+#: includes/blocks.php:60
+msgid "One line with the price of each file, for lists of drawings."
+msgstr "Giá của từng file, dùng cho danh sách bản vẽ."
 
 #: includes/blocks/account-link.php:14
 msgid "Account"
@@ -218,18 +261,55 @@ msgstr "Tài khoản"
 msgid "Your account:"
 msgstr "Tài khoản của bạn:"
 
-#: includes/blocks/packs.php:19
+#. translators: %s: price, for example "2 credits".
+#: includes/blocks/drawing-files.php:22
+#: includes/downloads.php:235
+msgid "Download"
+msgstr "Tải về"
+
+#: includes/blocks/drawing-files.php:29
+msgid "The files are not ready yet."
+msgstr "File chưa sẵn sàng."
+
+#: includes/blocks/drawing-files.php:40
+#: includes/drawing-editor.php:158
+msgid "Unlocked"
+msgstr "Đã mở khóa"
+
+#: includes/blocks/drawing-files.php:42
+msgid "Free"
+msgstr "Miễn phí"
+
+#. translators: 1: file type, 2: width in pixels, 3: height in pixels, 4: file size.
+#: includes/blocks/drawing-files.php:49
+#, php-format
+msgid "%1$s, %2$s × %3$s pixels, %4$s"
+msgstr "%1$s, %2$s × %3$s pixel, %4$s"
+
+#. translators: %s: balance, for example "12 credits".
+#: includes/blocks/drawing-files.php:61
+#, php-format
+msgid "You have %s."
+msgstr "Bạn có %s."
+
+#. translators: %s: drawing title.
+#: includes/blocks/packs.php:23
+#, php-format
+msgid "After paying, you can go straight back to “%s”."
+msgstr "Trả tiền xong, bạn quay lại được ngay “%s”."
+
+#: includes/blocks/packs.php:28
 msgid "No packs are on sale right now."
 msgstr "Hiện chưa có gói nào đang bán."
 
 #. translators: %s: price of one credit.
-#: includes/blocks/packs.php:34
+#: includes/blocks/packs.php:43
 #, php-format
 msgid "%s per credit"
 msgstr "%s mỗi tín dụng"
 
 #. translators: %s: pack size, for example "12 credits".
-#: includes/blocks/packs.php:43
+#: includes/blocks/packs.php:52
 #, php-format
 msgid "Buy %s"
 msgstr "Mua %s"
@@ -239,23 +319,29 @@ msgid "Create an account or log in first, so your credits have a place to go. Yo
 msgstr "Bạn tạo tài khoản hoặc đăng nhập trước, để tín dụng có chỗ cộng vào. Gói bạn chọn vẫn được giữ."
 
 #. translators: %s: number of credits.
-#: includes/checkout.php:131
+#: includes/checkout.php:133
 #, php-format
 msgid "%s credit added"
 msgid_plural "%s credits added"
 msgstr[0] "Đã cộng %s tín dụng"
 
 #. translators: %s: balance.
-#: includes/checkout.php:137
+#: includes/checkout.php:139
 #, php-format
 msgid "You now have %s."
 msgstr "Bây giờ bạn có %s."
 
-#: includes/checkout.php:141
+#: includes/checkout.php:143
 msgid "Your credits will be added as soon as the payment is confirmed."
 msgstr "Tín dụng sẽ được cộng ngay khi xác nhận đã nhận tiền."
 
-#: includes/checkout.php:143
+#. translators: %s: drawing title.
+#: includes/checkout.php:150
+#, php-format
+msgid "Back to “%s”"
+msgstr "Quay lại “%s”"
+
+#: includes/checkout.php:157
 msgid "See your credits"
 msgstr "Xem tín dụng của bạn"
 
@@ -302,6 +388,164 @@ msgstr "Hoàn tiền thử %s. Không có tiền thật nào di chuyển."
 msgid "Demo only. No real money is charged, and no card number is asked for."
 msgstr "Bản demo, không trừ tiền thật và không hỏi số thẻ."
 
+#: includes/downloads.php:44
+msgid "Unlocked. You can download it now, and again whenever you need it."
+msgstr "Đã mở khóa. Bạn tải về được ngay, sau này cần thì tải lại không tốn thêm."
+
+#: includes/downloads.php:48
+msgid "You do not have enough credits. Nothing was taken from your balance."
+msgstr "Bạn chưa đủ tín dụng. Số dư của bạn vẫn giữ nguyên."
+
+#: includes/downloads.php:52
+msgid "The price has just changed, so nothing was taken from your balance. Check the new price below."
+msgstr "Giá vừa thay đổi nên chưa có tín dụng nào bị trừ. Bạn xem giá mới bên dưới nhé."
+
+#. translators: %s: number of downloads.
+#: includes/downloads.php:57
+#, php-format
+msgid "You have reached the limit of %s downloads in 24 hours. Please come back later."
+msgstr "Bạn đã tải đủ %s lượt trong 24 giờ. Bạn quay lại sau nhé."
+
+#: includes/downloads.php:61
+msgid "Something went wrong on our side. Your credits are safe. Please try again."
+msgstr "Trang đang gặp lỗi. Tín dụng của bạn vẫn còn nguyên. Bạn thử lại nhé."
+
+#: includes/downloads.php:95
+msgid "This file is no longer available."
+msgstr "File này không còn nữa."
+
+#: includes/downloads.php:214
+msgid "Sign up to unlock"
+msgstr "Đăng ký để mở khóa"
+
+#: includes/downloads.php:214
+msgid "Sign up to download"
+msgstr "Đăng ký để tải"
+
+#. translators: %s: number of credits, for example "2 credits".
+#: includes/downloads.php:224
+#, php-format
+msgid "You need %s more."
+msgstr "Bạn cần thêm %s."
+
+#: includes/downloads.php:229
+msgid "No longer available"
+msgstr "Không còn nữa"
+
+#: includes/downloads.php:235
+#, php-format
+msgid "Unlock for %s"
+msgstr "Mở khóa với %s"
+
+#: includes/drawing-editor.php:35
+msgid "Files and prices"
+msgstr "File và giá"
+
+#: includes/drawing-editor.php:46
+msgid "The files are kept in a private folder. Customers only get them through this site."
+msgstr "File nằm trong thư mục riêng. Khách chỉ lấy được qua trang web này."
+
+#. translators: 1: width in pixels, 2: height in pixels, 3: file size.
+#: includes/drawing-editor.php:57
+#, php-format
+msgid "Current file: %1$d × %2$d pixels, %3$s"
+msgstr "File hiện tại: %1$d × %2$d pixel, %3$s"
+
+#: includes/drawing-editor.php:59
+msgid "No file yet."
+msgstr "Chưa có file."
+
+#: includes/drawing-editor.php:64
+msgid "Replace with"
+msgstr "Thay bằng"
+
+#: includes/drawing-editor.php:64
+msgid "Choose a file"
+msgstr "Chọn file"
+
+#: includes/drawing-editor.php:68
+msgid "Price in credits"
+msgstr "Giá, tính bằng tín dụng"
+
+#: includes/drawing-editor.php:70
+msgid "0 means free for anyone with an account."
+msgstr "0 là miễn phí cho người có tài khoản."
+
+#. translators: 1: number of pixels, 2: file size.
+#: includes/drawing-editor.php:79
+#, php-format
+msgid "PNG, JPG or WebP, up to %1$s pixels on the longest side and %2$s. If you do not choose a preview image, one is made from the full version."
+msgstr "PNG, JPG hoặc WebP, cạnh dài nhất tối đa %1$s pixel, nặng tối đa %2$s. Nếu bạn không chọn ảnh xem thử, trang tự tạo từ bản đầy đủ."
+
+#: includes/drawing-editor.php:107
+msgid "The upload did not finish. The file may be larger than the server allows."
+msgstr "Tải lên chưa xong. Có thể file nặng hơn mức máy chủ cho phép."
+
+#: includes/drawing-editor.php:157
+msgid "Prices"
+msgstr "Giá"
+
+#: includes/drawing-editor.php:167
+msgid "No files yet"
+msgstr "Chưa có file"
+
+#: includes/drawings.php:52
+msgid "Drawings"
+msgstr "Bản vẽ"
+
+#: includes/drawings.php:53
+msgid "Drawing"
+msgstr "Bản vẽ"
+
+#: includes/drawings.php:54
+#: includes/drawings.php:55
+msgid "Add drawing"
+msgstr "Thêm bản vẽ"
+
+#: includes/drawings.php:56
+msgid "Edit drawing"
+msgstr "Sửa bản vẽ"
+
+#: includes/drawings.php:57
+msgid "View drawing"
+msgstr "Xem bản vẽ"
+
+#: includes/drawings.php:58
+msgid "Search drawings"
+msgstr "Tìm bản vẽ"
+
+#: includes/drawings.php:59
+msgid "No drawings yet."
+msgstr "Chưa có bản vẽ nào."
+
+#: includes/drawings.php:60
+msgid "All drawings"
+msgstr "Tất cả bản vẽ"
+
+#: includes/drawings.php:61
+msgid "Preview image"
+msgstr "Ảnh xem thử"
+
+#: includes/drawings.php:62
+msgid "Choose a preview image"
+msgstr "Chọn ảnh xem thử"
+
+#: includes/drawings.php:64
+msgid "Drawings to download. Some files are free, others are unlocked with credits."
+msgstr "Bản vẽ để tải về. Có file miễn phí, có file mở khóa bằng tín dụng."
+
+#: includes/drawings.php:102
+msgid "Full version"
+msgstr "Bản đầy đủ"
+
+#: includes/drawings.php:102
+msgid "Basic version"
+msgstr "Bản cơ bản"
+
+#: includes/drawings.php:206
+msgid "free"
+msgstr "miễn phí"
+
 #: includes/orders.php:94
 msgid "No credits were added: this order is not linked to an account. Choose the customer, then run the order action “Add purchased credits”."
 msgstr "Chưa cộng tín dụng: đơn này chưa gắn với tài khoản nào. Chọn khách hàng, rồi chạy thao tác “Cộng tín dụng đã mua”."
@@ -332,13 +576,27 @@ msgstr "Chưa cập nhật được số dư. Xem nhật ký, rồi chạy thao 
 msgid "Add purchased credits (safe to repeat)"
 msgstr "Cộng tín dụng đã mua (bấm lại không cộng thêm)"
 
-#: includes/packs.php:159
+#: includes/packs.php:160
 msgid "Credits in this pack"
 msgstr "Số tín dụng của gói"
 
-#: includes/packs.php:160
+#: includes/packs.php:161
 msgid "Leave at 0 if this product is not a credit pack."
 msgstr "Để 0 nếu sản phẩm này không phải gói tín dụng."
+
+#: includes/preview.php:34
+msgid "This server cannot draw text on images, so the preview could not be made. Please choose a preview image by hand."
+msgstr "Máy chủ không in được chữ lên ảnh nên chưa tạo được ảnh xem thử. Bạn chọn ảnh bằng tay nhé."
+
+#: includes/preview.php:50
+msgid "Preview"
+msgstr "Xem thử"
+
+#. translators: %s: drawing title.
+#: includes/preview.php:79
+#, php-format
+msgid "Small preview of the drawing “%s”"
+msgstr "Ảnh nhỏ xem thử bản vẽ “%s”"
 
 #. translators: %d: number of characters.
 #: includes/registration.php:25
@@ -363,3 +621,55 @@ msgstr "Chưa tạo được tài khoản. Bạn thử lại nhé."
 #: includes/registration.php:88
 msgid "Too many accounts were created from this network. Please try again in an hour."
 msgstr "Có quá nhiều tài khoản được tạo từ mạng này. Bạn thử lại sau một giờ nhé."
+
+#. translators: %s: drawing title.
+#: includes/return-to.php:69
+#, php-format
+msgid "Log in or create an account, then you go straight back to “%s”."
+msgstr "Bạn đăng nhập hoặc tạo tài khoản, rồi trang đưa bạn về đúng “%s”."
+
+#: includes/storage.php:43
+msgid "The private folder cannot be written to. Check its permissions."
+msgstr "Không ghi được vào thư mục riêng. Kiểm tra quyền của thư mục."
+
+#: includes/storage.php:70
+msgid "Use a PNG, JPG or WebP image."
+msgstr "Chỉ nhận ảnh PNG, JPG hoặc WebP."
+
+#. translators: %s: number of pixels.
+#: includes/storage.php:74
+#, php-format
+msgid "The image is too large. The longest side can be %s pixels at most."
+msgstr "Ảnh quá lớn. Cạnh dài nhất tối đa %s pixel."
+
+#: includes/storage.php:86
+msgid "The file could not be saved."
+msgstr "Chưa lưu được file."
+
+#: includes/storage.php:149
+msgid "Paid files cannot be opened with a direct link"
+msgstr "Không mở được file trả phí bằng link trực tiếp"
+
+#: includes/storage.php:152
+msgid "Security"
+msgstr "Bảo mật"
+
+#: includes/storage.php:155
+msgid "The private folder is outside the public part of the site, or the server refuses to open it."
+msgstr "Thư mục riêng nằm ngoài phần công khai của trang, hoặc máy chủ từ chối mở."
+
+#: includes/storage.php:170
+msgid "Anyone can open paid files with a direct link"
+msgstr "Ai cũng mở được file trả phí bằng link trực tiếp"
+
+#: includes/storage.php:172
+msgid "The server ignores the .htaccess file in the private folder. This is normal on Nginx. Move the folder outside the public part of the site and set LUA_PRIVATE_DIR in wp-config.php."
+msgstr "Máy chủ bỏ qua file .htaccess trong thư mục riêng. Nginx luôn như vậy. Chuyển thư mục ra ngoài phần công khai của trang, rồi đặt LUA_PRIVATE_DIR trong wp-config.php."
+
+#: includes/storage.php:174
+msgid "Could not check whether paid files are private"
+msgstr "Chưa kiểm tra được file trả phí có kín không"
+
+#: includes/storage.php:186
+msgid "Private files"
+msgstr "File riêng"

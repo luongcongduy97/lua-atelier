@@ -64,6 +64,13 @@ function main_menu(): string {
 }
 
 /**
+ * Địa chỉ thư viện bản vẽ, hoặc rỗng khi plugin lua-credits đang tắt hay chưa có bản vẽ nào.
+ */
+function drawings_link(): string {
+	return function_exists( 'LuaCredits\drawings_url' ) && wp_count_posts( 'lua_drawing' )->publish ? \LuaCredits\drawings_url() : '';
+}
+
+/**
  * Mục Mua tín dụng và Tài khoản, chỉ có khi plugin lua-credits đang chạy.
  */
 function account_menu(): string {

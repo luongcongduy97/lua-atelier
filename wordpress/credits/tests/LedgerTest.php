@@ -81,7 +81,7 @@ final class LedgerTest extends CreditsTestCase {
 	public function test_twenty_requests_cannot_share_one_credit(): void {
 		$user = $this->customer( 1 );
 
-		$results = $this->at_once( $user, -1, array_map( static fn( int $i ): string => "race:$user:$i", range( 1, 20 ) ) );
+		$results = $this->at_once( array_map( static fn( int $i ): array => array( 'record', $user, -1, "race:$user:$i" ), range( 1, 20 ) ) );
 
 		$this->assertSame( array( 'done' => 1, 'short' => 19 ), $results );
 		$this->assertBalance( 0, $user );
@@ -90,7 +90,7 @@ final class LedgerTest extends CreditsTestCase {
 	public function test_twenty_notices_for_one_order_add_credits_once(): void {
 		$user = $this->customer();
 
-		$results = $this->at_once( $user, 12, array_fill( 0, 20, "order-race:$user" ) );
+		$results = $this->at_once( array_fill( 0, 20, array( 'record', $user, 12, "order-race:$user" ) ) );
 
 		$this->assertSame( array( 'done' => 1, 'duplicate' => 19 ), $results );
 		$this->assertBalance( 12, $user );
@@ -99,7 +99,7 @@ final class LedgerTest extends CreditsTestCase {
 	public function test_twenty_requests_open_one_account(): void {
 		$user = $this->customer();
 
-		$results = $this->at_once( $user, 1, array_map( static fn( int $i ): string => "open:$user:$i", range( 1, 20 ) ) );
+		$results = $this->at_once( array_map( static fn( int $i ): array => array( 'record', $user, 1, "open:$user:$i" ), range( 1, 20 ) ) );
 
 		$this->assertSame( array( 'done' => 20 ), $results );
 		$this->assertSame( 20, balance( $user ) );

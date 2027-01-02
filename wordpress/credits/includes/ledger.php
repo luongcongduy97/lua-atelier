@@ -96,9 +96,10 @@ function balance( int $user_id ): int {
  *
  * @param int    $user_id ID người dùng.
  * @param int    $amount  Số dương là cộng, số âm là trừ.
- * @param string $reason  purchase, refund, adjust.
+ * @param string $reason  purchase, refund, adjust, unlock.
  * @param string $ref     Tên của việc này, ví dụ order:123. Cùng tên thì chỉ ghi một lần.
- * @param array  $details order_id, actor_id (ai làm), note, và partial: true thì không đủ vẫn trừ tới 0.
+ * @param array  $details order_id, actor_id (ai làm), note; partial: true thì không đủ vẫn trừ tới 0;
+ *                        within: hàm chạy trong cùng giao dịch, ném lỗi thì số dư cũng trở về như cũ.
  * @return array{status: string, amount: int, balance: int} status là done, duplicate (đã ghi trước đó) hoặc short (không đủ). Chỉ done mới đổi số dư.
  * @throws \Throwable Khi database lỗi (thường là Ledger_Exception). Lúc đó không có gì được ghi.
  */
@@ -143,6 +144,9 @@ function record( int $user_id, int $amount, string $reason, string $ref, array $
 				gmdate( 'Y-m-d H:i:s' )
 			)
 		);
+		if ( isset( $details['within'] ) ) {
+			$details['within']();
+		}
 		run( 'COMMIT' );
 	} catch ( \Throwable $error ) {
 		$wpdb->query( 'ROLLBACK' );

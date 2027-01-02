@@ -28,6 +28,10 @@ function page_description(): string {
 	if ( is_post_type_archive( LOOK ) ) {
 		return __( 'Các bộ ảnh thời trang của Lụa Atelier.', 'lua-atelier' );
 	}
+	// Loại nội dung của plugin khác: dùng mô tả mà plugin đó tự khai.
+	if ( is_post_type_archive() ) {
+		return get_the_post_type_description();
+	}
 
 	return '';
 }

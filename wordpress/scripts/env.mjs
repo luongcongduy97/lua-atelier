@@ -4,6 +4,8 @@
  * 1. Chép cấu hình Shopify từ .env sang .wp-env.override.json, để wp-env ghi thành hằng số.
  * 2. Giữ ảnh tải lên và gói ngôn ngữ trong .wp-data. Mỗi khi cấu hình đổi, wp-env xóa cả thư mục
  *    WordPress rồi tải lại, nên để hai thứ này ở chỗ mặc định thì điền token xong là mất ảnh.
+ * 3. Tạo kho file riêng .wp-private. Nếu để Docker tự tạo thì trên Linux thư mục thuộc về root và
+ *    WordPress không ghi được vào.
  *
  * Các file sinh ra đều bị .gitignore bỏ qua. Script chỉ in tên chế độ, không bao giờ in token.
  */
@@ -93,6 +95,7 @@ function writeOverride() {
 }
 
 loadEnv();
+mkdirSync( join( root, '.wp-private' ), { recursive: true } );
 try {
 	keepLocalFiles();
 } catch {

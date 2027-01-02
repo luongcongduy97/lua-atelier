@@ -27,6 +27,9 @@ define( 'DISABLE_WP_CRON', true );
 // Một test chạy lại chính nó ở môi trường production để chắc rằng cổng giả biến mất.
 define( 'WP_ENVIRONMENT_TYPE', getenv( 'LUA_TEST_ENVIRONMENT' ) ? getenv( 'LUA_TEST_ENVIRONMENT' ) : 'local' );
 
+// Kho file riêng của test, không đụng tới file thật.
+define( 'LUA_PRIVATE_DIR', sys_get_temp_dir() . '/luatest-private' );
+
 $table_prefix = LUA_TEST_PREFIX;
 
 $_SERVER['HTTP_HOST']       = 'localhost:8888';

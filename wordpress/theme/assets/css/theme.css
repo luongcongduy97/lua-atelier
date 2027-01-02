@@ -764,6 +764,27 @@ nav.lua-overlay-more {
 	max-width: 640px;
 }
 
+/* ---------- Thẻ bản vẽ ---------- */
+
+.lua-drawing-card .wp-block-post-featured-image {
+	background: #fff;
+	border: var(--lua-line);
+}
+
+/* Đúng ba cột: trang chủ có ba bản, thư viện có sáu, hàng nào cũng đầy. */
+@media (min-width: 640px) {
+	.lua-drawings > .wp-block-post-template {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.lua-drawing-cost {
+	color: var(--lua-quiet);
+	font-size: 16px;
+	line-height: 1.5;
+	margin: 0;
+}
+
 /* ---------- Lookbook ---------- */
 
 .lua-looks > .wp-block-post-template {

@@ -36,12 +36,13 @@ function ask_to_sign_in(): void {
 add_action( 'template_redirect', __NAMESPACE__ . '\ask_to_sign_in', 5 );
 
 /**
- * Đăng ký hoặc đăng nhập xong mà còn gói đang chờ thì quay lại thanh toán.
+ * Đăng ký hoặc đăng nhập xong mà còn gói đang chờ thì quay lại thanh toán. Khách vừa bấm từ một bản vẽ
+ * thì nơi họ muốn tới là bản vẽ đó, không phải gói bỏ dở từ hôm trước.
  *
  * @param string $url Địa chỉ WooCommerce định chuyển tới.
  */
 function back_to_checkout( $url ) {
-	return pack_lines() ? wc_get_checkout_url() : $url;
+	return pack_lines() && empty( $_POST['redirect'] ) ? wc_get_checkout_url() : $url; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce đã kiểm tra.
 }
 add_filter( 'woocommerce_registration_redirect', __NAMESPACE__ . '\back_to_checkout' );
 add_filter( 'woocommerce_login_redirect', __NAMESPACE__ . '\back_to_checkout' );
@@ -121,7 +122,8 @@ function thank_you( $order_id ): void {
 		return;
 	}
 
-	$entry = entry( 'order:' . $order->get_id() );
+	$entry   = entry( 'order:' . $order->get_id() );
+	$drawing = order_drawing( $order );
 	?>
 	<section class="lua-credits-thanks">
 		<?php if ( $entry ) : ?>
@@ -140,7 +142,20 @@ function thank_you( $order_id ): void {
 		<?php else : ?>
 			<p><?php esc_html_e( 'Your credits will be added as soon as the payment is confirmed.', 'lua-credits' ); ?></p>
 		<?php endif; ?>
-		<p><a href="<?php echo esc_url( wc_get_account_endpoint_url( CREDITS_ENDPOINT ) ); ?>"><?php esc_html_e( 'See your credits', 'lua-credits' ); ?></a></p>
+		<?php if ( $drawing ) : ?>
+			<p>
+				<a class="wp-element-button" href="<?php echo esc_url( get_permalink( $drawing ) . '#files' ); ?>">
+					<?php
+					/* translators: %s: drawing title. */
+					echo esc_html( sprintf( __( 'Back to “%s”', 'lua-credits' ), get_the_title( $drawing ) ) );
+					?>
+				</a>
+			</p>
+		<?php endif; ?>
+		<p>
+			<a href="<?php echo esc_url( drawings_url() ); ?>"><?php esc_html_e( 'Browse drawings', 'lua-credits' ); ?></a>
+			<a href="<?php echo esc_url( wc_get_account_endpoint_url( CREDITS_ENDPOINT ) ); ?>"><?php esc_html_e( 'See your credits', 'lua-credits' ); ?></a>
+		</p>
 	</section>
 	<?php
 }

@@ -7,6 +7,9 @@
 # Ảnh tải lên và gói ngôn ngữ của WordPress trên máy này
 .wp-data/
 
+# File gốc của bản vẽ. Không để trong .wp-data: thư mục đó được gắn vào wp-content nên mở được bằng link.
+.wp-private/
+
 # Phụ thuộc và bản build
 node_modules/
 vendor/

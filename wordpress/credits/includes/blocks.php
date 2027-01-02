@@ -1,6 +1,7 @@
 <?php
 /**
- * Hai khối chỉ có PHP: danh sách gói tín dụng, và link tới tài khoản trên đầu trang.
+ * Bốn khối chỉ có PHP: danh sách gói tín dụng, link tài khoản trên đầu trang, khung tải về của bản vẽ và
+ * dòng giá trên thẻ bản vẽ.
  *
  * `autoRegister` (từ WordPress 7.0) cho phép khối hiện trong trình soạn thảo mà không cần build.
  *
@@ -42,13 +43,33 @@ function register_blocks(): void {
 			'render_callback' => static fn(): string => render( 'account-link' ),
 		)
 	);
+	register_block_type(
+		'lua-credits/drawing-files',
+		$shared + array(
+			'title'           => __( 'Drawing downloads', 'lua-credits' ),
+			'description'     => __( 'The files of a drawing, with their prices and buttons.', 'lua-credits' ),
+			'icon'            => 'download',
+			'uses_context'    => array( 'postId' ),
+			'render_callback' => static fn(): string => render( 'drawing-files' ),
+		)
+	);
+	register_block_type(
+		'lua-credits/drawing-cost',
+		$shared + array(
+			'title'           => __( 'Drawing price', 'lua-credits' ),
+			'description'     => __( 'One line with the price of each file, for lists of drawings.', 'lua-credits' ),
+			'icon'            => 'tag',
+			'uses_context'    => array( 'postId' ),
+			'render_callback' => static fn(): string => render( 'drawing-cost' ),
+		)
+	);
 }
 add_action( 'init', __NAMESPACE__ . '\register_blocks' );
 
 /**
  * Chạy file hiển thị của một khối.
  *
- * @param string $name Tên khối, luôn lấy từ hai tên ở trên.
+ * @param string $name Tên khối, luôn lấy từ các tên ở trên.
  */
 function render( string $name ): string {
 	ob_start();

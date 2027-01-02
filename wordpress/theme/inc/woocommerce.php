@@ -73,10 +73,10 @@ add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
 add_action( 'wp_enqueue_scripts', static fn() => wp_dequeue_style( 'woocommerce-blocktheme' ), 100 );
 
 /**
- * CSS cho trang mua tín dụng, thanh toán và tài khoản.
+ * CSS cho trang mua tín dụng, bản vẽ, thanh toán và tài khoản.
  */
 function enqueue_store_styles(): void {
-	if ( ! is_store_page() && ! has_block( 'lua-credits/packs' ) ) {
+	if ( ! is_store_page() && ! has_block( 'lua-credits/packs' ) && ! is_singular( 'lua_drawing' ) ) {
 		return;
 	}
 
@@ -121,3 +121,6 @@ function fix_checkout_headings( $html, $tag ) {
 		: $html;
 }
 add_filter( 'do_shortcode_tag', __NAMESPACE__ . '\fix_checkout_headings', 10, 2 );
+
+/** Trang bản vẽ của theme đã có khung tải về ở cột bên, plugin khỏi tự nối thêm vào cuối bài. */
+add_filter( 'lua_credits_append_files', '__return_false' );

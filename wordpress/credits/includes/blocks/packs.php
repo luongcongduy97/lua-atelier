@@ -9,11 +9,20 @@ namespace LuaCredits;
 
 defined( 'ABSPATH' ) || exit;
 
-$packs = packs();
+$packs   = packs();
+$drawing = return_drawing();
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'lua-credits-packs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 <?php if ( is_demo() ) : ?>
 	<p class="lua-credits-demo-note"><?php echo esc_html( demo_notice() ); ?></p>
+<?php endif; ?>
+<?php if ( $drawing ) : ?>
+	<p class="lua-credits-return">
+		<?php
+		/* translators: %s: drawing title. */
+		echo esc_html( sprintf( __( 'After paying, you can go straight back to “%s”.', 'lua-credits' ), get_the_title( $drawing ) ) );
+		?>
+	</p>
 <?php endif; ?>
 <?php if ( ! $packs ) : ?>
 	<p><?php esc_html_e( 'No packs are on sale right now.', 'lua-credits' ); ?></p>
@@ -42,7 +51,7 @@ $packs = packs();
 					/* translators: %s: pack size, for example "12 credits". */
 					$buy_text = sprintf( __( 'Buy %s', 'lua-credits' ), $label );
 					?>
-					<a class="wp-element-button" rel="nofollow" href="<?php echo esc_url( buy_url( $pack ) ); ?>"><?php echo esc_html( $buy_text ); ?></a>
+					<a class="wp-element-button" rel="nofollow" href="<?php echo esc_url( buy_url( $pack, $drawing ) ); ?>"><?php echo esc_html( $buy_text ); ?></a>
 				</p>
 			</li>
 		<?php endforeach; ?>

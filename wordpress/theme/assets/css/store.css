@@ -71,6 +71,121 @@
 	}
 }
 
+/* ---------- Trang bản vẽ ---------- */
+
+.lua-drawing {
+	display: grid;
+	gap: 32px;
+	padding-block: var(--wp--preset--spacing--50);
+}
+
+.lua-drawing > *,
+.lua-drawing-head > * {
+	margin: 0;
+}
+
+.lua-drawing-head {
+	display: grid;
+	gap: 16px;
+}
+
+.lua-main .lua-drawing .is-drawing {
+	background: #fff;
+	border: var(--lua-line);
+}
+
+@media (min-width: 900px) {
+	.lua-drawing {
+		column-gap: 64px;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		grid-template-rows: auto 1fr;
+	}
+
+	.lua-drawing .is-drawing {
+		align-self: start;
+		grid-column: 1;
+		grid-row: 1 / span 2;
+	}
+
+	.lua-drawing-head,
+	.lua-drawing-text {
+		grid-column: 2;
+	}
+}
+
+/* ---------- Danh sách file để tải: trang bản vẽ và mục Bản vẽ của tôi ---------- */
+
+.lua-files {
+	scroll-margin-top: 24px;
+}
+
+.lua-files > h2 {
+	font-size: var(--wp--preset--font-size--tieu-de-nho);
+	margin: 0 0 16px;
+}
+
+.lua-files ul {
+	border-bottom: var(--lua-line);
+	list-style: none;
+	margin: 0 0 16px;
+	padding: 0;
+}
+
+.lua-files li {
+	align-items: center;
+	border-top: var(--lua-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 24px;
+	justify-content: space-between;
+	padding-block: 20px;
+}
+
+.lua-files li :where(h2, h3, p) {
+	margin: 0;
+}
+
+.lua-files li :is(h2, h3) {
+	font: 500 18px/1.4 var(--wp--preset--font-family--sans);
+}
+
+.lua-files li h2 a {
+	color: inherit;
+}
+
+.lua-file-note {
+	color: var(--lua-quiet);
+	font-size: 15px;
+	line-height: 1.5;
+	margin: 0;
+}
+
+.lua-file-action {
+	display: grid;
+	gap: 6px;
+	justify-items: start;
+}
+
+.lua-file-action button {
+	cursor: pointer;
+}
+
+.lua-files-notice {
+	background: var(--wp--preset--color--kem-dam);
+	border-left: 3px solid var(--wp--preset--color--nau-den);
+	font-size: 16px;
+	margin: 0 0 20px;
+	padding: 14px 18px;
+}
+
+.lua-files-notice.is-error {
+	border-left-color: var(--wp--preset--color--canh-sen);
+}
+
+.lua-credits-return {
+	margin: 0 0 var(--wp--preset--spacing--40);
+}
+
 /* ---------- Biểu mẫu: đăng nhập, đăng ký, thông tin ---------- */
 
 .woocommerce-account :where(.woocommerce form) {
@@ -639,7 +754,13 @@
 	margin-bottom: 8px;
 }
 
-.lua-credits-thanks a {
+.lua-credits-thanks a:not(.wp-element-button) {
 	display: inline-block;
+	margin-right: 20px;
 	padding-block: 10px;
+}
+
+.lua-credits-thanks .wp-element-button {
+	display: inline-block;
+	margin-block: 14px 4px;
 }

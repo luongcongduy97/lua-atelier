@@ -9,7 +9,10 @@
  * @package LuaAtelierTheme
  */
 
-$lua_columns = array(
+use function LuaAtelier\Theme\drawings_link;
+
+$lua_drawings = drawings_link();
+$lua_columns  = array(
 	__( 'Tạp chí', 'lua-atelier' )      => array(
 		'/chuyen-muc/lam-dep/'    => __( 'Làm đẹp', 'lua-atelier' ),
 		'/chuyen-muc/thoi-trang/' => __( 'Thời trang', 'lua-atelier' ),
@@ -20,7 +23,7 @@ $lua_columns = array(
 		'/thanh-phan/'     => __( 'Từ điển thành phần', 'lua-atelier' ),
 		'/trac-nghiem-da/' => __( 'Trắc nghiệm da', 'lua-atelier' ),
 		'/?s='             => __( 'Tìm kiếm', 'lua-atelier' ),
-	),
+	) + ( $lua_drawings ? array( wp_make_link_relative( $lua_drawings ) => __( 'Bản vẽ để tự may', 'lua-atelier' ) ) : array() ),
 	__( 'Về chúng tôi', 'lua-atelier' ) => array(
 		'/cau-chuyen/' => __( 'Câu chuyện của Lụa', 'lua-atelier' ),
 		'/nguon-anh/'  => __( 'Nguồn ảnh', 'lua-atelier' ),

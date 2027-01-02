@@ -9,9 +9,13 @@ namespace LuaCredits\Tests;
 
 use PHPUnit\Framework\TestCase;
 use function LuaCredits\balance;
+use function LuaCredits\cost_meta;
 use function LuaCredits\entries_table;
 use function LuaCredits\record;
+use function LuaCredits\set_drawing_file;
+use function LuaCredits\store_file;
 use const LuaCredits\CREDITS_META;
+use const LuaCredits\DRAWING;
 
 abstract class CreditsTestCase extends TestCase {
 
@@ -66,6 +70,27 @@ abstract class CreditsTestCase extends TestCase {
 		return wc_get_product( $pack->get_id() );
 	}
 
+	/** Một ảnh PNG thật trong thư mục tạm. */
+	protected function png( int $width = 60, int $height = 80 ): string {
+		$path  = tempnam( sys_get_temp_dir(), 'lua' );
+		$image = imagecreate( $width, $height );
+		imagecolorallocate( $image, 255, 255, 255 );
+		imagepng( $image, $path );
+
+		return $path;
+	}
+
+	/** Một bản vẽ đã đăng, có đủ hai file. */
+	protected function drawing( int $full_cost = 2, int $basic_cost = 0 ): int {
+		$id = wp_insert_post( array( 'post_type' => DRAWING, 'post_status' => 'publish', 'post_title' => 'Bản vẽ thử' ) );
+		foreach ( array( 'basic' => $basic_cost, 'full' => $full_cost ) as $kind => $cost ) {
+			update_post_meta( $id, cost_meta( $kind ), $cost );
+			set_drawing_file( $id, $kind, store_file( $this->png(), false ) );
+		}
+
+		return $id;
+	}
+
 	protected function order( int $customer_id, ?\WC_Product $pack = null ): \WC_Order {
 		$order = wc_create_order( array( 'customer_id' => $customer_id ) );
 		$order->add_product( $pack ?? $this->pack() );
@@ -105,17 +130,17 @@ abstract class CreditsTestCase extends TestCase {
 	}
 
 	/**
-	 * Mở nhiều tiến trình, mỗi tiến trình ghi sổ một lần, tất cả xuất phát cùng lúc.
+	 * Mở nhiều tiến trình, mỗi tiến trình làm một việc, tất cả xuất phát cùng lúc.
 	 *
-	 * @param string[] $refs Mỗi ref một tiến trình.
+	 * @param array<int, array<int, string|int>> $jobs Tham số của worker.php, trừ giờ bắt đầu.
 	 * @return array<string, int> Trạng thái => số lần.
 	 */
-	protected function at_once( int $user_id, int $amount, array $refs ): array {
+	protected function at_once( array $jobs ): array {
 		$start     = microtime( true ) + 1.5;
 		$processes = array();
-		foreach ( $refs as $ref ) {
+		foreach ( $jobs as $job ) {
 			$processes[] = array(
-				proc_open( array( PHP_BINARY, __DIR__ . '/worker.php', (string) $user_id, (string) $amount, $ref, (string) $start ), array( 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes ),
+				proc_open( array_merge( array( PHP_BINARY, __DIR__ . '/worker.php', (string) $start ), array_map( 'strval', $job ) ), array( 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes ),
 				$pipes,
 			);
 		}

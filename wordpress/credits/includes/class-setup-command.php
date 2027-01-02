@@ -12,7 +12,7 @@ use WP_CLI;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Cài đặt WooCommerce cho việc bán gói tín dụng, tạo trang và ba gói mẫu.
+ * Cài đặt WooCommerce cho việc bán gói tín dụng, tạo trang, ba gói mẫu và sáu bản vẽ mẫu.
  *
  * Mọi thứ tạo ra được đánh dấu bằng trường ẩn `_lua_credits_seed`, nên chạy lại không tạo trùng.
  */
@@ -38,12 +38,15 @@ final class Setup_Command {
 		$this->set_pages();
 		$created = $this->create_packs();
 
-		// Đường dẫn của mục Tín dụng nằm trong bảng đường dẫn, phải dựng lại.
+		// Đường dẫn vừa đổi: đăng ký lại loại nội dung và các mục tài khoản, rồi dựng lại bảng đường dẫn.
+		register_drawings();
 		WC()->query->init_query_vars();
 		WC()->query->add_endpoints();
 		flush_rewrite_rules();
 
-		WP_CLI::success( sprintf( 'Xong phần tín dụng. Tạo mới %d gói. Trang bán gói: %s', $created, packs_url() ) );
+		$drawings = $this->create_drawings();
+
+		WP_CLI::success( sprintf( 'Xong phần tín dụng. Tạo mới %d gói và %d bản vẽ. Thư viện: %s', $created, $drawings, drawings_url() ) );
 	}
 
 	/**
@@ -97,6 +100,8 @@ final class Setup_Command {
 			'woocommerce_checkout_order_received_endpoint' => 'da-nhan',
 			'woocommerce_checkout_pay_endpoint'            => 'tra-tien',
 			'lua_credits_endpoint'                         => 'tin-dung',
+			'lua_credits_my_drawings_endpoint'             => 'ban-ve-cua-toi',
+			'lua_credits_drawings_slug'                    => 'ban-ve',
 
 			// Không gửi số liệu về WooCommerce.com, không gợi ý mua tiện ích.
 			'woocommerce_allow_tracking'                   => 'no',
@@ -225,6 +230,73 @@ final class Setup_Command {
 		}
 
 		return $created;
+	}
+
+	/**
+	 * Sáu bản vẽ mẫu. Bản cơ bản miễn phí, bản đầy đủ tốn tín dụng.
+	 */
+	private function create_drawings(): int {
+		$folder  = dirname( __DIR__ ) . '/samples';
+		$created = 0;
+
+		foreach ( wp_json_file_decode( "$folder/drawings.json", array( 'associative' => true ) ) as $index => $item ) {
+			$id = $this->find( "drawing-{$item['slug']}", DRAWING );
+			if ( ! $id ) {
+				$id = wp_insert_post(
+					wp_slash(
+						array(
+							'post_type'    => DRAWING,
+							'post_status'  => 'publish',
+							'post_name'    => $item['slug'],
+							'post_title'   => $item['title'],
+							'post_excerpt' => $item['excerpt'],
+							'post_content' => implode( "\n\n", $item['content'] ),
+							// Cách nhau một phút để thứ tự trong thư viện giống thứ tự trong file.
+							'post_date'    => wp_date( 'Y-m-d H:i:s', time() - ( $index + 1 ) * MINUTE_IN_SECONDS ),
+						)
+					)
+				);
+				update_post_meta( $id, self::KEY, "drawing-{$item['slug']}" );
+				update_post_meta( $id, cost_meta( 'basic' ), 0 );
+				update_post_meta( $id, cost_meta( 'full' ), $item['cost'] );
+				++$created;
+			}
+
+			$this->restore_sample_files( $id, $folder . '/' . $item['slug'] );
+		}
+
+		return $created;
+	}
+
+	/**
+	 * Chép file mẫu còn thiếu. Kho nằm ngoài database, nên xóa thư mục .wp-private thì bản vẽ vẫn còn mà file
+	 * đã mất. File bạn tự tải lên thay thì giữ nguyên.
+	 *
+	 * @param int    $id   ID bản vẽ.
+	 * @param string $path Đường dẫn file mẫu, chưa có phần đuôi.
+	 */
+	private function restore_sample_files( int $id, string $path ): void {
+		if ( 'trash' === get_post_status( $id ) ) {
+			return;
+		}
+
+		foreach ( KINDS as $kind ) {
+			if ( drawing_file( $id, $kind ) ) {
+				continue;
+			}
+			$stored = store_file( "$path-$kind.png", false );
+			if ( is_wp_error( $stored ) ) {
+				WP_CLI::error( get_the_title( $id ) . ': ' . $stored->get_error_message() );
+			}
+			set_drawing_file( $id, $kind, $stored );
+		}
+
+		if ( ! has_post_thumbnail( $id ) ) {
+			$preview = make_preview( $id, stored_path( drawing_file( $id, 'full' )['name'] ) );
+			if ( is_wp_error( $preview ) ) {
+				WP_CLI::warning( get_the_title( $id ) . ': ' . $preview->get_error_message() );
+			}
+		}
 	}
 
 	/**

@@ -63,10 +63,11 @@ function packs_url(): string {
 /**
  * Link mua một gói: thêm vào giỏ rồi tới thanh toán.
  *
- * @param \WC_Product $pack Gói.
+ * @param \WC_Product $pack       Gói.
+ * @param int         $drawing_id Bản vẽ khách muốn quay lại, 0 là không có.
  */
-function buy_url( \WC_Product $pack ): string {
-	return add_query_arg( 'add-to-cart', $pack->get_id(), wc_get_checkout_url() );
+function buy_url( \WC_Product $pack, int $drawing_id = 0 ): string {
+	return add_query_arg( array( 'add-to-cart' => $pack->get_id() ) + array_filter( array( RETURN_VAR => $drawing_id ) ), wc_get_checkout_url() );
 }
 
 /**
