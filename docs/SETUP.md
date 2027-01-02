@@ -51,7 +51,7 @@ Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost
 |---|---|
 | `npm start` | Đọc `.env`, build khối, bật WordPress, tự bật plugin và theme |
 | `npm stop` | Tắt, dữ liệu vẫn còn |
-| `npm run seed` | Nạp nội dung mẫu và các gói tín dụng, giữ nguyên thứ đã có |
+| `npm run seed` | Nạp nội dung mẫu, các gói tín dụng và bản vẽ mẫu, giữ nguyên thứ đã có |
 | `npm run seed:force` | Đưa các mục mẫu về nội dung gốc, **mất sửa đổi của bạn trên các mục đó** |
 | `npm test` | Chạy test PHP của cả hai plugin |
 | `npm run test:credits` | Chỉ chạy test phần tín dụng, trên database thật nhưng bảng riêng |
@@ -73,7 +73,7 @@ Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost
 | Ảnh trong bài bị mất | Chạy lại `npm run seed`, lệnh tự chép lại ảnh mẫu còn thiếu |
 | `/lookbook/` báo 404 | `npm run wp -- rewrite flush` |
 | Trang tiếng Anh | Chạy lại `npm run seed` khi có mạng để tải gói tiếng Việt |
-| Muốn làm lại từ đầu | `npx wp-env destroy` (xóa hết dữ liệu WordPress của dự án), rồi `npm start` và `npm run seed` |
+| Muốn làm lại từ đầu | `npx wp-env destroy` (xóa hết dữ liệu WordPress của dự án), rồi `npm start` và `npm run seed`. File bản vẽ cũ vẫn nằm trong `.wp-private`, không dùng nữa thì xóa thư mục này bằng tay |
 
 Đừng chạy bằng `sudo`: Apache trong Docker từ chối chạy với user root.
 
@@ -371,6 +371,53 @@ Dùng cửa sổ thường, đăng nhập [trang quản trị](http://localhost:
 | "Có quá nhiều tài khoản được tạo từ mạng này" | Bạn đã đăng ký năm lần trong một giờ. Chờ, hoặc chạy `npm run wp -- transient delete --all` |
 | Đơn hàng có ghi chú gửi email thất bại | Bình thường: máy bạn không có dịch vụ gửi thư. Vì vậy **Quên mật khẩu** cũng chưa dùng được |
 | Trang Mua tín dụng báo chưa có gói nào | Bạn đã bỏ các gói vào thùng rác. Khôi phục ở **Sản phẩm → Thùng rác** |
+
+## Giai đoạn 7: bản vẽ và tải về
+
+```bash
+git pull
+```
+
+```bash
+npm start
+```
+
+Nạp sáu bản vẽ mẫu:
+
+```bash
+npm run seed
+```
+
+Dòng cuối phải là `Xong phần tín dụng. Tạo mới 0 gói và 6 bản vẽ`.
+
+File gốc nằm trong thư mục `.wp-private` của dự án. Đừng xóa thư mục này: bản vẽ bạn tự tải lên chỉ có ở đó. Lỡ xóa thì chạy lại `npm run seed`, lệnh chép lại file của sáu bản mẫu.
+
+### 1. Thử như một khách hàng
+
+Dùng cửa sổ ẩn danh.
+
+- [ ] Mở [trang Bản vẽ](http://localhost:8888/ban-ve/), bấm vào tên **Áo lụa cổ đổ**. Đúng thì thấy ảnh có chữ "Xem thử" và khung **Tải về** với hai dòng.
+- [ ] Ở dòng **Bản cơ bản**, bấm **Đăng ký để tải**. Điền email giả và mật khẩu từ 8 ký tự ở phần **Đăng ký**, bấm **Đăng ký**. Đúng thì trang quay lại Áo lụa cổ đổ, và nút đổi thành **Tải về**.
+- [ ] Bấm **Tải về** ở dòng Bản cơ bản. Đúng thì trình duyệt tải file `ao-lua-co-do-basic.png`.
+- [ ] Ở dòng **Bản đầy đủ**, bấm **Mua tín dụng**, chọn **Mua 5 tín dụng**, điền tên rồi bấm **Đặt hàng**. Ở trang cảm ơn, bấm nút đỏ **Quay lại “Áo lụa cổ đổ”**.
+- [ ] Bấm **Mở khóa với 2 tín dụng**. Đúng thì có câu "Đã mở khóa", số dư còn 3. Bấm **Tải về** để lấy `ao-lua-co-do-full.png`. Tải lại lần nữa, số dư vẫn là 3.
+- [ ] Mở [Bản vẽ của tôi](http://localhost:8888/tai-khoan/ban-ve-cua-toi/): bản vừa mở khóa nằm ở đây.
+
+### 2. Thử như người bán
+
+Dùng cửa sổ thường, đăng nhập [trang quản trị](http://localhost:8888/wp-admin) bằng `admin` / `password`.
+
+- [ ] Menu trái, bấm **Bản vẽ**, rồi bấm tên **Túi vải nếp gấp**. Kéo xuống khung **File và giá**. Ở phần **Bản cơ bản**, đổi ô **Giá, tính bằng tín dụng** từ 0 thành 1, rồi bấm nút xanh **Cập nhật** ở góc trên bên phải. Mở [trang Túi vải nếp gấp](http://localhost:8888/ban-ve/tui-vai-nep-gap/) bằng cửa sổ ẩn danh: bản cơ bản giờ ghi 1 tín dụng. Xong nhớ đổi lại.
+- [ ] Menu trái, bấm **Công cụ → Tình trạng website**. Chờ vài giây cho trang kiểm tra xong, rồi bấm nút **Đạt** ở cuối trang. Trong danh sách phải có "Không mở được file trả phí bằng link trực tiếp".
+
+### Khi gặp lỗi
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| `/ban-ve/` báo 404 | `npm run wp -- rewrite flush` |
+| Trang bản vẽ ghi "File chưa sẵn sàng" | Thư mục `.wp-private` đã bị xóa. Chạy lại `npm run seed` |
+| "Bạn đã tải đủ 20 lượt trong 24 giờ" | Đúng như thiết kế. Muốn thử tiếp thì đăng ký tài khoản khác |
+| Trang quản trị báo không ghi được vào thư mục riêng | Trên Linux, chạy `sudo chown -R $USER .wp-private` |
 
 ## Xem cửa hàng sau khi có dev store
 

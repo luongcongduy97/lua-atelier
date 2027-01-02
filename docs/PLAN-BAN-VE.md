@@ -1,6 +1,6 @@
 # Kế hoạch mở rộng: bán bản vẽ tải về bằng tín dụng
 
-Trạng thái: **đã duyệt ngày 2/1/2027. Giai đoạn 6 đã làm xong, chờ duyệt.** Kế hoạch gốc vẫn ở [PLAN.md](PLAN.md), file này chỉ thêm vào, không thay phần đã làm.
+Trạng thái: **đã duyệt ngày 2/1/2027. Giai đoạn 6 đã duyệt. Giai đoạn 7 đã làm xong, chờ duyệt.** Kế hoạch gốc vẫn ở [PLAN.md](PLAN.md), file này chỉ thêm vào, không thay phần đã làm.
 
 ## 1. Thêm gì
 
@@ -91,8 +91,8 @@ Bấm chọn gói là đi thẳng tới thanh toán, không qua giỏ của WooC
 |---|---|---|
 | `lua_credit_accounts` | Số dư, mã tài khoản dạng `LA-7F3K-92QM` | Mỗi người một dòng, mã không trùng |
 | `lua_credit_entries` | Mỗi lần cộng hoặc trừ: số tín dụng, số dư sau đó, lý do, `ref` | `ref` không trùng, ví dụ `order:123`. Chỉ thêm, không sửa |
-| `lua_unlocks` | Ai đã mở khóa bản nào, tốn bao nhiêu | Cặp người và bản vẽ không trùng |
-| `lua_downloads` | Ai tải file nào, lúc nào | |
+| `lua_credit_unlocks` | Ai đã mở khóa file nào, tốn bao nhiêu | Bộ ba người, bản vẽ và loại file không trùng. Có loại file vì bản cơ bản sau này cũng có thể tốn tín dụng |
+| `lua_credit_downloads` | Ai tải file nào, lúc nào | |
 
 Không lưu số dư trong `user_meta`. Hai yêu cầu cùng lúc sẽ cùng đọc thấy "còn 3" và cùng trừ.
 
@@ -100,9 +100,9 @@ Không lưu số dư trong `user_meta`. Hai yêu cầu cùng lúc sẽ cùng đ�
 
 Cả bốn bước nằm trong một giao dịch database, hỏng bước nào thì hủy hết:
 
-1. Ghi vào `lua_unlocks`. Bị báo trùng nghĩa là đã mở khóa rồi: dừng, không trừ.
-2. `SELECT balance … FOR UPDATE` khóa dòng số dư. Không đủ tín dụng thì dừng. Giai đoạn 6 dùng cách này thay cho `UPDATE … WHERE balance >= n`, vì hoàn tiền cần biết số dư trước khi quyết định lấy lại bao nhiêu.
-3. Ghi một dòng vào sổ.
+1. `SELECT balance … FOR UPDATE` khóa dòng số dư. Sổ đã có `ref` của file này nghĩa là đã mở khóa rồi: dừng, không trừ.
+2. Không đủ tín dụng thì dừng. Giai đoạn 6 dùng cách này thay cho `UPDATE … WHERE balance >= n`, vì hoàn tiền cần biết số dư trước khi quyết định lấy lại bao nhiêu.
+3. Đổi số dư, ghi một dòng vào sổ và một dòng vào `lua_credit_unlocks`.
 4. Xác nhận giao dịch.
 
 Mở khóa và tải về là hai việc tách rời. Ảnh xử lý lỗi thì khách bấm tải lại, không bị trừ lần nữa.
@@ -116,7 +116,7 @@ Mở khóa và tải về là hai việc tách rời. Ảnh xử lý lỗi thì 
 
 ### Cất file và đóng dấu
 
-- File gốc nằm trong thư mục riêng, khai bằng hằng số `LUA_PRIVATE_DIR`. Trên máy chủ thật, thư mục này đặt ngoài thư mục web. File `.htaccess` chỉ có tác dụng với Apache, không có tác dụng với Nginx.
+- File gốc nằm trong thư mục riêng, khai bằng hằng số `LUA_PRIVATE_DIR`. Trên máy bạn, đó là `.wp-private`, được gắn ra ngoài thư mục web. File `.htaccess` chỉ có tác dụng với Apache, nên mục Tình trạng website có một phép thử gọi từ bên ngoài.
 - Trên trang chỉ hiện ảnh xem thử cỡ nhỏ, có chữ "Xem thử".
 - Nút tải là biểu mẫu POST có nonce, chạy được khi không có JavaScript.
 - Dấu gồm một dòng rõ ở mép dưới và các dòng mờ lặp chéo khắp ảnh, để cắt mép không mất dấu. Chữ tối có viền sáng, vì chữ một màu chìm mất ở chỗ hình dày nét.

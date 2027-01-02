@@ -137,7 +137,7 @@ function storage_url(): string {
 }
 
 /**
- * Mục kiểm tra trong Công cụ → Tình trạng trang web: thử mở kho như một người ngoài.
+ * Mục kiểm tra trong Công cụ → Tình trạng website: thử mở kho như một người ngoài.
  *
  * .htaccess không có tác dụng trên Nginx, và không có gì báo cho chủ trang biết điều đó. Cách chắc chắn
  * duy nhất là gọi thử.

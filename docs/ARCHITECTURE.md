@@ -317,12 +317,15 @@ sequenceDiagram
 |---|---|---|
 | `lua_credit_accounts` | Số dư và mã tài khoản dạng `LA-7F3K-92QM` | Mỗi người một dòng, mã không trùng |
 | `lua_credit_entries` | Mỗi lần cộng hoặc trừ: số tín dụng, số dư sau đó, lý do, `ref`, đơn hàng, người làm | `ref` không trùng. Chỉ thêm, không sửa |
+| `lua_credit_unlocks` | Ai đã mở khóa file nào, với giá bao nhiêu | Mỗi người mỗi file một dòng |
+| `lua_credit_downloads` | Mỗi lượt tải | |
 
 | `ref` | Khi nào |
 |---|---|
 | `order:{id}` | Đơn hoàn tất |
 | `refund:{id}` | Hoàn tiền, mỗi lần một `ref` riêng |
 | `adjust:{uuid}` | Người quản trị cộng trừ tay. UUID nằm sẵn trong biểu mẫu nên gửi lại không ghi thêm |
+| `unlock:{người}:{bản vẽ}:{loại file}` | Mở khóa một file |
 
 - Mọi thay đổi số dư đi qua một hàm duy nhất, `record()` trong `includes/ledger.php`. File này không biết gì về WooCommerce.
 - Gói tín dụng là sản phẩm WooCommerce có trường `_lua_credits`. Số này được chép vào dòng đơn hàng lúc mua.
@@ -330,6 +333,35 @@ sequenceDiagram
 - `includes/demo.php` chứa toàn bộ phần thanh toán giả. Nó chỉ chạy khi `wp_get_environment_type()` là `local`.
 - Chữ gốc là tiếng Anh, bản dịch ở `languages/`. Sửa chữ xong chạy `npm run i18n`, dịch trong file `.po`, rồi chạy lại.
 - `theme/inc/woocommerce.php` giữ WooCommerce ở trong trang thanh toán và tài khoản: không nạp CSS, jQuery ở trang tạp chí, không cho tự chèn giỏ hàng vào đầu trang.
+
+### Bản vẽ và file tải về
+
+Loại nội dung `lua_drawing`, đường dẫn `/ban-ve/`. Nó đăng ký trong `wordpress/credits` chứ không trong plugin tạp chí, để plugin này cài riêng được. Mỗi bản vẽ có hai file, `basic` và `full`:
+
+| Trường | Nội dung |
+|---|---|
+| `_lua_file_basic`, `_lua_file_full` | Tên trong kho, loại, dung lượng, kích thước |
+| `_lua_cost_basic`, `_lua_cost_full` | Giá. 0 là miễn phí cho người có tài khoản |
+
+```mermaid
+flowchart TD
+    B[Khách bấm nút<br/>POST + nonce] --> D{Đã đăng nhập?}
+    D -- chưa --> L[Trang đăng ký,<br/>xong thì quay lại bản vẽ]
+    D -- rồi --> A{file_access}
+    A -- unlock --> U[Trừ tín dụng và ghi mở khóa<br/>trong một giao dịch]
+    A -- short --> M[Mua thêm tín dụng,<br/>xong thì quay lại bản vẽ]
+    A -- ready --> H{Dưới 20 lượt<br/>trong 24 giờ?}
+    H -- đúng --> F[Ghi nhật ký, gửi file từ kho]
+    H -- không --> X[Báo quay lại sau]
+    U --> A
+```
+
+- `file_access()` là nơi duy nhất quyết định ai làm được gì. Nút bấm và phần giao file đều hỏi hàm này.
+- Kho file khai bằng `LUA_PRIVATE_DIR`. Trong wp-env, thư mục `.wp-private` được gắn vào `/var/www/lua-private`, ngoài thư mục web. **Không** để kho trong `.wp-data`: thư mục đó nằm trong `wp-content`.
+- File trong kho không nằm trong database. Sao lưu trang thì phải sao lưu cả thư mục này.
+- Ảnh xem thử là ảnh đại diện, công khai, rộng tối đa 900px và có chữ "Xem thử" khắp ảnh. Tự tạo khi lưu bản đầy đủ mà chưa chọn ảnh.
+- Quyền sửa bản vẽ theo quyền sửa sản phẩm của WooCommerce. Biên tập viên của tạp chí không đổi được giá.
+- Gỡ bản vẽ khỏi trang thì người đã trả vẫn tải được. Xóa hẳn thì file gốc cũng bị xóa.
 
 Trang giỏ hàng và trang cửa hàng của WooCommerce không dùng tới. Lệnh `wp lua-credits setup` bỏ chúng vào thùng rác, để trang web chỉ có một giỏ hàng là giỏ Shopify.
 
@@ -345,6 +377,8 @@ Trang giỏ hàng và trang cửa hàng của WooCommerce không dùng tới. L�
 | REST giỏ hàng | Nonce, kiểm tra `Origin`, cookie `HttpOnly; Secure; SameSite=Lax`. Khách chưa đăng nhập dùng chung một nonce, nên nonce một mình là chưa đủ. Câu trả lời có `Cache-Control: no-store`. |
 | Mua tín dụng | Bắt buộc có tài khoản, kiểm ở server, kể cả khi gọi thẳng API của WooCommerce. |
 | Cộng trừ tay | Quyền `manage_woocommerce`, nonce riêng cho từng khách, giới hạn 10.000 mỗi lần, ghi lại ai làm. |
+| File trả phí | Nằm ngoài thư mục web, tên ngẫu nhiên, chỉ giao qua PHP sau khi kiểm tra quyền. Nonce gắn với đúng việc, đúng bản vẽ, đúng loại file. |
+| File tải lên | Loại lấy từ nội dung, chỉ nhận PNG, JPG, WebP, cạnh dài nhất 5000px. |
 | Đăng ký | Ô bẫy, tối đa năm tài khoản mỗi giờ từ một địa chỉ mạng. Chỉ tin `REMOTE_ADDR` và chỉ lưu bản băm. Mật khẩu từ tám ký tự, kiểm ở server. Chưa có xác nhận email. |
 | Dữ liệu vào và ra | `sanitize_*` khi nhận, `esc_html`, `esc_url`, `esc_attr`, `wp_kses_post` khi in. |
 

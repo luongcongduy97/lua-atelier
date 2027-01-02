@@ -30,7 +30,7 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - Không có token Shopify thì vẫn chạy được bằng dữ liệu giả.
 - Dùng được bằng bàn phím, ảnh có alt, tôn trọng `prefers-reduced-motion`. Lighthouse mobile từ 90.
 - Chỉ dùng ảnh được phép và ghi nguồn, hoặc ảnh giữ chỗ. Không sao chép thương hiệu thật.
-- Custom post type và taxonomy đăng ký trong `wordpress/plugin`, không trong theme.
+- Custom post type và taxonomy của tạp chí đăng ký trong `wordpress/plugin`, không trong theme. Riêng `lua_drawing` nằm trong `wordpress/credits`.
 - `wordpress/credits` đứng riêng: không gọi plugin tạp chí hay theme. Chữ gốc tiếng Anh, dịch trong `languages/`. Mọi thay đổi số dư đi qua `record()`.
 
 ## Điều đã kiểm chứng, đỡ phải dò lại
@@ -64,9 +64,13 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - Đẩy theme bằng `npm run shopify:update`: đẩy cả `templates/product.json` sẽ xóa khối app đã thêm trên cửa hàng.
 - Không mở thẳng wp-env ra internet (tài khoản mặc định là admin/password). Dùng `npm run sync`, có cổng gác.
 - Metafield trỏ tới metaobject phải khai `metaobject_definition_id`. Tài liệu có ghi `metaobject_definition_type`, nhưng dev store thật từ chối với lỗi "Validations require that you select a metaobject" (28/12/2026).
-- WooCommerce 11.4.2 cần `WP_MEMORY_LIMIT` 256M, nếu không WP-CLI hết bộ nhớ. Nó nạp CSS và jQuery ở mọi trang, tự chèn giỏ hàng vào đầu trang, và bật chế độ "sắp mở". Theme xử lý hai việc đầu trong `inc/woocommerce.php`, lệnh `wp lua-credits setup` xử lý việc cuối.
+- WooCommerce 11.4.2 cần hơn 128MB, nếu không WP-CLI hết bộ nhớ. Mức 256MB đặt trong `wordpress/mu-plugins`, không đặt trong `.wp-env.json`: wp-env tạo lại `wp-config.php` rồi mới ghi hằng số, quá muộn khi WooCommerce đã bật. Nó nạp CSS và jQuery ở mọi trang, tự chèn giỏ hàng vào đầu trang, và bật chế độ "sắp mở". Theme xử lý hai việc đầu trong `inc/woocommerce.php`, lệnh `wp lua-credits setup` xử lý việc cuối.
 - Trang thanh toán dùng shortcode: 99 điểm Lighthouse mobile, kiểu khối chỉ được 73. Sửa phần thanh toán thì thử cả hai kiểu.
 - Trong `woocommerce_order_refunded` phải tự bắt mọi lỗi: lỗi thoát ra thì WooCommerce xóa bản ghi hoàn tiền dù tiền đã trả.
 - Cổng WooCommerce không gọi `wc_add_notice()` khi `WC()->is_store_api_request()`: câu báo kẹt trong phiên và chặn lần thử sau.
 - Test cần khóa hoặc giao dịch thì chạy trên MySQL thật với tiền tố `luatest_`, xem `wordpress/credits/tests/bootstrap.php`.
 - Thử đăng ký nhiều lần sẽ bị chặn sau năm tài khoản mỗi giờ: `npm run wp -- transient delete --all`.
+- File trả phí nằm trong `.wp-private`, gắn ra ngoài thư mục web bằng đường dẫn `../lua-private` trong `.wp-env.json`. Không để trong `.wp-data`: thư mục đó mở được bằng link.
+- Imagick trong máy WP-CLI của wp-env không đọc được PNG, máy web thì được. Dùng `wp_get_image_editor()` thay vì gọi thẳng Imagick.
+- Đổi cấu hình wp-env xong thì thử cả `npm start` trên bản đã có dữ liệu, không chỉ bản cài mới.
+- Bản vẽ mẫu vẽ bằng `node wordpress/credits/samples/draw.mjs <thư mục ra>`, rồi chụp SVG bằng Chromium thành PNG.

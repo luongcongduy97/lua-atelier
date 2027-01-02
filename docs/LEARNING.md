@@ -688,3 +688,77 @@ Khi nhu cầu đúng với thứ plugin đó làm: tặng điểm, ví tiền, h
 1. Trong `ledger.php`, xóa ` FOR UPDATE` rồi chạy `npm run test:credits`. Test nào hỏng? Chạy lại vài lần, có lần nào đạt không, và vì sao? Nhớ trả lại như cũ.
 2. Mua một gói, rồi vào đơn hàng trong trang quản trị và hoàn một nửa số tiền. Đoán số dư trước khi bấm.
 3. Vào **WooCommerce → Tín dụng**, cộng 3 tín dụng, rồi bấm nút Quay lại của trình duyệt và gửi lại biểu mẫu. Vì sao không thành 6?
+
+## Giai đoạn 7: Thư viện bản vẽ
+
+### Đã làm gì
+
+- Loại nội dung **Bản vẽ** có hai file, mỗi file một giá. Giá 0 là miễn phí, chỉ cần có tài khoản.
+- Kho file riêng, nằm ngoài thư mục web. Khách chỉ nhận được file sau khi server kiểm tra quyền.
+- Mở khóa bằng tín dụng, tải lại không tốn thêm, tối đa 20 lượt trong 24 giờ.
+- Đăng ký hoặc mua tín dụng xong thì quay lại đúng bản vẽ đang xem.
+- Sáu bản vẽ mẫu, vẽ bằng script `samples/draw.mjs`. Ảnh xem thử tự tạo từ file gốc.
+- 14 test mới, nâng phần tín dụng lên 45 test.
+
+### Vì sao
+
+**Vì sao file không nằm trong thư viện ảnh của WordPress?** Mọi thứ trong `uploads` đều có link công khai. Ai có link thì tải được, không cần trả gì, và link đó gửi cho nhau được.
+
+**Vì sao cần ba lớp bảo vệ?** Kho nằm ngoài thư mục web nên không có link nào tới. Trang nào chưa cấu hình được vậy thì có `.htaccess` chặn. Nhưng Nginx không đọc `.htaccess`, nên tên file còn là chuỗi ngẫu nhiên, và mục **Công cụ → Tình trạng website** thử mở kho như một người ngoài rồi báo đỏ nếu mở được.
+
+**Vì sao trừ tín dụng và ghi mở khóa phải chung một giao dịch?** Nếu tách ra mà hỏng ở giữa, khách bị trừ tín dụng nhưng không có file. Chung một giao dịch thì hoặc cả hai xong, hoặc không có gì xảy ra.
+
+**Vì sao nút bấm là biểu mẫu POST chứ không phải link?** Trình duyệt và phần mềm diệt virus hay tự mở trước các link. Nếu mở khóa bằng link, khách có thể mất tín dụng mà không bấm gì.
+
+**Vì sao biểu mẫu gửi kèm giá, mà server lại không dùng?** Giá để trừ luôn đọc từ database. Con số gửi kèm chỉ để so: khách mở trang lúc giá 2, bấm lúc giá đã thành 5, thì dừng lại và cho họ xem giá mới.
+
+**Vì sao chỉ một hàm quyết định quyền?** `file_access()` được hỏi ở cả ba nơi: lúc vẽ nút, lúc mở khóa và lúc giao file. Nếu mỗi nơi tự kiểm tra, sớm muộn sẽ có nơi quên.
+
+**Vì sao khách đã trả vẫn tải được bản vẽ đã gỡ?** Họ đã trả tiền cho nó. Gỡ khỏi trang nghĩa là không bán nữa, không phải lấy lại hàng đã bán.
+
+### Lỗi đã gặp
+
+| Hiện tượng | Nguyên nhân | Bài học |
+|---|---|---|
+| `npm start` hỏng vì hết bộ nhớ, dù giai đoạn 6 đã đặt 256MB | Cấu hình đổi thì wp-env tạo lại `wp-config.php` trống, rồi dùng WP-CLI ghi từng hằng số. WooCommerce đã bật nên lệnh đầu tiên hết bộ nhớ trước khi kịp ghi | Thử cả trường hợp "chạy lại trên bản đã có dữ liệu", không chỉ "cài mới". Mức bộ nhớ giờ nằm trong `mu-plugins`, nạp trước mọi plugin |
+| Kho file "riêng" vẫn mở được bằng link | Kho đặt trong `.wp-data`, mà cả thư mục đó được gắn vào `wp-content` | Đừng tin là đã kín. Gọi thử link rồi mới kết luận |
+| Ảnh xem thử tạo được trên trang, không tạo được bằng lệnh | Máy web và máy WP-CLI có hai bản ImageMagick khác nhau | Để `wp_get_image_editor()` tự chọn thư viện thay vì gọi thẳng Imagick |
+| Lưu bản vẽ xong mà khung vẫn ghi "Chưa có file" | Trình soạn thảo khối lưu mà không tải lại trang | Loại nội dung chủ yếu là file và giá thì trang sửa kiểu cũ hợp hơn |
+
+### Câu hỏi phỏng vấn
+
+<details>
+<summary>1. Làm sao ngăn khách gửi link tải cho người khác?</summary>
+
+Không có link để gửi. File nằm ngoài thư mục web, và mỗi lần tải là một yêu cầu POST có nonce gắn với tài khoản, bản vẽ và đúng loại file. Người khác gửi lại yêu cầu đó thì bị đưa tới trang đăng nhập. Còn việc gửi chính file đã tải thì giai đoạn sau đóng dấu tên người tải lên ảnh.
+</details>
+
+<details>
+<summary>2. Khách bấm nút Mở khóa hai lần liên tiếp thì sao?</summary>
+
+Chỉ bị trừ một lần. Yêu cầu thứ hai phải chờ khóa dòng số dư, sau đó thấy `ref` của bản vẽ này đã có trong sổ nên trả về "đã mở khóa". Khách thấy đúng kết quả họ muốn, không phải một câu báo lỗi. Có test chạy 20 yêu cầu cùng lúc.
+</details>
+
+<details>
+<summary>3. Kiểm tra file tải lên thế nào?</summary>
+
+Loại file lấy từ nội dung, không lấy từ tên hay từ thứ trình duyệt khai. Chỉ nhận ba loại ảnh, giới hạn kích thước, và cất với tên ngẫu nhiên cùng phần đuôi do server đặt. File PHP đổi tên thành `.png` bị từ chối. Thư mục cũng không nằm trong phần web nên có lọt thì cũng không chạy được.
+</details>
+
+<details>
+<summary>4. Khách hàng của bạn dùng Nginx thì có gì khác?</summary>
+
+File `.htaccess` không có tác dụng. Tôi đặt kho ra ngoài thư mục web bằng hằng số `LUA_PRIVATE_DIR`, và vào Tình trạng website để xem mục kiểm tra có xanh không. Mục này gọi thử một file trong kho từ bên ngoài, nên nó đúng với mọi loại máy chủ.
+</details>
+
+<details>
+<summary>5. Vì sao giới hạn theo 24 giờ chứ không theo ngày?</summary>
+
+Tính theo ngày thì tải 20 lượt lúc 23:59 rồi thêm 20 lượt lúc 0:01. Tính lùi 24 giờ thì không có khe đó, và cũng không phải hỏi "ngày" theo múi giờ nào.
+</details>
+
+### Tự luyện
+
+1. Mở một bản vẽ khi đã đăng nhập, bấm F12, sửa ô ẩn `kind` từ `basic` thành `full` rồi bấm Tải về. Chuyện gì xảy ra, và chốt nào chặn?
+2. Vào trang sửa một bản vẽ, đổi giá bản cơ bản từ 0 thành 1. Mở trang đó bằng tài khoản khách và xem nút thay đổi thế nào.
+3. Trong `ledger.php`, chuyển đoạn gọi `$details['within']()` xuống sau dòng `COMMIT` rồi chạy `npm run test:credits`. Test nào hỏng, và khách sẽ thấy gì nếu lỗi này lên trang thật?
