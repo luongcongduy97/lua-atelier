@@ -10,6 +10,7 @@ Lụa Atelier là thương hiệu hư cấu, cao cấp, về làm đẹp và th�
 - `docs/ARCHITECTURE.md`: luồng dữ liệu, tên kỹ thuật của CPT, taxonomy, metafield, 24 sản phẩm, bảo mật.
 - `docs/design/style-tile.html`: hướng thiết kế đã duyệt. Font và giấy phép OFL nằm trong `docs/design/fonts`.
 - `docs/SETUP.md`: việc chủ dự án phải tự làm.
+- `docs/PLAN-BAN-VE.md`: phần mở rộng, giai đoạn 6 đến 10. Chỉ để demo và không được tốn phí.
 
 Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 
@@ -30,6 +31,7 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - Dùng được bằng bàn phím, ảnh có alt, tôn trọng `prefers-reduced-motion`. Lighthouse mobile từ 90.
 - Chỉ dùng ảnh được phép và ghi nguồn, hoặc ảnh giữ chỗ. Không sao chép thương hiệu thật.
 - Custom post type và taxonomy đăng ký trong `wordpress/plugin`, không trong theme.
+- `wordpress/credits` đứng riêng: không gọi plugin tạp chí hay theme. Chữ gốc tiếng Anh, dịch trong `languages/`. Mọi thay đổi số dư đi qua `record()`.
 
 ## Điều đã kiểm chứng, đỡ phải dò lại
 
@@ -51,7 +53,7 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - SVG có `vector-effect: non-scaling-stroke` thì `pathLength` và nét đứt tính theo pixel màn hình, hiệu ứng vẽ nét sẽ đứt đoạn. Dùng `viewBox` đúng tỉ lệ ảnh.
 - Trong Liquid, `value.available` của lựa chọn đầu tiên (Size) chỉ sai khi size đó hết ở mọi màu.
 - WordPress nhúng thẳng CSS vào trang khi tổng dưới 40KB. Theme nới lên 80KB bằng `styles_inline_size_limit`.
-- Lệnh thường dùng: `npm start`, `npm run seed`, `npm test`, `npm run test:js`, `npm run lint`, `npm run shop:check`, `npm run sync`, `npm run shop:sync`, `npm run wp -- <lệnh>`.
+- Lệnh thường dùng: `npm start`, `npm run seed`, `npm test`, `npm run test:credits`, `npm run i18n`, `npm run test:js`, `npm run lint`, `npm run shop:check`, `npm run sync`, `npm run shop:sync`, `npm run wp -- <lệnh>`.
 - `shopify store auth` và `shopify store execute` chạy Admin GraphQL bằng phiên đăng nhập, không cần token. Dùng qua `npm run shopify:login` và `npm run shopify:setup`.
 - Admin API 2026-10: bộ sưu tập dùng `sources`, không dùng `ruleSet`. Lược đồ để kiểm tra truy vấn: `https://shopify.dev/admin-graphql-direct-proxy/2026-10`, không cần đăng nhập.
 - Sửa sản phẩm trong `shopify/data/catalog.json` rồi chạy `npm run shopify:csv`: lệnh sinh cả `products.csv` lẫn dữ liệu giả của WordPress. Không sửa tay hai file đó. Sản phẩm mới cần thêm ảnh webp 600×750 trong `wordpress/plugin/data/images`.
@@ -62,3 +64,9 @@ Muốn làm khác một quyết định đã duyệt thì hỏi trước.
 - Đẩy theme bằng `npm run shopify:update`: đẩy cả `templates/product.json` sẽ xóa khối app đã thêm trên cửa hàng.
 - Không mở thẳng wp-env ra internet (tài khoản mặc định là admin/password). Dùng `npm run sync`, có cổng gác.
 - Metafield trỏ tới metaobject phải khai `metaobject_definition_id`. Tài liệu có ghi `metaobject_definition_type`, nhưng dev store thật từ chối với lỗi "Validations require that you select a metaobject" (28/12/2026).
+- WooCommerce 11.4.2 cần `WP_MEMORY_LIMIT` 256M, nếu không WP-CLI hết bộ nhớ. Nó nạp CSS và jQuery ở mọi trang, tự chèn giỏ hàng vào đầu trang, và bật chế độ "sắp mở". Theme xử lý hai việc đầu trong `inc/woocommerce.php`, lệnh `wp lua-credits setup` xử lý việc cuối.
+- Trang thanh toán dùng shortcode: 99 điểm Lighthouse mobile, kiểu khối chỉ được 73. Sửa phần thanh toán thì thử cả hai kiểu.
+- Trong `woocommerce_order_refunded` phải tự bắt mọi lỗi: lỗi thoát ra thì WooCommerce xóa bản ghi hoàn tiền dù tiền đã trả.
+- Cổng WooCommerce không gọi `wc_add_notice()` khi `WC()->is_store_api_request()`: câu báo kẹt trong phiên và chặn lần thử sau.
+- Test cần khóa hoặc giao dịch thì chạy trên MySQL thật với tiền tố `luatest_`, xem `wordpress/credits/tests/bootstrap.php`.
+- Thử đăng ký nhiều lần sẽ bị chặn sau năm tài khoản mỗi giờ: `npm run wp -- transient delete --all`.

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-02T10:27:16+00:00\n"
+"POT-Creation-Date: 2027-01-02T10:33:21+00:00\n"
 "Project-Id-Version: Lua Credits 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lua-credits\n"
 "X-Domain: lua-credits\n"
@@ -37,6 +37,7 @@ msgstr ""
 #: includes/admin.php:88
 #: includes/admin.php:161
 #: includes/admin.php:184
+#: includes/orders.php:203
 msgid "Credits"
 msgstr ""
 
@@ -331,7 +332,7 @@ msgstr ""
 msgid "The credit balance could not be updated. Check the log, then run the order action “Add purchased credits” or adjust the balance by hand."
 msgstr ""
 
-#: includes/orders.php:207
+#: includes/orders.php:213
 msgid "Add purchased credits (safe to repeat)"
 msgstr ""
 

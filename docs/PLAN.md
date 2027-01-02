@@ -8,7 +8,7 @@ Tài liệu đi kèm:
 - [SETUP.md](SETUP.md): những việc bạn phải tự làm và làm khi nào.
 - [LEARNING.md](LEARNING.md): ghi chép học tập và câu hỏi phỏng vấn.
 - [design/style-tile.html](design/style-tile.html): hướng thiết kế, có [ảnh chụp](design/style-tile.jpg).
-- [PLAN-BAN-VE.md](PLAN-BAN-VE.md): đề xuất mở rộng, bán bản vẽ tải về bằng tín dụng. Chỉ để demo, không tốn phí. **Chờ duyệt.**
+- [PLAN-BAN-VE.md](PLAN-BAN-VE.md): phần mở rộng, giai đoạn 6 đến 10: bán bản vẽ tải về bằng tín dụng. Chỉ để demo, không tốn phí.
 
 ## 1. Sáu quyết định đã duyệt
 
@@ -107,4 +107,4 @@ Mọi cặp chữ và nền đều vượt mức AA (4,5 : 1). Viền ô nhập 
 
 ## 6. Ngoài phạm vi
 
-Đăng nhập khách hàng, đánh giá sản phẩm, đa ngôn ngữ, thanh toán thật, email marketing và triển khai lên máy chủ thật.
+Đăng nhập khách hàng (từ giai đoạn 6 đã có, xem [PLAN-BAN-VE.md](PLAN-BAN-VE.md)), đánh giá sản phẩm, đa ngôn ngữ, thanh toán thật, email marketing và triển khai lên máy chủ thật.

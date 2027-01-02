@@ -592,3 +592,99 @@ Máy chủ có HTTPS và tên miền riêng, để webhook có địa chỉ cố
 
 Thử từ một bản tải mới ngay ở giai đoạn đầu, và lặp lại sau mỗi giai đoạn. Hai lỗi nặng nhất, mất ảnh và mất gói ngôn ngữ, đều chỉ lộ ra khi dựng lại từ đầu.
 </details>
+
+## Giai đoạn 6: Tài khoản và gói tín dụng
+
+Phần mở rộng đầu tiên sau khi dự án gốc đã xong. Kế hoạch ở [PLAN-BAN-VE.md](PLAN-BAN-VE.md).
+
+### Đã làm gì
+
+- Plugin thứ hai, `wordpress/credits`: bán gói tín dụng bằng WooCommerce, giữ số dư trong bảng riêng.
+- Ba trang mới: [Mua tín dụng](http://localhost:8888/mua-tin-dung/), Thanh toán, Tài khoản.
+- Cổng thanh toán giả, cho chọn "thành công" hoặc "bị từ chối". Chỉ chạy ở môi trường `local`.
+- Trang quản trị **WooCommerce → Tín dụng**: tìm tài khoản, xem lịch sử, cộng trừ bằng tay.
+- Hoàn tiền thì tự lấy lại tín dụng theo tỉ lệ.
+- 31 test chạy trên WordPress, WooCommerce và MySQL thật.
+
+### Vì sao
+
+**Vì sao không lưu số dư trong `user_meta`?** Hai yêu cầu cùng lúc sẽ cùng đọc thấy "còn 1", rồi cả hai cùng tiêu. Với bảng riêng, `SELECT … FOR UPDATE` khóa dòng của người đó, yêu cầu thứ hai phải đứng chờ. Có test mở 20 tiến trình cùng tiêu một tín dụng: đúng một tiến trình được.
+
+**Vì sao vừa có số dư, vừa có sổ?** Số dư để đọc nhanh. Sổ để biết vì sao ra số đó, và để trả lời khi khách hỏi. Hai thứ ghi trong cùng một giao dịch nên không lệch. Sau mỗi test đều kiểm tra lại: số dư phải bằng tổng các dòng.
+
+**Vì sao mỗi việc có một `ref`?** WooCommerce có thể báo "đơn hoàn tất" nhiều lần: người quản trị bấm lại, hai tiến trình chạy chồng. `ref` là `order:123` và cột này không được trùng, nên lần thứ hai không ghi được gì. Cách làm này gọi là *idempotent*: làm lại nhiều lần vẫn ra kết quả như một lần.
+
+**Vì sao cộng ở trạng thái "hoàn tất"?** Trả bằng thẻ thì đơn hoàn tất ngay. Chuyển khoản thì người quản trị bấm hoàn tất khi thấy tiền về. Một chỗ xử lý cho cả hai.
+
+**Vì sao chép số tín dụng vào đơn hàng?** Hôm nay gói có 12 tín dụng, tháng sau bạn đổi thành 10. Đơn cũ vẫn phải tính là 12, nhất là khi hoàn tiền.
+
+**Vì sao làm tròn trên tổng đã hoàn?** Hoàn ba lần, mỗi lần một phần ba của gói 5 tín dụng: làm tròn từng lần ra 2 + 2 + 2 = 6, lấy lại nhiều hơn đã cho. Tính trên tổng rồi trừ phần đã lấy thì ra 2 + 1 + 2 = 5.
+
+**Vì sao cổng giả tự biến mất ở trang thật?** WordPress coi là `production` khi không ai khai gì. Chỉ bật khi đúng là `local` thì quên cấu hình cũng vẫn an toàn. Một test chạy lại WordPress ở chế độ `production` để chắc điều đó.
+
+**Vì sao dùng trang thanh toán kiểu cũ?** Đo rồi mới chọn:
+
+| | Dạng khối | Kiểu cũ (shortcode) |
+|---|---|---|
+| JavaScript | 882KB | 100KB |
+| Lighthouse mobile | 73 | 99 |
+
+Trang này chỉ bán một món và hỏi bốn ô. Plugin chạy được với cả hai kiểu, vì khách hàng có thể đang dùng kiểu nào cũng được.
+
+### Lỗi đã gặp
+
+| Hiện tượng | Nguyên nhân | Bài học |
+|---|---|---|
+| Dán mật khẩu rồi bấm Đăng ký, không có gì xảy ra | Thanh đo độ mạnh của WooCommerce hiện ra đúng lúc bấm, đẩy nút xuống dưới con trỏ. Gõ từng phím thì không bị | Thử biểu mẫu bằng cả hai cách: gõ và dán |
+| Bị từ chối một lần thì lần sau cũng không trả được | Câu báo lỗi nằm lại trong phiên, WooCommerce thấy còn lỗi cũ nên chặn | Trường hợp thất bại phải thử tiếp tới lúc thành công, đừng dừng ở câu báo lỗi |
+| Trang chủ tự có thêm một giỏ hàng nhỏ | WooCommerce chèn khối vào sau menu (Block Hooks) | Cài plugin lớn xong thì xem lại cả những trang không liên quan |
+| Trang chủ và bài viết tải thêm hơn mười file, có cả jQuery | WooCommerce coi cả trang web là cửa hàng | Gỡ hàm nạp, không gỡ từng file |
+| Khách chỉ thấy trang "sắp mở" | Cửa hàng WooCommerce mới mặc định ở chế độ này | Xem trang bằng cửa sổ ẩn danh, không phải bằng tài khoản quản trị |
+| Mở đơn hàng đầu tiên thì một màn hình chúc mừng che hết trang | WooCommerce mừng đơn đầu tiên. Chỉ thấy khi làm theo đúng từng bước của hướng dẫn trên bản mới cài | Viết hướng dẫn xong thì tự đi theo nó một lần |
+| WP-CLI hết bộ nhớ 128MB | WooCommerce nặng hơn mức mặc định | Đặt `WP_MEMORY_LIMIT` |
+
+Một lỗi **chưa xảy ra nhưng suýt có**: nếu phần lấy lại tín dụng báo lỗi, WooCommerce xóa luôn bản ghi hoàn tiền, trong khi tiền đã trả cho khách. Chỉ thấy khi đọc mã nguồn hàm `wc_create_refund()`. Vì vậy `reclaim_refund()` tự bắt mọi lỗi và ghi chú vào đơn hàng.
+
+### Câu hỏi phỏng vấn
+
+<details>
+<summary>1. Hai yêu cầu cùng tiêu một tín dụng thì chuyện gì xảy ra?</summary>
+
+Yêu cầu đầu khóa dòng số dư của người đó bằng `SELECT … FOR UPDATE`. Yêu cầu sau phải chờ tới khi giao dịch đầu xong, rồi đọc được số dư mới là 0 và bị từ chối. Khóa chỉ nằm trên một dòng nên người khác không phải chờ. Tôi có test mở 20 tiến trình cùng lúc để chứng minh.
+</details>
+
+<details>
+<summary>2. Làm sao biết test đó thật sự có tác dụng?</summary>
+
+Tôi bỏ `FOR UPDATE` rồi chạy lại: test báo lỗi. Tôi làm vậy với năm chốt: khóa dòng, `ref` không trùng, hủy giao dịch khi lỗi, giữ bản ghi hoàn tiền, và bắt buộc có tài khoản. Test chưa từng hỏng thì chưa biết nó có canh gì không.
+</details>
+
+<details>
+<summary>3. Vì sao plugin này không dùng test giả như plugin kia?</summary>
+
+Plugin kia kiểm phép tính và chữ ký, không cần database. Ở đây thứ cần kiểm là khóa và giao dịch, bản giả không có hai thứ đó nên test sẽ luôn đạt. Test dùng bảng có tiền tố `luatest_`, không đụng tới dữ liệu đang có.
+</details>
+
+<details>
+<summary>4. Khách đã dùng 10 trong 12 tín dụng rồi đòi hoàn tiền thì sao?</summary>
+
+Plugin lấy lại 2 tín dụng còn lại, số dư về 0 chứ không âm, và ghi chú vào đơn rằng khách đã dùng phần kia. Có hoàn đủ tiền hay không là quyết định của người bán, plugin chỉ cho họ thấy rõ tình hình.
+</details>
+
+<details>
+<summary>5. Khách hàng có cửa hàng WooCommerce sẵn, cài plugin này vào thì có ảnh hưởng gì?</summary>
+
+Gói tín dụng là sản phẩm bình thường có thêm một trường, nên bán chung với món khác được. Plugin chỉ ẩn ô địa chỉ khi trong giỏ chỉ có gói tín dụng. Cổng giả không xuất hiện vì trang thật không phải môi trường `local`. Việc gỡ CSS và jQuery nằm trong theme của dự án này, không nằm trong plugin.
+</details>
+
+<details>
+<summary>6. Khi nào bạn khuyên khách dùng plugin có sẵn thay vì viết mới?</summary>
+
+Khi nhu cầu đúng với thứ plugin đó làm: tặng điểm, ví tiền, hoàn điểm. Viết mới đáng giá khi luật riêng của khách khó ép vào plugin có sẵn, ví dụ mở khóa từng file rồi đóng dấu theo tài khoản. Viết mới cũng nghĩa là phải tự bảo trì, nên tôi nói rõ chi phí đó trước.
+</details>
+
+### Tự luyện
+
+1. Trong `ledger.php`, xóa ` FOR UPDATE` rồi chạy `npm run test:credits`. Test nào hỏng? Chạy lại vài lần, có lần nào đạt không, và vì sao? Nhớ trả lại như cũ.
+2. Mua một gói, rồi vào đơn hàng trong trang quản trị và hoàn một nửa số tiền. Đoán số dư trước khi bấm.
+3. Vào **WooCommerce → Tín dụng**, cộng 3 tín dụng, rồi bấm nút Quay lại của trình duyệt và gửi lại biểu mẫu. Vì sao không thành 6?

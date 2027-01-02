@@ -35,6 +35,8 @@ flowchart LR
     P -->|bài viết liên quan| AD
 ```
 
+Từ giai đoạn 6, WordPress có thêm plugin thứ hai và WooCommerce, chỉ để bán tín dụng. Hai phần này không nối với Shopify, xem [mục 5](#5-tín-dụng).
+
 ## 2. Ba luồng chính
 
 ### Hiện sản phẩm trong bài viết
@@ -289,7 +291,49 @@ Phần còn lại của plugin không biết đang dùng lớp nào. Mã nằm t
 
 `npm start` chạy `wordpress/scripts/env.mjs` trước: chép các biến WordPress cần từ `.env` sang `.wp-env.override.json`, và giữ ảnh tải lên cùng gói ngôn ngữ trong `.wp-data`. Lý do có `.wp-data`: mỗi khi cấu hình đổi, wp-env xóa cả thư mục WordPress rồi tải lại.
 
-## 5. Bảo mật
+## 5. Tín dụng
+
+Plugin `wordpress/credits` đứng riêng: không gọi gì của plugin tạp chí hay theme, nên cài được cho trang khác. WooCommerce lo đơn hàng và tài khoản, plugin lo số dư.
+
+```mermaid
+sequenceDiagram
+    participant K as Khách
+    participant W as WooCommerce
+    participant C as lua-credits
+    participant D as MySQL
+    K->>W: Chọn gói, đăng ký, trả tiền
+    W->>C: Đơn hoàn tất
+    C->>D: START TRANSACTION, khóa dòng số dư
+    alt ref "order:123" đã có
+        C->>D: ROLLBACK, không cộng lần nữa
+    else Chưa có
+        C->>D: Đổi số dư, ghi một dòng vào sổ
+        C->>D: COMMIT
+    end
+    C-->>W: Ghi chú vào đơn hàng
+```
+
+| Bảng | Giữ gì | Ràng buộc |
+|---|---|---|
+| `lua_credit_accounts` | Số dư và mã tài khoản dạng `LA-7F3K-92QM` | Mỗi người một dòng, mã không trùng |
+| `lua_credit_entries` | Mỗi lần cộng hoặc trừ: số tín dụng, số dư sau đó, lý do, `ref`, đơn hàng, người làm | `ref` không trùng. Chỉ thêm, không sửa |
+
+| `ref` | Khi nào |
+|---|---|
+| `order:{id}` | Đơn hoàn tất |
+| `refund:{id}` | Hoàn tiền, mỗi lần một `ref` riêng |
+| `adjust:{uuid}` | Người quản trị cộng trừ tay. UUID nằm sẵn trong biểu mẫu nên gửi lại không ghi thêm |
+
+- Mọi thay đổi số dư đi qua một hàm duy nhất, `record()` trong `includes/ledger.php`. File này không biết gì về WooCommerce.
+- Gói tín dụng là sản phẩm WooCommerce có trường `_lua_credits`. Số này được chép vào dòng đơn hàng lúc mua.
+- Hoàn tiền lấy lại theo tỉ lệ, không để số dư âm. **Hủy** một đơn đã hoàn tất thì không lấy lại, vì WooCommerce cũng không trả tiền khi hủy. Xóa một bản ghi hoàn tiền thì tín dụng cũng không tự quay về, phải cộng tay.
+- `includes/demo.php` chứa toàn bộ phần thanh toán giả. Nó chỉ chạy khi `wp_get_environment_type()` là `local`.
+- Chữ gốc là tiếng Anh, bản dịch ở `languages/`. Sửa chữ xong chạy `npm run i18n`, dịch trong file `.po`, rồi chạy lại.
+- `theme/inc/woocommerce.php` giữ WooCommerce ở trong trang thanh toán và tài khoản: không nạp CSS, jQuery ở trang tạp chí, không cho tự chèn giỏ hàng vào đầu trang.
+
+Trang giỏ hàng và trang cửa hàng của WooCommerce không dùng tới. Lệnh `wp lua-credits setup` bỏ chúng vào thùng rác, để trang web chỉ có một giỏ hàng là giỏ Shopify.
+
+## 6. Bảo mật
 
 | Chỗ | Cách làm |
 |---|---|
@@ -299,21 +343,25 @@ Phần còn lại của plugin không biết đang dùng lớp nào. Mã nằm t
 | Webhook | HMAC-SHA256 trên nội dung gốc, so sánh bằng `hash_equals`. Thiếu secret thì trả 500, không bỏ qua bước kiểm tra. Chống xử lý trùng bằng `X-Shopify-Webhook-Id`. |
 | REST trong trang quản trị | Nonce và `current_user_can( 'edit_posts' )`. |
 | REST giỏ hàng | Nonce, kiểm tra `Origin`, cookie `HttpOnly; Secure; SameSite=Lax`. Khách chưa đăng nhập dùng chung một nonce, nên nonce một mình là chưa đủ. Câu trả lời có `Cache-Control: no-store`. |
+| Mua tín dụng | Bắt buộc có tài khoản, kiểm ở server, kể cả khi gọi thẳng API của WooCommerce. |
+| Cộng trừ tay | Quyền `manage_woocommerce`, nonce riêng cho từng khách, giới hạn 10.000 mỗi lần, ghi lại ai làm. |
+| Đăng ký | Ô bẫy, tối đa năm tài khoản mỗi giờ từ một địa chỉ mạng. Chỉ tin `REMOTE_ADDR` và chỉ lưu bản băm. Mật khẩu từ tám ký tự, kiểm ở server. Chưa có xác nhận email. |
 | Dữ liệu vào và ra | `sanitize_*` khi nhận, `esc_html`, `esc_url`, `esc_attr`, `wp_kses_post` khi in. |
 
-## 6. Phiên bản
+## 7. Phiên bản
 
 | Công cụ | Phiên bản | Ghi chú |
 |---|---|---|
 | WordPress | 7.2 | `theme.json` version 3 |
 | PHP | 8.3 | |
+| WooCommerce | 11.4.2 | Cần WordPress 7.1 trở lên. Phiên bản ghi trong `.wp-env.json` |
 | Node | ≥ 22.22.2 hoặc ≥ 24.15 | `@wordpress/scripts` 38 yêu cầu |
 | `@wordpress/env` | 12.4 | |
 | `@wordpress/create-block` | 5.4 | |
 | Shopify CLI | 5.2 | |
 | Storefront API, Admin API, webhook | 2026-10 | Dùng được tới 16/10/2027 |
 
-## 7. Nguồn đã tra
+## 8. Nguồn đã tra
 
 - [Phiên bản API](https://shopify.dev/docs/api/usage/versioning), [Storefront API](https://shopify.dev/docs/api/storefront/latest), [giỏ hàng](https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/cart/manage), [cart permalink](https://shopify.dev/docs/apps/build/checkout/create-cart-permalinks)
 - [Dev store](https://shopify.dev/docs/apps/build/stores/development-stores), [tạo app](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard), [client credentials](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant)
@@ -321,4 +369,5 @@ Phần còn lại của plugin không biết đang dùng lớp nào. Mã nằm t
 - [App block](https://shopify.dev/docs/storefronts/themes/architecture/blocks/app-blocks), [theme app extension](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration), [thẻ `block`](https://shopify.dev/docs/api/liquid/tags/block), [Skeleton](https://github.com/Shopify/skeleton-theme)
 - [CSV sản phẩm](https://help.shopify.com/en/manual/products/import-export/using-csv), [`collectionCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionCreate), [kiểm tra giá trị metafield](https://shopify.dev/docs/apps/build/metafields/list-of-validation-options), [`shopify store execute`](https://github.com/Shopify/cli/blob/main/packages/cli/README.md)
 - [Đổi biến thể bằng Section Rendering API](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products)
+- WooCommerce: [HPOS](https://developer.woocommerce.com/docs/features/high-performance-order-storage/recipe-book/), [hàm xử lý đơn và hoàn tiền](https://woocommerce.github.io/code-reference/files/woocommerce-includes-wc-order-functions.html). Phần còn lại đọc thẳng trong mã nguồn bản 11.4.2
 - [wp-env](https://github.com/WordPress/gutenberg/blob/trunk/packages/env/README.md), [create-block](https://github.com/WordPress/gutenberg/blob/trunk/packages/create-block/README.md), [theme.json](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/)

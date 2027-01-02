@@ -1,6 +1,6 @@
 # Kế hoạch mở rộng: bán bản vẽ tải về bằng tín dụng
 
-Trạng thái: **đề xuất ngày 2/1/2027, chờ duyệt. Chưa viết dòng mã nào.** Kế hoạch gốc vẫn ở [PLAN.md](PLAN.md), file này chỉ thêm vào, không thay phần đã làm.
+Trạng thái: **đã duyệt ngày 2/1/2027. Giai đoạn 6 đã làm xong, chờ duyệt.** Kế hoạch gốc vẫn ở [PLAN.md](PLAN.md), file này chỉ thêm vào, không thay phần đã làm.
 
 ## 1. Thêm gì
 
@@ -58,9 +58,9 @@ Các chốt chặn nằm ngay trong mã, không chỉ là lời hứa:
 | Kiểm thử | Có một phần: test PHP và JavaScript chạy tách khỏi database. Chưa có test trên database thật, chưa có test trình duyệt lưu trong repo | Giai đoạn 6 đến 10 |
 | Cho khách xem mà không phải cài gì | Có kịch bản video cho phần cũ | Giai đoạn 10 |
 
-## 3. Bảy quyết định cần duyệt
+## 3. Bảy quyết định đã duyệt
 
-Quyết định 1 đổi phạm vi đã duyệt trước đây, nên cần bạn đồng ý rõ.
+Quyết định 1 đổi phạm vi đã duyệt trước đây.
 
 | # | Đề xuất | Lý do | Cái giá phải trả |
 |---|---|---|---|
@@ -80,8 +80,8 @@ Quyết định 1 đổi phạm vi đã duyệt trước đây, nên cần bạn
 |---|---|
 | `/ban-ve/` và `/ban-ve/{slug}/` | Thư viện và trang từng bản vẽ |
 | `/mua-tin-dung/` | Ba gói mẫu: 5, 12 và 30 tín dụng |
-| `/thanh-toan/` | Thanh toán của WooCommerce |
-| `/tai-khoan/` | Trang tài khoản của WooCommerce, thêm hai mục: Tín dụng, Bản vẽ của tôi |
+| `/thanh-toan/` | Thanh toán của WooCommerce, kiểu shortcode: 99 điểm Lighthouse, trong khi kiểu khối được 73 |
+| `/tai-khoan/` | Trang tài khoản của WooCommerce, mở thẳng vào mục Tín dụng. Giai đoạn 7 thêm mục Bản vẽ của tôi |
 
 Bấm chọn gói là đi thẳng tới thanh toán, không qua giỏ của WooCommerce. Nhờ vậy khách không gặp thêm một giỏ hàng nữa.
 
@@ -101,7 +101,7 @@ Không lưu số dư trong `user_meta`. Hai yêu cầu cùng lúc sẽ cùng đ�
 Cả bốn bước nằm trong một giao dịch database, hỏng bước nào thì hủy hết:
 
 1. Ghi vào `lua_unlocks`. Bị báo trùng nghĩa là đã mở khóa rồi: dừng, không trừ.
-2. `UPDATE … SET balance = balance - n WHERE user_id = … AND balance >= n`. Không dòng nào đổi nghĩa là không đủ tín dụng.
+2. `SELECT balance … FOR UPDATE` khóa dòng số dư. Không đủ tín dụng thì dừng. Giai đoạn 6 dùng cách này thay cho `UPDATE … WHERE balance >= n`, vì hoàn tiền cần biết số dư trước khi quyết định lấy lại bao nhiêu.
 3. Ghi một dòng vào sổ.
 4. Xác nhận giao dịch.
 
@@ -158,7 +158,7 @@ Chạy trên một bản WordPress 7.2, PHP 8.3 dựng tạm rồi xóa, có plu
 | Tên khách chứa `@/đường/dẫn` hoặc `%[…]` | Imagick in nguyên văn, không đọc file | Vẫn giới hạn độ dài và bỏ ký tự điều khiển |
 | Trang Elementor trên block theme | Mẫu mặc định giữ đầu trang. Mẫu Full Width và Canvas **mất đầu trang** | Dùng mẫu mặc định |
 
-Chưa thử: gói tiếng Việt khi cài thật, trình soạn thảo của Elementor, Lighthouse sau khi bỏ bớt file, Playground trong trình duyệt.
+Giai đoạn 6 đã thử thêm gói tiếng Việt khi cài thật, và Lighthouse sau khi bỏ bớt file (99 đến 100). Chưa thử: trình soạn thảo của Elementor, Playground trong trình duyệt.
 
 ## 7. Rủi ro
 

@@ -97,6 +97,7 @@ npm run test:js
 ```
 
 - 63 test PHP và 14 test JavaScript: cache, giỏ hàng, chữ ký webhook, chấm điểm trắc nghiệm, gợi ý size.
+- 31 test cho phần tín dụng, chạy trên MySQL thật, gồm 20 tiến trình cùng tiêu một tín dụng.
 - Lighthouse mobile: 100 ở cả bốn hạng mục cho trang chủ, bài viết, bộ ảnh và trắc nghiệm, đo trên máy cá nhân.
 - Dùng được bằng bàn phím, không có lỗi axe ở các trang đã kiểm tra, tôn trọng `prefers-reduced-motion`.
 
@@ -120,6 +121,7 @@ npm run test:js
 ```
 wordpress/theme    block theme: theme.json, template, pattern, phông chữ
 wordpress/plugin   custom post type, từ điển, nối Shopify, giỏ hàng, nội dung mẫu
+wordpress/credits  bán gói tín dụng bằng WooCommerce (thanh toán giả), đang làm tiếp phần bản vẽ
 wordpress/scripts  chuẩn bị cấu hình trước khi bật WordPress
 shopify/theme      theme Liquid, dựng từ Skeleton
 shopify/app        cấu hình webhook và theme app extension

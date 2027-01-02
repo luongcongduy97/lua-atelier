@@ -51,9 +51,11 @@ Xong thì mở <http://localhost:8888>. Trang quản trị ở <http://localhost
 |---|---|
 | `npm start` | Đọc `.env`, build khối, bật WordPress, tự bật plugin và theme |
 | `npm stop` | Tắt, dữ liệu vẫn còn |
-| `npm run seed` | Nạp nội dung mẫu, giữ nguyên thứ đã có |
+| `npm run seed` | Nạp nội dung mẫu và các gói tín dụng, giữ nguyên thứ đã có |
 | `npm run seed:force` | Đưa các mục mẫu về nội dung gốc, **mất sửa đổi của bạn trên các mục đó** |
-| `npm test` | Chạy test PHP |
+| `npm test` | Chạy test PHP của cả hai plugin |
+| `npm run test:credits` | Chỉ chạy test phần tín dụng, trên database thật nhưng bảng riêng |
+| `npm run i18n` | Lấy lại chữ cần dịch và đóng gói bản dịch của phần tín dụng |
 | `npm run test:js` | Chạy test phần gợi ý size và cổng nhận tin |
 | `npm run lint` | Kiểm tra JavaScript |
 | `npm run build:watch` | Tự build lại khi sửa `wordpress/plugin/src` |
@@ -320,6 +322,55 @@ Dùng **Túi cói đan tay** vì món này chỉ có một giá. Món có nhiề
 | Mục Đọc trước khi mua biến mất sau khi đẩy theme | Lệnh đẩy theme đầy đủ ghi đè trang sản phẩm. Từ nay dùng `npm run shopify:update`, lệnh này giữ nguyên các khối bạn đã thêm |
 
 Tắt `npm run sync` thì mọi thứ vẫn chạy, chỉ là tạp chí chờ tối đa 10 phút mới có giá mới. Mỗi lần bật lại, địa chỉ công khai đổi nên lệnh tự đưa app lên lần nữa.
+
+## Giai đoạn 6: mua tín dụng
+
+Không cần tài khoản hay token nào, và **không tốn tiền**: thanh toán là giả.
+
+### 1. Cập nhật
+
+```bash
+git pull
+```
+
+Lần này lệnh tải thêm WooCommerce nên lâu hơn bình thường một chút:
+
+```bash
+npm start
+```
+
+Tạo ba gói tín dụng và các trang mới. Lệnh không đụng tới bài bạn đã sửa:
+
+```bash
+npm run seed
+```
+
+Dòng cuối phải là `Xong phần tín dụng`.
+
+### 2. Mua thử như một khách hàng
+
+Dùng một cửa sổ ẩn danh, vì cửa sổ thường đang đăng nhập tài khoản quản trị.
+
+- [ ] Mở [trang Mua tín dụng](http://localhost:8888/mua-tin-dung/). Bấm nút đỏ **Mua 12 tín dụng** ở cột giữa. Đúng thì trang chuyển sang **Tài khoản**, có dòng "Bạn tạo tài khoản hoặc đăng nhập trước".
+- [ ] Ở cột **Đăng ký** bên phải (trên điện thoại là phần dưới), điền email giả như `thu@example.com` và một mật khẩu từ 8 ký tự, bấm **Đăng ký**. Đúng thì trang chuyển sang **Thanh toán**, khung bên phải ghi 199.000 ₫.
+- [ ] Điền **Tên** và **Họ**. Trong khung bên phải, chọn **Thanh toán bị từ chối** rồi bấm **Đặt hàng**. Đúng thì phía trên hiện câu "Thanh toán thử bị từ chối".
+- [ ] Chọn lại **Thanh toán thành công**, bấm **Đặt hàng**. Đúng thì thấy "Đã cộng 12 tín dụng", và đầu trang ghi **12 tín dụng** (màn hình hẹp thì không có chỗ hiện).
+
+### 3. Hoàn tiền và cộng tay như người bán
+
+Dùng cửa sổ thường, đăng nhập [trang quản trị](http://localhost:8888/wp-admin) bằng `admin` / `password`.
+
+- [ ] Menu trái, bấm **WooCommerce → Đơn hàng**, mở đơn trên cùng. Kéo xuống khung có tên gói, bấm **Hoàn tiền** ở góc dưới bên trái khung. Trên dòng của gói, nhập `99500` vào ô ở cột **Tổng** ngoài cùng bên phải. Ở góc dưới bên phải khung có hai nút xanh, bấm nút bên phải, **Hoàn tiền 99.500 ₫ thông qua Thanh toán thử**, rồi bấm **OK** khi trình duyệt hỏi lại. Đúng thì cột **Ghi chú đơn hàng** bên phải có câu "Đã lấy lại 6 tín dụng. Số dư mới: 6."
+- [ ] Menu trái, bấm **WooCommerce → Tín dụng**, bấm tên khách. Nhập `3` vào ô **Tín dụng**, ghi một **Lý do**, bấm **Lưu thay đổi**. Đúng thì số dư thành 9 và khung **Lịch sử** có thêm một dòng.
+
+### Khi gặp lỗi
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| `lua-credits` is not a registered wp command | WooCommerce chưa bật. Chạy lại `npm start` |
+| "Có quá nhiều tài khoản được tạo từ mạng này" | Bạn đã đăng ký năm lần trong một giờ. Chờ, hoặc chạy `npm run wp -- transient delete --all` |
+| Đơn hàng có ghi chú gửi email thất bại | Bình thường: máy bạn không có dịch vụ gửi thư. Vì vậy **Quên mật khẩu** cũng chưa dùng được |
+| Trang Mua tín dụng báo chưa có gói nào | Bạn đã bỏ các gói vào thùng rác. Khôi phục ở **Sản phẩm → Thùng rác** |
 
 ## Xem cửa hàng sau khi có dev store
 

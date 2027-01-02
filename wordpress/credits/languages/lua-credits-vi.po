@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-02T10:27:16+00:00\n"
+"PO-Revision-Date: 2027-01-02T10:33:21+00:00\n"
 "POT-Creation-Date: 2027-01-02T10:27:16+00:00\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Project-Id-Version: Lua Credits\n"
@@ -36,6 +36,7 @@ msgstr "Lụa Atelier"
 #: includes/admin.php:88
 #: includes/admin.php:161
 #: includes/admin.php:184
+#: includes/orders.php:203
 msgid "Credits"
 msgstr "Tín dụng"
 
@@ -327,7 +328,7 @@ msgstr "Đã lấy lại %1$s tín dụng. Số dư mới: %2$s."
 msgid "The credit balance could not be updated. Check the log, then run the order action “Add purchased credits” or adjust the balance by hand."
 msgstr "Chưa cập nhật được số dư. Xem nhật ký, rồi chạy thao tác “Cộng tín dụng đã mua” hoặc chỉnh số dư bằng tay."
 
-#: includes/orders.php:207
+#: includes/orders.php:213
 msgid "Add purchased credits (safe to repeat)"
 msgstr "Cộng tín dụng đã mua (bấm lại không cộng thêm)"
 

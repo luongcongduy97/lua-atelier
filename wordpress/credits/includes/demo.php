@@ -51,3 +51,9 @@ function register_demo_block_payment( $registry ): void {
 	$registry->register( new Demo_Block_Payment() );
 }
 add_action( 'woocommerce_blocks_payment_method_type_registration', __NAMESPACE__ . '\register_demo_block_payment' );
+
+/**
+ * WooCommerce chúc mừng đơn hàng đầu tiên bằng một màn hình che hết trang. Đơn ở đây là đơn thử, và lúc
+ * trình bày cho người khác xem thì nó chỉ gây rối.
+ */
+add_filter( 'wc_order_milestone_egg_enabled', '__return_false' );

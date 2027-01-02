@@ -197,6 +197,12 @@ function report_failure( \WC_Order $order, \Throwable $error ): void {
 }
 
 /**
+ * Trong trang quản trị đơn hàng, hiện "Tín dụng: 12" thay cho tên trường trong mã. Khách không thấy
+ * trường này vì tên bắt đầu bằng gạch dưới.
+ */
+add_filter( 'woocommerce_order_item_display_meta_key', static fn( $label, $meta ) => CREDITS_META === $meta->key ? __( 'Credits', 'lua-credits' ) : $label, 10, 2 );
+
+/**
  * Thêm việc "Cộng tín dụng đã mua" vào khung Thao tác của đơn hàng. Bấm nhiều lần không cộng thêm.
  *
  * @param array<string, string> $actions Các việc có sẵn.
