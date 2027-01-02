@@ -24,6 +24,25 @@ flowchart LR
     DD --> NK[(Nhật ký tải)]
 ```
 
+### Chỉ để demo, không tốn phí
+
+Phần này chỉ để trình bày. Không bán thật, không nhận tiền thật, không có khoản nào phải trả.
+
+| Thứ dùng | Chi phí |
+|---|---|
+| WordPress, WooCommerce, Elementor | Miễn phí. Chỉ dùng bản trên WordPress.org, không mua Elementor Pro hay tiện ích trả phí |
+| Thanh toán | Cổng giả tự viết. Không cần tài khoản ngân hàng, Stripe hay PayPal |
+| Docker Desktop | [Miễn phí](https://docs.docker.com/subscription-billing/desktop-license/) cho cá nhân, học tập và công ty nhỏ |
+| Máy chủ, tên miền | Không thuê. Chạy trên máy bạn |
+| Shopify | Phần mở rộng này không đụng tới. Dev store vẫn như cũ |
+
+Các chốt chặn nằm ngay trong mã, không chỉ là lời hứa:
+
+- Cổng giả là cách trả tiền **duy nhất**. Ba cách có sẵn của WooCommerce (chuyển khoản, séc, trả khi nhận hàng) đều tắt.
+- Trang thanh toán không có ô nhập số thẻ, và ghi rõ "Bản demo, không trừ tiền thật".
+- Cổng giả chỉ chạy khi WordPress khai là môi trường `local`. Lỡ chép sang trang thật thì cổng tự biến mất, không ai lấy được tín dụng miễn phí.
+- Không nối tài khoản WooCommerce.com, tắt gửi số liệu sử dụng và tắt gợi ý mua tiện ích.
+
 ## 2. Hiện có gì, thiếu gì
 
 | Phần | Hiện trạng | Việc cần làm |
@@ -37,9 +56,9 @@ flowchart LR
 | Cất file để không ai tải thẳng bằng link | Thiếu. Mọi ảnh đang ở thư mục công khai | Giai đoạn 7 |
 | Đóng dấu lên ảnh, truy ngược người tải | Thiếu | Giai đoạn 8 |
 | Kiểm thử | Có một phần: test PHP và JavaScript chạy tách khỏi database. Chưa có test trên database thật, chưa có test trình duyệt lưu trong repo | Giai đoạn 6 đến 10 |
-| Đưa lên máy chủ thật | Thiếu | Giai đoạn 10 |
+| Cho khách xem mà không phải cài gì | Có kịch bản video cho phần cũ | Giai đoạn 10 |
 
-## 3. Sáu quyết định cần duyệt
+## 3. Bảy quyết định cần duyệt
 
 Quyết định 1 đổi phạm vi đã duyệt trước đây, nên cần bạn đồng ý rõ.
 
@@ -51,6 +70,7 @@ Quyết định 1 đổi phạm vi đã duyệt trước đây, nên cần bạn
 | 4 | **Trả một lần, tải lại không tốn thêm.** Mỗi lần tải đóng dấu giờ mới. Tối đa 20 lượt tải mỗi ngày. | Khách đổi máy hay rớt mạng không mất tiền lần hai. | Một tài khoản có thể cho bạn bè dùng chung, chỉ bị chặn bớt bởi giới hạn ngày. |
 | 5 | **Nội dung là bản vẽ phom áo và rập may**, tự vẽ bằng script như ảnh giữ chỗ hiện nay. | Hợp với Lụa Atelier, không vướng bản quyền. | Người xem phải tự liên hệ sang ngành của họ. |
 | 6 | **Elementor chỉ dùng cho một trang đích**, kèm hai widget. Tạp chí giữ block theme. | Cho thấy plugin chạy được trong Elementor mà không phải dựng lại giao diện. | Thêm một plugin trong môi trường chạy thử. |
+| 7 | **Phần mới có hai thứ tiếng:** chữ gốc trong plugin là tiếng Anh, kèm bản dịch tiếng Việt. Trang đích Elementor bằng tiếng Anh. | Khách nước ngoài đọc hiểu được demo. Tạp chí vẫn là tiếng Việt. | Phải giữ bản dịch khớp với mã. |
 
 ## 4. Cách làm
 
@@ -115,7 +135,9 @@ Cách làm như cũ: chạy thử, kiểm tra trên trình duyệt, cập nhật
 | **7. Thư viện bản vẽ** | Loại nội dung `lua_drawing` với sáu bản mẫu; kho file riêng; mở khóa và tải về | 20 yêu cầu cùng lúc với số dư đủ cho một bản thì chỉ trừ một lần; mở thẳng link file gốc bị chặn; đổi bản miễn phí thành tốn tín dụng chỉ bằng một ô trong trang sửa | Không |
 | **8. Đóng dấu** | Đóng dấu lúc tải cho PNG, JPG và WebP; nhật ký tải; tra mã; xuất và xóa dữ liệu cá nhân theo công cụ có sẵn của WordPress | Tên tiếng Việt nhiều dấu hiện đúng; dấu đọc được trên nền sáng, nền tối và hình dày nét; ảnh 5000px không hết bộ nhớ | Không |
 | **9. Trang đích bằng Elementor** | Hai widget: Bản vẽ, Gói tín dụng; một trang đích cho người bấm link từ mạng xã hội trên điện thoại | Xem link một bản vẽ, đăng ký xong quay lại đúng bản vẽ đó; đẹp ở 390, 768, 1024, 1280 và 1440px | Không |
-| **10. Kiểm tra cuối và đưa lên mạng** | Test trình duyệt cho trọn luồng mua, mở khóa, tải; rà bảo mật; danh sách việc trước khi mở bán; README và DEMO có phần mới | Bản tải mới từ GitHub làm theo README chạy được; Lighthouse mobile từ 90 | Chọn máy chủ, nếu muốn có link công khai |
+| **10. Kiểm tra cuối và bộ trình bày** | Test trình duyệt cho trọn luồng mua, mở khóa, tải; rà bảo mật; ảnh chụp, kịch bản video ngắn và một trang giới thiệu tiếng Anh; thử làm link chạy ngay trong trình duyệt | Bản tải mới từ GitHub làm theo README chạy được; Lighthouse mobile từ 90 | Quay video theo kịch bản |
+
+Link chạy trong trình duyệt dùng [WordPress Playground](https://wordpress.github.io/wordpress-playground/), miễn phí và không cần máy chủ. Mới kiểm là bản chạy bằng dòng lệnh có đủ Imagick và GD. Chưa thử bản trong trình duyệt, và nó dùng SQLite thay MySQL, nên có thể không làm được. Không được thì vẫn còn video và ảnh.
 
 Test của sổ tín dụng phải chạy trên MySQL thật, vì thứ cần kiểm là khóa và giao dịch. Các test hiện có không đụng database, vẫn giữ nguyên.
 
@@ -136,19 +158,19 @@ Chạy trên một bản WordPress 7.2, PHP 8.3 dựng tạm rồi xóa, có plu
 | Tên khách chứa `@/đường/dẫn` hoặc `%[…]` | Imagick in nguyên văn, không đọc file | Vẫn giới hạn độ dài và bỏ ký tự điều khiển |
 | Trang Elementor trên block theme | Mẫu mặc định giữ đầu trang. Mẫu Full Width và Canvas **mất đầu trang** | Dùng mẫu mặc định |
 
-Chưa thử: gói tiếng Việt khi cài thật, trình soạn thảo của Elementor, Lighthouse sau khi bỏ bớt file, cổng thanh toán thật.
+Chưa thử: gói tiếng Việt khi cài thật, trình soạn thảo của Elementor, Lighthouse sau khi bỏ bớt file, Playground trong trình duyệt.
 
 ## 7. Rủi ro
 
-1. **Cổng thanh toán thật chưa chọn.** Bản demo dùng cổng giả nên không cần tài khoản. Một [bài của WorldFirst](https://www.worldfirst.com/vn/blogs/international-transactions/cong-thanh-toan-stripe-co-ho-tro-viet-nam-khong/) ghi rằng tới tháng 10/2026 Stripe chưa cho mở tài khoản trực tiếp ở Việt Nam. Phải kiểm lại ở trang của Stripe trước khi chọn.
+1. **Demo bị hiểu nhầm là trang bán thật.** Vì vậy câu "Bản demo, không trừ tiền thật" có ở trang mua gói, trang thanh toán và trong video.
 2. **Menu chính không còn chỗ.** Năm mục đã cần 1260px. Đề xuất: đặt link Bản vẽ ở trang chủ và chân trang, link Tài khoản cạnh nút giỏ.
-3. **Đăng ký ảo để lấy file miễn phí.** Giai đoạn 6 có giới hạn số lần đăng ký. Xác nhận email cần máy gửi thư thật, nên để tới khi đưa lên máy chủ.
+3. **Đăng ký ảo để lấy file miễn phí.** Giai đoạn 6 có giới hạn số lần đăng ký. Xác nhận email cần dịch vụ gửi thư nên demo không có; khi làm cho khách thật thì thêm.
 4. **Trình duyệt bên trong ứng dụng mạng xã hội** có thể không tải được file. Phải thử trên điện thoại thật, máy ảo không thay được.
-5. **Chính sách hoàn tiền, thuế và hạn dùng tín dụng** tùy nước. Dự án chỉ có nội dung mẫu, trang bán thật phải hỏi người có chuyên môn.
+5. **Chính sách hoàn tiền, thuế và hạn dùng tín dụng** tùy nước. Demo chỉ có nội dung mẫu. Làm cho khách thật thì khách phải tự quyết phần này.
 
 ## 8. Ngoài phạm vi
 
-Đóng dấu PDF và video, gói thuê bao theo tháng, tặng tín dụng cho người khác, khóa file bằng DRM, thanh toán bằng tiền thật.
+Đóng dấu PDF và video, gói thuê bao theo tháng, tặng tín dụng cho người khác, khóa file bằng DRM. Mọi thứ cần trả phí hoặc dùng tiền thật: cổng thanh toán thật, máy chủ, tên miền, dịch vụ gửi thư.
 
 ## 9. Nguồn đã tra
 
