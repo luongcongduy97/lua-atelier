@@ -1,0 +1,645 @@
+/*
+ * Trang mua tín dụng, thanh toán và tài khoản. Chỉ nạp ở các trang đó, xem inc/woocommerce.php.
+ * CSS có sẵn của WooCommerce đã tắt, trừ phần của trang thanh toán dạng khối.
+ */
+
+/* ---------- Gói tín dụng ---------- */
+
+.lua-credits-demo-note {
+	background: var(--wp--preset--color--kem-dam);
+	font-size: 16px;
+	margin: 0 0 var(--wp--preset--spacing--50);
+	padding: 14px 20px;
+}
+
+.lua-credits-packs ul {
+	display: grid;
+	gap: 0;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lua-credits-packs li {
+	align-content: start;
+	border-top: var(--lua-line);
+	display: grid;
+	gap: 6px;
+	padding-block: 32px;
+}
+
+.lua-credits-packs li > * {
+	margin: 0;
+}
+
+/* Giá dùng phông nội dung: số trong phông tiêu đề quá mảnh để so sánh nhanh. */
+.lua-credits-price {
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.lua-credits-unit {
+	color: var(--lua-quiet);
+	font-size: 16px;
+}
+
+.lua-credits-packs li > .lua-credits-about {
+	margin-top: 10px;
+}
+
+.lua-credits-packs li > p:last-child {
+	margin-top: 18px;
+}
+
+@media (min-width: 900px) {
+	.lua-credits-packs ul {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.lua-credits-packs li {
+		border-top: 0;
+		padding: 8px 40px;
+	}
+
+	.lua-credits-packs li:first-child {
+		padding-left: 0;
+	}
+
+	.lua-credits-packs li + li {
+		border-left: var(--lua-line);
+	}
+}
+
+/* ---------- Biểu mẫu: đăng nhập, đăng ký, thông tin ---------- */
+
+.woocommerce-account :where(.woocommerce form) {
+	display: grid;
+	gap: 18px;
+	max-width: 460px;
+}
+
+.woocommerce-account :where(.woocommerce form) > *,
+.woocommerce-account .woocommerce fieldset > * {
+	margin: 0;
+}
+
+.form-row label {
+	display: block;
+	font-weight: 500;
+	margin-bottom: 6px;
+}
+
+.form-row :where(.input-text, select) {
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--vien-dam);
+	border-radius: 0;
+	box-sizing: border-box;
+	color: inherit;
+	font: 400 17px/1.4 var(--wp--preset--font-family--sans);
+	min-height: 48px;
+	padding: 10px 14px;
+	width: 100%;
+}
+
+.form-row :where(.input-text, select):focus {
+	border-color: var(--wp--preset--color--nau-den);
+}
+
+.form-row em,
+.lua-credits-hint,
+.woocommerce-privacy-policy-text {
+	color: var(--lua-quiet);
+	font-size: 15px;
+	font-style: normal;
+	line-height: 1.5;
+}
+
+.woocommerce-privacy-policy-text p {
+	margin: 0;
+}
+
+.woocommerce-account .woocommerce fieldset {
+	border: 0;
+	border-top: var(--lua-line);
+	display: grid;
+	gap: 18px;
+	margin: 12px 0 0;
+	padding: 24px 0 0;
+}
+
+.woocommerce-account .woocommerce legend {
+	float: left; /* Kéo chú thích ra khỏi đường kẻ của fieldset. */
+	font-size: 20px;
+	font-weight: 500;
+	padding: 0;
+}
+
+.woocommerce-account .woocommerce .clear {
+	display: none;
+}
+
+.password-input {
+	display: block;
+	position: relative;
+}
+
+.password-input .input-text {
+	padding-right: 76px;
+}
+
+/* Nút này của WooCommerce không có chữ, bình thường CSS của họ vẽ một con mắt. */
+.show-password-input {
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	font: 500 15px/1 var(--wp--preset--font-family--sans);
+	inset: 0 0 0 auto;
+	padding: 0 14px;
+	position: absolute;
+}
+
+.show-password-input::after {
+	content: "Hiện";
+}
+
+.show-password-input.display-password::after {
+	content: "Ẩn";
+}
+
+.woocommerce-form-login__rememberme {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+	margin-bottom: 18px;
+	min-height: 32px;
+}
+
+.woocommerce-form-login__rememberme input {
+	accent-color: var(--wp--preset--color--canh-sen);
+	height: 20px;
+	margin: 0;
+	width: 20px;
+}
+
+.woocommerce-account .woocommerce button[type="submit"] {
+	cursor: pointer;
+	justify-self: start;
+}
+
+.u-columns {
+	display: grid;
+	gap: 56px;
+}
+
+.u-columns h2 {
+	margin: 0 0 24px;
+}
+
+@media (min-width: 900px) {
+	.u-columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* Khách tới từ trang mua phần lớn chưa có tài khoản, nhưng thứ tự trong mã vẫn là Đăng nhập trước. */
+	.u-columns .u-column2 {
+		border-left: var(--lua-line);
+		padding-left: 56px;
+	}
+}
+
+/* ---------- Câu thông báo ---------- */
+
+.woocommerce-notices-wrapper:not(:empty) {
+	margin-bottom: 32px;
+}
+
+.wc-block-components-notice-banner.wc-block-components-notice-banner {
+	background: var(--wp--preset--color--kem-dam);
+	border: 0;
+	border-left: 3px solid var(--wp--preset--color--nau-den);
+	border-radius: 0;
+	color: inherit;
+	font-size: 16px;
+	margin: 0;
+}
+
+/* WooCommerce chuyển con trỏ vào câu báo lỗi, nên viền bàn phím hiện sát mép. Nới ra cho dễ nhìn. */
+.wc-block-components-notice-banner:focus-visible {
+	outline-offset: 4px;
+}
+
+.wc-block-components-notice-banner.is-error {
+	border-left-color: var(--wp--preset--color--canh-sen);
+}
+
+.wc-block-components-notice-banner.wc-block-components-notice-banner > svg {
+	background: var(--wp--preset--color--nau-den);
+}
+
+.wc-block-components-notice-banner.is-error.is-error > svg {
+	background: var(--wp--preset--color--canh-sen);
+}
+
+/* ---------- Trang tài khoản ---------- */
+
+.woocommerce-MyAccount-navigation ul {
+	border-bottom: var(--lua-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 24px;
+	list-style: none;
+	margin: 0 0 40px;
+	padding: 0 0 8px;
+}
+
+.woocommerce-MyAccount-navigation a {
+	color: inherit;
+	display: block;
+	font-size: 16px;
+	font-weight: 500;
+	padding-block: 10px;
+	text-decoration: none;
+}
+
+.woocommerce-MyAccount-navigation a:hover,
+.woocommerce-MyAccount-navigation .is-active a {
+	text-decoration: underline;
+	text-underline-offset: 0.4em;
+}
+
+.woocommerce-MyAccount-content > :first-child {
+	margin-top: 0;
+}
+
+.woocommerce-MyAccount-content > p {
+	max-width: 660px;
+}
+
+@media (min-width: 900px) {
+	.woocommerce-account.logged-in .wp-block-post-content > .woocommerce {
+		display: grid;
+		gap: 64px;
+		grid-template-columns: 200px minmax(0, 1fr);
+	}
+
+	.woocommerce-MyAccount-navigation ul {
+		border: 0;
+		display: block;
+		padding: 0;
+	}
+}
+
+.lua-credits-summary {
+	border-bottom: var(--lua-line);
+	display: grid;
+	gap: 20px 48px;
+	margin-bottom: 40px;
+	padding-bottom: 32px;
+}
+
+.lua-credits-summary > * {
+	margin: 0;
+}
+
+.lua-credits-balance strong {
+	display: block;
+	font-size: 64px;
+	font-weight: 400;
+	line-height: 1.1;
+}
+
+.lua-credits-code {
+	color: var(--lua-quiet);
+}
+
+.lua-credits-code code {
+	color: var(--wp--preset--color--nau-den);
+	font: 500 17px/1.5 var(--wp--preset--font-family--sans);
+	letter-spacing: 0.06em;
+	white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+	.lua-credits-summary {
+		align-items: end;
+		grid-template-columns: auto auto 1fr;
+	}
+
+	.lua-credits-code {
+		text-align: right;
+	}
+}
+
+/* Bảng lịch sử và đơn hàng. Màn hình hẹp: mỗi dòng thành một khối, tên cột lấy từ data-label. */
+.woocommerce-MyAccount-content h2 {
+	margin-top: 0;
+}
+
+.woocommerce-MyAccount-content table,
+.wc-block-order-confirmation-totals table {
+	border: 0;
+	border-collapse: collapse;
+	font-size: 16px;
+	width: 100%;
+}
+
+.woocommerce-MyAccount-content :where(th, td),
+.wc-block-order-confirmation-totals.wc-block-order-confirmation-totals :where(th, td) {
+	border: 0;
+	border-bottom: var(--lua-line);
+	padding: 14px 16px 14px 0;
+	text-align: left;
+	vertical-align: baseline;
+}
+
+.wc-block-order-confirmation-totals.wc-block-order-confirmation-totals :where(th, td):last-child {
+	padding-right: 0;
+	text-align: right;
+}
+
+.woocommerce-MyAccount-content th {
+	font-weight: 500;
+}
+
+.woocommerce-MyAccount-content .is-number {
+	font-variant-numeric: tabular-nums;
+	padding-right: 0;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.woocommerce-MyAccount-content td.is-number + td.is-number,
+.woocommerce-MyAccount-content th.is-number + th.is-number {
+	padding-left: 24px;
+}
+
+@media (max-width: 599px) {
+	.lua-credits-history thead,
+	.woocommerce-orders-table thead {
+		clip-path: inset(50%);
+		height: 1px;
+		overflow: hidden;
+		position: absolute;
+		width: 1px;
+	}
+
+	.lua-credits-history tr,
+	.woocommerce-orders-table tr {
+		border-bottom: var(--lua-line);
+		display: grid;
+		gap: 4px;
+		padding-block: 14px;
+	}
+
+	.lua-credits-history :is(th, td),
+	.woocommerce-orders-table :is(th, td) {
+		border: 0;
+		display: block;
+		padding: 0 !important;
+		text-align: right;
+	}
+
+	.lua-credits-history td::before,
+	.woocommerce-orders-table :is(th, td)::before {
+		float: left;
+	}
+
+	.lua-credits-history td::before {
+		color: var(--lua-quiet);
+		content: attr(data-label);
+	}
+
+	.woocommerce-orders-table :is(th, td)::before {
+		color: var(--lua-quiet);
+		content: attr(data-title);
+		font-weight: 400;
+	}
+}
+
+.woocommerce-MyAccount-content mark {
+	background: none;
+	color: inherit;
+	font-weight: 500;
+}
+
+.woocommerce-MyAccount-content .order-again {
+	margin-top: 24px;
+}
+
+/* Gói tín dụng không hỏi địa chỉ, nên khung địa chỉ ở cuối đơn hàng không có gì để hiện. */
+.woocommerce-customer-details {
+	display: none;
+}
+
+.lua-credits-pages {
+	display: flex;
+	gap: 24px;
+	margin-top: 24px;
+}
+
+/* ---------- Thanh toán và trang cảm ơn ---------- */
+
+.woocommerce-checkout form.checkout {
+	display: grid;
+	gap: 40px;
+}
+
+.woocommerce-checkout form.checkout h2 {
+	font-size: var(--wp--preset--font-size--tieu-de-nho);
+	margin: 0 0 20px;
+}
+
+.woocommerce-billing-fields__field-wrapper {
+	display: grid;
+	gap: 18px;
+}
+
+.woocommerce-billing-fields__field-wrapper > *,
+.woocommerce-checkout-payment .form-row > * {
+	margin: 0;
+}
+
+.form-row.woocommerce-invalid :where(.input-text, select) {
+	border-color: var(--wp--preset--color--canh-sen);
+	border-width: 2px;
+}
+
+.checkout-inline-error-message {
+	color: var(--wp--preset--color--canh-sen);
+	font-size: 15px;
+	margin: 6px 0 0;
+}
+
+/* Khung tóm tắt và thanh toán, cùng kiểu với phần tổng kết của giỏ hàng. */
+.woocommerce-checkout-review-order {
+	background: var(--wp--preset--color--kem-dam);
+	padding: 24px;
+}
+
+.woocommerce-checkout #order_review_heading {
+	margin-bottom: -20px;
+}
+
+.woocommerce-checkout-review-order-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.woocommerce-checkout-review-order-table thead,
+.woocommerce-checkout-review-order-table .cart-subtotal {
+	display: none; /* Chỉ có một món nên tên cột và dòng tạm tính không nói thêm gì. */
+}
+
+.woocommerce-checkout-review-order-table :where(th, td) {
+	font-weight: 400;
+	padding: 0 0 14px;
+	text-align: left;
+}
+
+.woocommerce-checkout-review-order-table :where(td:last-child) {
+	text-align: right;
+}
+
+.woocommerce-checkout-review-order-table .product-quantity {
+	display: none;
+}
+
+.woocommerce-checkout-review-order-table .order-total :where(th, td) {
+	border-top: 1px solid var(--wp--preset--color--vien-dam);
+	font-size: 20px;
+	font-weight: 500;
+	padding-block: 14px 24px;
+}
+
+.woocommerce-checkout-review-order-table strong {
+	font-weight: 500;
+}
+
+.wc_payment_methods {
+	list-style: none;
+	margin: 0 0 20px;
+	padding: 0;
+}
+
+/* Chỉ có một cách trả tiền thì nút tròn đứng một mình không có gì để chọn. */
+.wc_payment_method:only-child > .input-radio {
+	clip-path: inset(50%);
+	height: 1px;
+	position: absolute;
+	width: 1px;
+}
+
+.wc_payment_method > label {
+	font-weight: 500;
+}
+
+.payment_box {
+	font-size: 16px;
+	margin-top: 6px;
+}
+
+.woocommerce-checkout-payment .form-row {
+	display: grid;
+	gap: 16px;
+}
+
+.woocommerce-checkout-payment #place_order {
+	cursor: pointer;
+	width: 100%;
+}
+
+@media (min-width: 900px) {
+	.woocommerce-checkout form.checkout {
+		gap: 0 64px;
+		grid-template-columns: minmax(0, 1fr) 400px;
+		grid-template-rows: auto 1fr;
+	}
+
+	.woocommerce-checkout #customer_details {
+		grid-row: span 2;
+	}
+
+	.woocommerce-checkout #order_review_heading {
+		margin-bottom: 20px;
+	}
+
+	.woocommerce-checkout .woocommerce-billing-fields__field-wrapper {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.woocommerce-billing-fields__field-wrapper .form-row-wide {
+		grid-column: 1 / -1;
+	}
+
+	/* Chỗ của câu báo lỗi nằm trên cả hai cột. */
+	.woocommerce-checkout form.checkout > .woocommerce-NoticeGroup {
+		grid-column: 1 / -1;
+		margin-bottom: 32px;
+	}
+}
+
+.lua-credits-demo fieldset {
+	border: 0;
+	display: grid;
+	gap: 4px;
+	margin: 16px 0 0;
+	padding: 0;
+}
+
+.lua-credits-demo legend {
+	font-weight: 500;
+	padding: 0 0 6px;
+}
+
+.lua-credits-demo label {
+	align-items: center;
+	cursor: pointer;
+	display: flex;
+	gap: 10px;
+	min-height: 36px;
+}
+
+.lua-credits-demo input {
+	accent-color: var(--wp--preset--color--canh-sen);
+	height: 20px;
+	margin: 0;
+	width: 20px;
+}
+
+.lua-credits-demo p {
+	margin: 0;
+}
+
+/* Gói tín dụng không có ảnh, bỏ luôn ô ảnh trống cho gọn. */
+.woocommerce-checkout .wc-block-components-order-summary-item__image {
+	display: none;
+}
+
+.woocommerce-checkout .wc-block-components-order-summary-item__description {
+	padding-left: 0;
+}
+
+.lua-credits-thanks {
+	border-block: var(--lua-line);
+	margin-bottom: 40px;
+	padding-block: 28px;
+}
+
+.lua-credits-thanks > * {
+	margin: 0;
+}
+
+.lua-credits-thanks-amount {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: var(--wp--preset--font-size--tieu-de-vua);
+	font-weight: 300;
+	line-height: 1.2;
+	margin-bottom: 8px;
+}
+
+.lua-credits-thanks a {
+	display: inline-block;
+	padding-block: 10px;
+}

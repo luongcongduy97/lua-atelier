@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- stderr: WordPress gửi header và cookie, in kết quả ra stdout trước thì nó sẽ báo lỗi. -->
+<phpunit bootstrap="tests/bootstrap.php" colors="true" cacheResult="false" stderr="true" failOnWarning="true">
+	<testsuites>
+		<testsuite name="lua-credits">
+			<directory>tests</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

@@ -150,8 +150,9 @@ a {
 	margin: 0;
 }
 
-/* Màn hình hẹp: Tìm kiếm nằm trong menu, nhường chỗ cho giỏ hàng. */
-.lua-header-search {
+/* Màn hình hẹp: Tìm kiếm và Tài khoản nằm trong menu, nhường chỗ cho giỏ hàng. */
+.lua-header-search,
+.lua-header-tools .lua-credits-link {
 	display: none;
 }
 
@@ -187,7 +188,8 @@ a {
 }
 
 @media (min-width: 1260px) {
-	.lua-header-search {
+	.lua-header-search,
+	.lua-header-tools .lua-credits-link {
 		display: block;
 	}
 

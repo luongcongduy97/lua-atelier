@@ -1,0 +1,368 @@
+# Copyright (C) 2027 Lụa Atelier
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2027-01-02T10:27:16+00:00\n"
+"Project-Id-Version: Lua Credits 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lua-credits\n"
+"X-Domain: lua-credits\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: lua-credits.php:3
+msgid "Lua Credits"
+msgstr ""
+
+#. Description of the plugin
+#: lua-credits.php:4
+msgid "Sell credit packs with WooCommerce. Customers keep a credit balance and spend it on digital downloads."
+msgstr ""
+
+#. Author of the plugin
+#: lua-credits.php:9
+msgid "Lụa Atelier"
+msgstr ""
+
+#: includes/account.php:28
+#: includes/account.php:44
+#: includes/account.php:160
+#: includes/account.php:169
+#: includes/admin.php:24
+#: includes/admin.php:88
+#: includes/admin.php:161
+#: includes/admin.php:184
+msgid "Credits"
+msgstr ""
+
+#: includes/account.php:51
+#: includes/account.php:57
+msgid "Name and password"
+msgstr ""
+
+#. translators: %s: number of credits.
+#: includes/account.php:77
+#, php-format
+msgid "%s credit"
+msgid_plural "%s credits"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: order number.
+#: includes/account.php:90
+#, php-format
+msgid "Bought a pack, order #%d"
+msgstr ""
+
+#. translators: %d: order number.
+#: includes/account.php:92
+#, php-format
+msgid "Refund of order #%d"
+msgstr ""
+
+#: includes/account.php:93
+msgid "Adjusted by the shop"
+msgstr ""
+
+#: includes/account.php:139
+msgid "credit left"
+msgid_plural "credits left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/account.php:141
+msgid "Buy credits"
+msgstr ""
+
+#: includes/account.php:143
+#: includes/admin.php:102
+msgid "Account code"
+msgstr ""
+
+#: includes/account.php:148
+#: includes/admin.php:178
+msgid "History"
+msgstr ""
+
+#: includes/account.php:150
+msgid "Nothing here yet. Credits you buy or spend will show up in this list."
+msgstr ""
+
+#: includes/account.php:158
+#: includes/account.php:167
+#: includes/admin.php:182
+msgid "Date"
+msgstr ""
+
+#: includes/account.php:159
+#: includes/account.php:168
+#: includes/admin.php:183
+msgid "What happened"
+msgstr ""
+
+#: includes/account.php:161
+#: includes/account.php:170
+#: includes/admin.php:103
+#: includes/admin.php:185
+msgid "Balance"
+msgstr ""
+
+#: includes/account.php:176
+msgid "History pages"
+msgstr ""
+
+#: includes/account.php:178
+msgid "Newer"
+msgstr ""
+
+#: includes/account.php:181
+msgid "Older"
+msgstr ""
+
+#: includes/admin.php:92
+msgid "Account code, email or name"
+msgstr ""
+
+#: includes/admin.php:94
+msgid "Search"
+msgstr ""
+
+#: includes/admin.php:100
+msgid "Customer"
+msgstr ""
+
+#: includes/admin.php:101
+msgid "Email"
+msgstr ""
+
+#: includes/admin.php:108
+msgid "No accounts found. An account opens when a customer signs up or first looks at their balance."
+msgstr ""
+
+#: includes/admin.php:131
+msgid "Balance updated."
+msgstr ""
+
+#: includes/admin.php:132
+msgid "This change was already saved, so nothing was added twice."
+msgstr ""
+
+#: includes/admin.php:133
+msgid "The customer does not have that many credits. Nothing was changed."
+msgstr ""
+
+#: includes/admin.php:134
+msgid "Enter a whole number other than 0 and a reason."
+msgstr ""
+
+#: includes/admin.php:135
+msgid "The database refused the change. Nothing was saved. See the WooCommerce log."
+msgstr ""
+
+#: includes/admin.php:139
+msgid "All accounts"
+msgstr ""
+
+#: includes/admin.php:152
+msgid "Add or remove credits"
+msgstr ""
+
+#: includes/admin.php:164
+msgid "Use a minus sign to remove credits, for example -3."
+msgstr ""
+
+#: includes/admin.php:168
+msgid "Reason"
+msgstr ""
+
+#: includes/admin.php:171
+msgid "The customer sees this in their history."
+msgstr ""
+
+#: includes/admin.php:175
+msgid "Save change"
+msgstr ""
+
+#: includes/admin.php:186
+msgid "By"
+msgstr ""
+
+#: includes/admin.php:220
+msgid "You are not allowed to change credits."
+msgstr ""
+
+#: includes/blocks.php:30
+msgid "Credit packs"
+msgstr ""
+
+#: includes/blocks.php:31
+msgid "All credit packs on sale, each with a buy button."
+msgstr ""
+
+#: includes/blocks.php:39
+msgid "Account link"
+msgstr ""
+
+#: includes/blocks.php:40
+msgid "Link to the account page, with the credit balance when logged in."
+msgstr ""
+
+#: includes/blocks/account-link.php:14
+msgid "Account"
+msgstr ""
+
+#: includes/blocks/account-link.php:29
+msgid "Your account:"
+msgstr ""
+
+#: includes/blocks/packs.php:19
+msgid "No packs are on sale right now."
+msgstr ""
+
+#. translators: %s: price of one credit.
+#: includes/blocks/packs.php:34
+#, php-format
+msgid "%s per credit"
+msgstr ""
+
+#. translators: %s: pack size, for example "12 credits".
+#: includes/blocks/packs.php:43
+#, php-format
+msgid "Buy %s"
+msgstr ""
+
+#: includes/checkout.php:31
+msgid "Create an account or log in first, so your credits have a place to go. Your pack is saved."
+msgstr ""
+
+#. translators: %s: number of credits.
+#: includes/checkout.php:131
+#, php-format
+msgid "%s credit added"
+msgid_plural "%s credits added"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: balance.
+#: includes/checkout.php:137
+#, php-format
+msgid "You now have %s."
+msgstr ""
+
+#: includes/checkout.php:141
+msgid "Your credits will be added as soon as the payment is confirmed."
+msgstr ""
+
+#: includes/checkout.php:143
+msgid "See your credits"
+msgstr ""
+
+#: includes/class-demo-block-payment.php:60
+#: includes/class-demo-gateway.php:30
+#: includes/class-demo-gateway.php:32
+msgid "Demo payment"
+msgstr ""
+
+#: includes/class-demo-block-payment.php:62
+#: includes/class-demo-gateway.php:53
+msgid "Choose what happens"
+msgstr ""
+
+#: includes/class-demo-block-payment.php:67
+#: includes/class-demo-gateway.php:44
+msgid "Payment goes through"
+msgstr ""
+
+#: includes/class-demo-block-payment.php:71
+#: includes/class-demo-gateway.php:45
+msgid "Payment is declined"
+msgstr ""
+
+#: includes/class-demo-gateway.php:33
+msgid "Only available when the site runs in the “local” environment. Real gateways are hidden."
+msgstr ""
+
+#: includes/class-demo-gateway.php:78
+msgid "The demo payment was declined. Nothing was charged and no credits were added."
+msgstr ""
+
+#: includes/class-demo-gateway.php:79
+msgid "Demo payment declined."
+msgstr ""
+
+#. translators: %s: amount of money.
+#: includes/class-demo-gateway.php:111
+#, php-format
+msgid "Demo refund of %s. No real money moved."
+msgstr ""
+
+#: includes/demo.php:24
+msgid "Demo only. No real money is charged, and no card number is asked for."
+msgstr ""
+
+#: includes/orders.php:94
+msgid "No credits were added: this order is not linked to an account. Choose the customer, then run the order action “Add purchased credits”."
+msgstr ""
+
+#. translators: 1: number of credits, 2: new balance.
+#: includes/orders.php:114
+#, php-format
+msgid "Added %1$s credits. New balance: %2$s."
+msgstr ""
+
+#. translators: 1: credits taken back, 2: credits that should have been taken back.
+#: includes/orders.php:174
+#, php-format
+msgid "Took back %1$s of %2$s credits. The customer had already spent the rest."
+msgstr ""
+
+#. translators: 1: number of credits, 2: new balance.
+#: includes/orders.php:180
+#, php-format
+msgid "Took back %1$s credits. New balance: %2$s."
+msgstr ""
+
+#: includes/orders.php:196
+msgid "The credit balance could not be updated. Check the log, then run the order action “Add purchased credits” or adjust the balance by hand."
+msgstr ""
+
+#: includes/orders.php:207
+msgid "Add purchased credits (safe to repeat)"
+msgstr ""
+
+#: includes/packs.php:159
+msgid "Credits in this pack"
+msgstr ""
+
+#: includes/packs.php:160
+msgid "Leave at 0 if this product is not a credit pack."
+msgstr ""
+
+#. translators: %d: number of characters.
+#: includes/registration.php:25
+#, php-format
+msgid "Use at least %d characters."
+msgstr ""
+
+#. translators: %d: number of characters.
+#: includes/registration.php:38
+#, php-format
+msgid "The password needs at least %d characters."
+msgstr ""
+
+#: includes/registration.php:58
+msgid "Leave this empty"
+msgstr ""
+
+#: includes/registration.php:86
+msgid "The account could not be created. Please try again."
+msgstr ""
+
+#: includes/registration.php:88
+msgid "Too many accounts were created from this network. Please try again in an hour."
+msgstr ""

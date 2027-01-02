@@ -26,6 +26,8 @@ use function LuaAtelier\Theme\main_menu;
 <p class="lua-header-search"><a href="<?php echo esc_url( home_url( '/?s=' ) ); ?>"><?php esc_html_e( 'Tìm kiếm', 'lua-atelier' ); ?></a></p>
 <!-- /wp:paragraph -->
 
+<!-- wp:lua-credits/account-link /-->
+
 <!-- wp:lua-atelier/cart-button /-->
 </div>
 <!-- /wp:group -->

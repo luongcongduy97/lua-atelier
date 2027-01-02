@@ -10,6 +10,7 @@ namespace LuaAtelier\Theme;
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/menu.php';
+require_once __DIR__ . '/inc/woocommerce.php';
 
 /**
  * Kích thước ảnh thêm và CSS cho trình soạn thảo.

@@ -64,6 +64,16 @@ function main_menu(): string {
 }
 
 /**
+ * Mục Mua tín dụng và Tài khoản, chỉ có khi plugin lua-credits đang chạy.
+ */
+function account_menu(): string {
+	return function_exists( 'LuaCredits\packs_url' )
+		? menu_link( __( 'Mua tín dụng', 'lua-atelier' ), \LuaCredits\packs_url() )
+			. menu_link( __( 'Tài khoản', 'lua-atelier' ), wc_get_page_permalink( 'myaccount' ) )
+		: '';
+}
+
+/**
  * ID của một mục phân loại và mọi mục con, dùng cho khối Danh sách bài.
  *
  * @param string $slug     Slug.

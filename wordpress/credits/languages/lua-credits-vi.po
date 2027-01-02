@@ -1,0 +1,364 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2027-01-02T10:27:16+00:00\n"
+"POT-Creation-Date: 2027-01-02T10:27:16+00:00\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: Lua Credits\n"
+"Report-Msgid-Bugs-To: \n"
+"X-Domain: lua-credits\n"
+
+#. Plugin Name of the plugin
+#: lua-credits.php:3
+msgid "Lua Credits"
+msgstr "Lua Credits"
+
+#. Description of the plugin
+#: lua-credits.php:4
+msgid "Sell credit packs with WooCommerce. Customers keep a credit balance and spend it on digital downloads."
+msgstr "Bán gói tín dụng bằng WooCommerce. Khách giữ số dư tín dụng và dùng dần để tải file."
+
+#. Author of the plugin
+#: lua-credits.php:9
+msgid "Lụa Atelier"
+msgstr "Lụa Atelier"
+
+#: includes/account.php:28
+#: includes/account.php:44
+#: includes/account.php:160
+#: includes/account.php:169
+#: includes/admin.php:24
+#: includes/admin.php:88
+#: includes/admin.php:161
+#: includes/admin.php:184
+msgid "Credits"
+msgstr "Tín dụng"
+
+#: includes/account.php:51
+#: includes/account.php:57
+msgid "Name and password"
+msgstr "Tên và mật khẩu"
+
+#. translators: %s: number of credits.
+#: includes/account.php:77
+#, php-format
+msgid "%s credit"
+msgid_plural "%s credits"
+msgstr[0] "%s tín dụng"
+
+#. translators: %d: order number.
+#: includes/account.php:90
+#, php-format
+msgid "Bought a pack, order #%d"
+msgstr "Mua gói, đơn hàng #%d"
+
+#. translators: %d: order number.
+#: includes/account.php:92
+#, php-format
+msgid "Refund of order #%d"
+msgstr "Hoàn tiền đơn hàng #%d"
+
+#: includes/account.php:93
+msgid "Adjusted by the shop"
+msgstr "Cửa hàng điều chỉnh"
+
+#: includes/account.php:139
+msgid "credit left"
+msgid_plural "credits left"
+msgstr[0] "tín dụng còn lại"
+
+#: includes/account.php:141
+msgid "Buy credits"
+msgstr "Mua tín dụng"
+
+#: includes/account.php:143
+#: includes/admin.php:102
+msgid "Account code"
+msgstr "Mã tài khoản"
+
+#: includes/account.php:148
+#: includes/admin.php:178
+msgid "History"
+msgstr "Lịch sử"
+
+#: includes/account.php:150
+msgid "Nothing here yet. Credits you buy or spend will show up in this list."
+msgstr "Chưa có gì. Tín dụng bạn mua hoặc dùng sẽ hiện ở đây."
+
+#: includes/account.php:158
+#: includes/account.php:167
+#: includes/admin.php:182
+msgid "Date"
+msgstr "Ngày"
+
+#: includes/account.php:159
+#: includes/account.php:168
+#: includes/admin.php:183
+msgid "What happened"
+msgstr "Nội dung"
+
+#: includes/account.php:161
+#: includes/account.php:170
+#: includes/admin.php:103
+#: includes/admin.php:185
+msgid "Balance"
+msgstr "Số dư"
+
+#: includes/account.php:176
+msgid "History pages"
+msgstr "Các trang lịch sử"
+
+#: includes/account.php:178
+msgid "Newer"
+msgstr "Mới hơn"
+
+#: includes/account.php:181
+msgid "Older"
+msgstr "Cũ hơn"
+
+#: includes/admin.php:92
+msgid "Account code, email or name"
+msgstr "Mã tài khoản, email hoặc tên"
+
+#: includes/admin.php:94
+msgid "Search"
+msgstr "Tìm"
+
+#: includes/admin.php:100
+msgid "Customer"
+msgstr "Khách hàng"
+
+#: includes/admin.php:101
+msgid "Email"
+msgstr "Email"
+
+#: includes/admin.php:108
+msgid "No accounts found. An account opens when a customer signs up or first looks at their balance."
+msgstr "Không tìm thấy tài khoản nào. Tài khoản tín dụng mở khi khách đăng ký hoặc xem số dư lần đầu."
+
+#: includes/admin.php:131
+msgid "Balance updated."
+msgstr "Đã cập nhật số dư."
+
+#: includes/admin.php:132
+msgid "This change was already saved, so nothing was added twice."
+msgstr "Thay đổi này đã được lưu từ trước, nên không ghi thêm lần nữa."
+
+#: includes/admin.php:133
+msgid "The customer does not have that many credits. Nothing was changed."
+msgstr "Khách không có đủ số tín dụng đó. Chưa có gì thay đổi."
+
+#: includes/admin.php:134
+msgid "Enter a whole number other than 0 and a reason."
+msgstr "Nhập một số nguyên khác 0 và ghi lý do."
+
+#: includes/admin.php:135
+msgid "The database refused the change. Nothing was saved. See the WooCommerce log."
+msgstr "Database từ chối thay đổi này. Chưa có gì được lưu. Xem nhật ký của WooCommerce."
+
+#: includes/admin.php:139
+msgid "All accounts"
+msgstr "Tất cả tài khoản"
+
+#: includes/admin.php:152
+msgid "Add or remove credits"
+msgstr "Cộng hoặc trừ tín dụng"
+
+#: includes/admin.php:164
+msgid "Use a minus sign to remove credits, for example -3."
+msgstr "Muốn trừ thì thêm dấu trừ, ví dụ -3."
+
+#: includes/admin.php:168
+msgid "Reason"
+msgstr "Lý do"
+
+#: includes/admin.php:171
+msgid "The customer sees this in their history."
+msgstr "Khách đọc được câu này trong lịch sử của họ."
+
+#: includes/admin.php:175
+msgid "Save change"
+msgstr "Lưu thay đổi"
+
+#: includes/admin.php:186
+msgid "By"
+msgstr "Người làm"
+
+#: includes/admin.php:220
+msgid "You are not allowed to change credits."
+msgstr "Bạn không có quyền thay đổi tín dụng."
+
+#: includes/blocks.php:30
+msgid "Credit packs"
+msgstr "Gói tín dụng"
+
+#: includes/blocks.php:31
+msgid "All credit packs on sale, each with a buy button."
+msgstr "Các gói đang bán, mỗi gói có nút mua."
+
+#: includes/blocks.php:39
+msgid "Account link"
+msgstr "Link tài khoản"
+
+#: includes/blocks.php:40
+msgid "Link to the account page, with the credit balance when logged in."
+msgstr "Link tới trang tài khoản, kèm số dư khi đã đăng nhập."
+
+#: includes/blocks/account-link.php:14
+msgid "Account"
+msgstr "Tài khoản"
+
+#: includes/blocks/account-link.php:29
+msgid "Your account:"
+msgstr "Tài khoản của bạn:"
+
+#: includes/blocks/packs.php:19
+msgid "No packs are on sale right now."
+msgstr "Hiện chưa có gói nào đang bán."
+
+#. translators: %s: price of one credit.
+#: includes/blocks/packs.php:34
+#, php-format
+msgid "%s per credit"
+msgstr "%s mỗi tín dụng"
+
+#. translators: %s: pack size, for example "12 credits".
+#: includes/blocks/packs.php:43
+#, php-format
+msgid "Buy %s"
+msgstr "Mua %s"
+
+#: includes/checkout.php:31
+msgid "Create an account or log in first, so your credits have a place to go. Your pack is saved."
+msgstr "Bạn tạo tài khoản hoặc đăng nhập trước, để tín dụng có chỗ cộng vào. Gói bạn chọn vẫn được giữ."
+
+#. translators: %s: number of credits.
+#: includes/checkout.php:131
+#, php-format
+msgid "%s credit added"
+msgid_plural "%s credits added"
+msgstr[0] "Đã cộng %s tín dụng"
+
+#. translators: %s: balance.
+#: includes/checkout.php:137
+#, php-format
+msgid "You now have %s."
+msgstr "Bây giờ bạn có %s."
+
+#: includes/checkout.php:141
+msgid "Your credits will be added as soon as the payment is confirmed."
+msgstr "Tín dụng sẽ được cộng ngay khi xác nhận đã nhận tiền."
+
+#: includes/checkout.php:143
+msgid "See your credits"
+msgstr "Xem tín dụng của bạn"
+
+#: includes/class-demo-block-payment.php:60
+#: includes/class-demo-gateway.php:30
+#: includes/class-demo-gateway.php:32
+msgid "Demo payment"
+msgstr "Thanh toán thử"
+
+#: includes/class-demo-block-payment.php:62
+#: includes/class-demo-gateway.php:53
+msgid "Choose what happens"
+msgstr "Chọn kết quả"
+
+#: includes/class-demo-block-payment.php:67
+#: includes/class-demo-gateway.php:44
+msgid "Payment goes through"
+msgstr "Thanh toán thành công"
+
+#: includes/class-demo-block-payment.php:71
+#: includes/class-demo-gateway.php:45
+msgid "Payment is declined"
+msgstr "Thanh toán bị từ chối"
+
+#: includes/class-demo-gateway.php:33
+msgid "Only available when the site runs in the “local” environment. Real gateways are hidden."
+msgstr "Chỉ có khi trang chạy ở môi trường “local”. Các cổng thật bị ẩn."
+
+#: includes/class-demo-gateway.php:78
+msgid "The demo payment was declined. Nothing was charged and no credits were added."
+msgstr "Thanh toán thử bị từ chối. Không có khoản tiền nào bị trừ và chưa có tín dụng nào được cộng."
+
+#: includes/class-demo-gateway.php:79
+msgid "Demo payment declined."
+msgstr "Thanh toán thử bị từ chối."
+
+#. translators: %s: amount of money.
+#: includes/class-demo-gateway.php:111
+#, php-format
+msgid "Demo refund of %s. No real money moved."
+msgstr "Hoàn tiền thử %s. Không có tiền thật nào di chuyển."
+
+#: includes/demo.php:24
+msgid "Demo only. No real money is charged, and no card number is asked for."
+msgstr "Bản demo, không trừ tiền thật và không hỏi số thẻ."
+
+#: includes/orders.php:94
+msgid "No credits were added: this order is not linked to an account. Choose the customer, then run the order action “Add purchased credits”."
+msgstr "Chưa cộng tín dụng: đơn này chưa gắn với tài khoản nào. Chọn khách hàng, rồi chạy thao tác “Cộng tín dụng đã mua”."
+
+#. translators: 1: number of credits, 2: new balance.
+#: includes/orders.php:114
+#, php-format
+msgid "Added %1$s credits. New balance: %2$s."
+msgstr "Đã cộng %1$s tín dụng. Số dư mới: %2$s."
+
+#. translators: 1: credits taken back, 2: credits that should have been taken back.
+#: includes/orders.php:174
+#, php-format
+msgid "Took back %1$s of %2$s credits. The customer had already spent the rest."
+msgstr "Đã lấy lại %1$s trên %2$s tín dụng. Phần còn lại khách đã dùng."
+
+#. translators: 1: number of credits, 2: new balance.
+#: includes/orders.php:180
+#, php-format
+msgid "Took back %1$s credits. New balance: %2$s."
+msgstr "Đã lấy lại %1$s tín dụng. Số dư mới: %2$s."
+
+#: includes/orders.php:196
+msgid "The credit balance could not be updated. Check the log, then run the order action “Add purchased credits” or adjust the balance by hand."
+msgstr "Chưa cập nhật được số dư. Xem nhật ký, rồi chạy thao tác “Cộng tín dụng đã mua” hoặc chỉnh số dư bằng tay."
+
+#: includes/orders.php:207
+msgid "Add purchased credits (safe to repeat)"
+msgstr "Cộng tín dụng đã mua (bấm lại không cộng thêm)"
+
+#: includes/packs.php:159
+msgid "Credits in this pack"
+msgstr "Số tín dụng của gói"
+
+#: includes/packs.php:160
+msgid "Leave at 0 if this product is not a credit pack."
+msgstr "Để 0 nếu sản phẩm này không phải gói tín dụng."
+
+#. translators: %d: number of characters.
+#: includes/registration.php:25
+#, php-format
+msgid "Use at least %d characters."
+msgstr "Dùng ít nhất %d ký tự."
+
+#. translators: %d: number of characters.
+#: includes/registration.php:38
+#, php-format
+msgid "The password needs at least %d characters."
+msgstr "Mật khẩu cần ít nhất %d ký tự."
+
+#: includes/registration.php:58
+msgid "Leave this empty"
+msgstr "Để trống ô này"
+
+#: includes/registration.php:86
+msgid "The account could not be created. Please try again."
+msgstr "Chưa tạo được tài khoản. Bạn thử lại nhé."
+
+#: includes/registration.php:88
+msgid "Too many accounts were created from this network. Please try again in an hour."
+msgstr "Có quá nhiều tài khoản được tạo từ mạng này. Bạn thử lại sau một giờ nhé."
