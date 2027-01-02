@@ -8,6 +8,7 @@ Tài liệu đi kèm:
 - [SETUP.md](SETUP.md): những việc bạn phải tự làm và làm khi nào.
 - [LEARNING.md](LEARNING.md): ghi chép học tập và câu hỏi phỏng vấn.
 - [design/style-tile.html](design/style-tile.html): hướng thiết kế, có [ảnh chụp](design/style-tile.jpg).
+- [PLAN-BAN-VE.md](PLAN-BAN-VE.md): đề xuất mở rộng, bán bản vẽ tải về bằng tín dụng. **Chờ duyệt.**
 
 ## 1. Sáu quyết định đã duyệt
 
